@@ -20,9 +20,10 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/portrait-meteor-ground-seal.webp",
+    image: "/projects/light-knights/portrait-meteor-combat-hud.webp",
     alt: "빛의 기사단 세로 전투에서 메테오가 낙하하는 동안 마법사 발밑에 마법진이 펼쳐진 장면",
-    caption: "Unity 세로 전투 · 메테오와 마법진",
+    caption: "Unity 세로 전투 · 메테오 시전부터 착탄까지",
+    video: "/projects/light-knights/meteor-portrait-gameplay.mp4",
   },
   {
     slug: "haru",
@@ -45,6 +46,37 @@ export function ProjectsContent() {
           const project = getProjectDetail(preview.slug)
           if (!project) return null
 
+          if (preview.slug === "light-knights") {
+            return (
+              <article key={preview.slug} id="light-knights" className="flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-xl border border-border bg-surface">
+                <figure className="border-b border-border">
+                  <div className="flex aspect-[1440/1112] items-center justify-center bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft">
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={preview.image}
+                      aria-label="빛의 기사단 실제 전투 영상: 메테오 시전과 착탄"
+                      className="h-full w-full object-contain focus-visible:outline-2 focus-visible:outline-primarySoft"
+                    >
+                      <source src={preview.video} type="video/mp4" />
+                      <a href={preview.video}>전투 영상 파일 열기</a>
+                    </video>
+                  </div>
+                  <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">
+                    {preview.caption} · 3초
+                  </figcaption>
+                </figure>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <div className="flex flex-wrap gap-2"><Badge variant="warning">개발 중</Badge><Badge variant="default">{project.type}</Badge></div>
+                  <h2 className="text-xl font-semibold">{project.title}</h2>
+                  <p className="text-sm leading-6 text-textSecondary">{project.summary}</p>
+                  <Link href="/projects/light-knights" className="mt-auto self-start rounded-sm pt-1 text-sm font-semibold text-primarySoft hover:underline focus-visible:outline-2 focus-visible:outline-primarySoft">상세 보기</Link>
+                </div>
+              </article>
+            )
+          }
+
           return (
             <article key={preview.slug} id={preview.slug === "haru" ? "haru-record" : undefined} className="min-w-0 scroll-mt-24">
               <Link
@@ -65,12 +97,12 @@ export function ProjectsContent() {
                         </span>
                       </div>
                     )}
-                    <div className={preview.slug === "light-knights" ? "relative min-h-0 flex-1 bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft" : "relative min-h-0 flex-1"}>
+                    <div className="relative min-h-0 flex-1">
                       <Image
                         src={preview.image}
                         alt={preview.alt}
                         fill
-                        sizes={preview.slug === "light-knights" ? "(max-width: 767px) 44vw, 260px" : "(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"}
+                        sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
                         className="object-contain"
                       />
                     </div>
