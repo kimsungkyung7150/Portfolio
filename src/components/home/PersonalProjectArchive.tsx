@@ -33,12 +33,6 @@ export function PersonalProjectArchive() {
       <h2 id="personal-records-title" className="text-2xl font-semibold tracking-tight">개인 프로젝트 기록</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-textSecondary">개인 개발과 설계·교육 프로젝트의 담당 범위와 진행 상태를 정리했습니다.</p>
       <div className="mt-6 space-y-6">
-        <article id="haru-record" className="scroll-mt-24 rounded-xl border border-border bg-surface p-5 sm:p-8">
-          <p className="text-xs font-medium text-primarySoft">개인 환경 테스트 완료 · 실사용 예정</p>
-          <h3 className="mt-3 text-xl font-semibold">하루 · Memory OS</h3>
-          <p className="mt-3 text-sm leading-7 text-textSecondary">AI 업무 기록을 원문과 함께 보존하고, 근거를 찾아 다음 작업의 인수인계로 연결한 개발 기록입니다.</p>
-          <Link href="/projects/haru" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primarySoft">하루 설계·검증 기록 보기</Link>
-        </article>
         {records.map((item) => (
           <article id={item.id} key={item.id} className="scroll-mt-24 rounded-xl border border-border bg-surface p-5 sm:p-8">
             <p className="text-xs font-medium text-primarySoft">{item.category} · {item.period}</p>
