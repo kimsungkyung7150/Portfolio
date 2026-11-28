@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
 
@@ -84,9 +85,7 @@ export function ProjectsContent() {
           )
         })}
       </div>
-      <Link href="/project-records" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-textSecondary hover:text-primarySoft">
-        설계·이전 프로젝트 기록
-      </Link>
+      <PersonalProjectArchive />
     </div>
   )
 }
