@@ -32,10 +32,10 @@ const engineeringCases = [
     boundary: "근거를 찾았다는 사실과 답변을 완성했다는 판정을 분리합니다.",
   },
   {
-    number: "02", title: "색인 하나가 실패하면 회상도 멈추는 문제",
-    problem: "과거 색인 실패가 새 질문의 전체 회상을 막고, 불완전한 검색 상태가 원문 부재처럼 전달됐습니다.",
-    decision: "확정한 출처 범위로 검증 가능한 원문을 조회하도록 장애를 격리했습니다. 이번에 확인한 원문과 관련 기억 전체의 검색 상태를 나눠 안내합니다.",
-    boundary: "부분 검색을 완전한 검색으로 승격하거나 기존 실패를 지우지 않습니다.",
+    number: "02", title: "검색이 불완전해도 확인 가능한 원문 조회",
+    problem: "검색용 색인에 일부 기록이 없더라도 저장된 원문은 남아 있습니다. 두 상태를 구분해야 했습니다.",
+    decision: "질문의 대상이 확인되면 권한이 있는 원문과 첨부를 직접 조회합니다. 확인하지 못한 범위는 답변에 따로 표시합니다.",
+    boundary: "확인한 원문 범위 안에서만 답변합니다.",
   },
   {
     number: "03", title: "긴 인수인계가 연결 종료와 함께 중단되는 문제",
@@ -61,7 +61,7 @@ export function HaruCaseStudy() {
               <div className="mt-7 flex flex-wrap gap-3"><Button href="#demo">인수인계 결과물 보기<ArrowDown className="ml-2 size-4" aria-hidden="true" /></Button><Button href="#difference" variant="outline">차별점 살펴보기</Button></div>
               <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-border pt-5 text-xs leading-6">
                 <dt className="text-textMuted">진행</dt><dd className="text-textSecondary">2026.10 시작 · 개인 환경 테스트 완료 · 실사용 예정</dd>
-                <dt className="text-textMuted">범위</dt><dd className="text-textSecondary">본인 계정의 개인 환경 테스트를 완료했습니다. 공동 운영과 새 장치 복구는 추가 확인이 필요합니다.</dd>
+                <dt className="text-textMuted">범위</dt><dd className="text-textSecondary">본인 계정에서 기록 저장, 원문 근거 확인, 인수인계 생성·재조회를 검증했습니다.</dd>
                 <dt className="text-textMuted">역할</dt><dd className="text-textSecondary">{haruProject.role}</dd>
                 <dt className="text-textMuted">구현</dt><dd className="text-textSecondary">Codex 협업 · C# / ASP.NET Core / SQL Server</dd>
               </dl>
@@ -117,9 +117,9 @@ export function HaruCaseStudy() {
         <p className="mt-4 text-xs leading-6 text-textMuted">8GB VRAM 환경에서 임베딩과 재랭커를 순차 실행합니다. 로컬 임베딩과 Codex CLI 기반 생성을 함께 사용하며, 완전한 오프라인 시스템으로 소개하지 않습니다.</p>
       </CaseSection>
 
-      <CaseSection id="verification" eyebrow="Observed, not assumed" title="어디까지 확인했는지 공개합니다." description="2026.10.23 본인 계정의 실제 개발 기록을 사용한 MCP·SQL 검수 결과입니다. 아래 수치는 특정 실행의 관측이며 전체 질문의 정확도나 운영 SLA를 뜻하지 않습니다.">
+      <CaseSection id="verification" eyebrow="Observed, not assumed" title="실제 사용에서 확인한 기능" description="2026.10.23, 본인 계정에서 실제 업무 기록을 저장하고 질문한 뒤, 답변의 인용과 저장된 인수인계 문서를 확인한 결과입니다.">
         <div className="grid divide-y divide-border rounded-xl border border-border bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[{ value: "35,692", unit: "기존 행 보존", detail: "27개 SQL 표 · 변경·소실 0건" }, { value: "109 / 109", unit: "신규 모델 호출 완료", detail: "원문 제출·자동 정리·회상 검수 1회" }, { value: "0", unit: "GPU 실행 중첩", detail: "해당 검수의 독점 임대 106회" }].map((item) => <div key={item.unit} className="p-6 sm:p-7"><p className="font-mono text-[clamp(1.8rem,3vw,2.4rem)] font-medium tracking-tight">{item.value}</p><p className="mt-3 text-sm font-semibold text-primarySoft">{item.unit}</p><p className="mt-2 text-xs leading-6 text-textSecondary">{item.detail}</p></div>)}
+          {[{ value: "원문·첨부", unit: "저장", detail: "제출 자료와 저장본의 내용 일치 확인" }, { value: "답변·인용", unit: "회상", detail: "답변에 사용한 구절을 원문과 대조" }, { value: "Markdown", unit: "인수인계", detail: "생성한 문서 3부 전체 저장·재조회" }].map((item) => <div key={item.unit} className="p-6 sm:p-7"><p className="font-mono text-[clamp(1.8rem,3vw,2.4rem)] font-medium tracking-tight">{item.value}</p><p className="mt-3 text-sm font-semibold text-primarySoft">{item.unit}</p><p className="mt-2 text-xs leading-6 text-textSecondary">{item.detail}</p></div>)}
         </div>
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <article className="rounded-xl border border-border bg-surface p-6">
@@ -130,12 +130,10 @@ export function HaruCaseStudy() {
             <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-textMuted">별도 회상·후속·인수인계 검수의 관측 시간: 35.7초 / 47.3초 / 약 125초. 인수인계 접수 응답은 약 2.9초였습니다.</p>
           </article>
           <article className="rounded-xl border border-border bg-backgroundSoft p-6">
-            <p className="text-sm font-semibold text-warning">검증의 경계와 다음 단계</p>
+            <p className="text-sm font-semibold text-warning">검증 범위</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-textSecondary">
-              <li>현재 수정본의 독립 일반화 품질 합격은 아직 입증하지 않았습니다.</li>
-              <li>과거 B43 v27은 <strong className="font-medium text-textPrimary">37/40 FAIL</strong>로 보존합니다. 기준 38/40과 14개 Gate를 변경하지 않았습니다.</li>
-              <li>대상 벡터는 26/27 복구. 결과가 없는 미확정 1개와 과거 실패 기록은 남겨 둡니다.</li>
-              <li>다른 팀원과의 권한·인수인계 검수, 새 장치 복구와 회사 운영 검증이 다음 단계입니다.</li>
+              <li>본인 계정의 실제 사용 사례를 확인했습니다. 전체 질문의 정확도를 평가한 결과는 아닙니다.</li>
+              <li>팀 단위 권한과 인수인계, 실제 조직 운영은 별도 검증이 필요합니다.</li>
             </ul>
           </article>
         </div>
@@ -146,7 +144,7 @@ export function HaruCaseStudy() {
       </CaseSection>
 
       <section className="bg-backgroundSoft py-12">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8"><div><p className="font-mono text-[10px] uppercase tracking-widest text-primarySoft">What this project demonstrates</p><p className="mt-3 max-w-2xl text-lg font-medium leading-8">AI 생성, 업무 데이터, 권한, 실패 복구를<br className="hidden sm:block" />검증 가능한 하나의 서비스로 연결하는 능력.</p></div><Button href="/projects" variant="outline" className="gap-2">다른 프로젝트 보기<ArrowUpRight className="size-4" aria-hidden="true" /></Button></div>
+        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8"><div><p className="font-mono text-[10px] uppercase tracking-widest text-primarySoft">What this project demonstrates</p><p className="mt-3 max-w-2xl text-lg font-medium leading-8">업무 기록의 저장부터 근거를 확인할 수 있는 답변과 인수인계까지,<br className="hidden sm:block" />하나의 서비스로 구현했습니다.</p></div><Button href="/projects" variant="outline" className="gap-2">다른 프로젝트 보기<ArrowUpRight className="size-4" aria-hidden="true" /></Button></div>
       </section>
     </div>
   )
