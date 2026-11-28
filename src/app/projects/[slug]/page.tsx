@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, Check, ChevronRight } from "lucide-react"
 import { notFound } from "next/navigation"
 
+import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLoop"
 import { Badge } from "@/components/ui/Badge"
 import { HaruCaseStudy } from "@/components/haru/HaruCaseStudy"
 import { ImageLightbox } from "@/components/projects/ImageLightbox"
@@ -127,18 +128,14 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
     return <div className="rounded-2xl border border-border bg-backgroundSoft p-8"><p className="text-sm text-primarySoft">{project.status}</p><p className="mt-4 leading-8 text-textSecondary">{project.summary}</p></div>
   }
 
-  if (project.slug === "light-knights" && project.screenshots.length > 0) {
-    const [battle] = project.screenshots
+  if (project.slug === "light-knights") {
     return (
-      <ImageLightbox
-        src={battle.src}
-        alt={battle.alt}
-        caption={battle.caption}
-        triggerLabel={`${battle.caption} 원본 확대`}
-        className="block cursor-zoom-in rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primarySoft"
-      >
-        <BrowserFrame src={battle.src} alt={battle.alt} label={`${battle.caption} · 원본 확대`} contain />
-      </ImageLightbox>
+      <LightKnightsPreviewLoop
+        src="/projects/light-knights/knight-wind-15x-loop.mp4"
+        poster="/projects/light-knights/knight-wind-15x-poster.webp"
+        alt="빛의 기사단 세로 인게임 전투"
+        className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[18px] border border-borderStrong bg-background shadow-card"
+      />
     )
   }
 
@@ -191,20 +188,21 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
   }
 
   return (
-    <div className="relative pb-0 sm:pb-9">
-      <BrowserFrame
-        src="/projects/routoon/home.png"
-        alt="Routoon 실제 서비스 메인 화면"
-        label="독자 서비스 화면"
-      />
-      <div className="absolute -bottom-2 right-0 hidden w-[42%] sm:block">
-        <BrowserFrame
-          src="/projects/routoon/reader.png"
-          alt="Routoon 실제 회차 읽기 화면"
-          label="READER"
-          contain
-        />
+    <div className="overflow-hidden rounded-[14px] border border-borderStrong bg-surface shadow-card">
+      <div className="relative flex h-8 items-center justify-center border-b border-border bg-surfaceElevated px-3" aria-hidden="true">
+        <div className="absolute left-3 flex gap-1.5">
+          <span className="size-2 rounded-full bg-[#ff6b6b]/80" />
+          <span className="size-2 rounded-full bg-[#fbbf24]/80" />
+          <span className="size-2 rounded-full bg-[#34d399]/80" />
+        </div>
+        <span className="font-mono text-[10px] text-textMuted">reader.routoon.com</span>
       </div>
+      <LightKnightsPreviewLoop
+        src="/projects/routoon/routoon-clean.mp4"
+        poster="/projects/routoon/routoon-clean.webp"
+        alt="라우툰 실제 독자 서비스의 추천 작품, 회차 읽기와 설정집"
+        className="relative aspect-video bg-backgroundSoft"
+      />
     </div>
   )
 }
@@ -215,7 +213,7 @@ function EvidenceFigure({ src, alt, caption, wide = false, crop = false, portrai
   return (
     <figure className={`self-start overflow-hidden rounded-xl border border-border bg-surface ${wide ? "lg:col-span-2" : ""}`}>
       <ImageLightbox src={src} alt={alt} caption={caption} triggerLabel={`${alt} 원본 확대`} className="block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primarySoft">
-        <div className={`relative overflow-hidden bg-backgroundSoft ${crop ? "aspect-[430/264]" : portrait ? "mx-auto aspect-[538/1055] max-w-[430px]" : "aspect-[16/10]"}`}>
+        <div className={`relative overflow-hidden bg-backgroundSoft ${crop ? "aspect-[430/264]" : portrait ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-[16/10]"}`}>
           {crop ? <Image src={src} alt={alt} width={430} height={844} sizes="(max-width: 1024px) 100vw, 580px" className="absolute w-full max-w-none" style={{ height: "auto", top: "-106.44%" }} /> :
             <Image src={src} alt={alt} fill sizes={wide ? "(max-width: 1024px) 100vw, 1180px" : "(max-width: 1024px) 100vw, 580px"} className="object-contain" />}
         </div>
@@ -272,7 +270,7 @@ export default async function ProjectDetailPage({
 
   const isLightKnights = project.slug === "light-knights"
   const isImpactSuite = project.slug === "impactsuite"
-  const evidenceShots = isLightKnights ? project.screenshots.slice(1) : project.screenshots
+  const evidenceShots = project.screenshots
 
   return (
     <div>
@@ -474,7 +472,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
             eyebrow={isLightKnights ? "Design" : "Evidence"}
-            title={isLightKnights ? "영웅 UI" : isImpactSuite ? "SQL 분석 결과" : "화면 및 검증 자료"}
+            title={isLightKnights ? "세로 인게임 전투" : isImpactSuite ? "SQL 분석 결과" : "화면 및 검증 자료"}
             description={isImpactSuite ? "보관된 ImpactSuite SQL 파서에 합성 재고 조회 쿼리를 입력해 테이블, 조회 열, 조인과 필터를 추출했습니다." : project.screenshotNote}
           />
 
@@ -494,9 +492,9 @@ export default async function ProjectDetailPage({
             <div className="grid gap-5 lg:grid-cols-2">
               {evidenceShots.map((shot, index) => (
                 <EvidenceFigure key={shot.src} src={shot.src} alt={shot.alt} caption={shot.caption}
-                  wide={index === 0 || shot.src.includes("reader.png")}
+                  wide={!isLightKnights && (index === 0 || shot.src.includes("reader.png"))}
                   crop={shot.src.endsWith("gold-active.png")}
-                  portrait={shot.src.endsWith("boss-fight.png")} />
+                  portrait={isLightKnights || shot.src.endsWith("boss-fight.png")} />
               ))}
             </div>
            ) : isImpactSuite ? <ImpactSuiteExample /> : null}

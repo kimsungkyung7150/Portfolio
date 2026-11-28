@@ -15,10 +15,9 @@ const previews = [
   },
   {
     slug: "routoon",
-    image: "/projects/routoon/routoon-live-tour-poster.webp",
+    image: "/projects/routoon/routoon-clean.webp",
     alt: "라우툰 실제 독자 화면에서 추천 작품, 첫 화 읽기, 설정집을 보여주는 소개 영상",
-    caption: "실제 독자 서비스 · 추천 작품, 회차 읽기, 설정집",
-    video: "/projects/routoon/routoon-live-tour.mp4",
+    video: "/projects/routoon/routoon-clean.mp4",
   },
   {
     slug: "light-knights",
@@ -29,10 +28,9 @@ const previews = [
   },
   {
     slug: "haru",
-    image: "/projects/haru/haru-real-workflow-poster.webp",
+    image: "/projects/haru/haru-clean.webp",
     alt: "하루에서 업무 기록을 저장하고 변경 이유를 찾아 인수인계 문서를 확인하는 실제 화면",
-    caption: "실제 사용 영상 · 업무 기록 저장, 이전 작업 찾기, 인수인계 열람",
-    video: "/projects/haru/haru-real-workflow-loop.mp4",
+    video: "/projects/haru/haru-clean.mp4",
   },
 ] as const
 
@@ -107,7 +105,9 @@ export function ProjectsContent() {
                       )}
                     </div>
                   </div>
-                  <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
+                  {preview.slug === "showroom" && (
+                    <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
+                  )}
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div className="flex flex-wrap gap-2">
