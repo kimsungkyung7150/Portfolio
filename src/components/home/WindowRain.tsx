@@ -26,7 +26,7 @@ export function WindowRain({ paused }: { paused: boolean }) {
     let frame = 0, visible = true, last = 0, spawnIn = .08
     const drops: Drop[] = []
     const mobile = matchMedia("(max-width: 620px)").matches
-    const limit = mobile ? 29 : 47
+    const limit = mobile ? 35 : 56
     const distant: OutsideRain[] = []
     const wind = (t: number) => -.18 - .037 * Math.sin(t * .0017)
     function rainLine(first: boolean): OutsideRain {
@@ -47,9 +47,10 @@ export function WindowRain({ paused }: { paused: boolean }) {
       if (drops.length >= limit) return
       const heavy = Math.random() > .90
       const r = heavy ? 1.55 + Math.random() * .95 : .68 + Math.random() ** 1.7 * 1.15
+      const runs = heavy || Math.random() < .42
       drops.push({
         x: hit?.x ?? 5 + Math.random() * (w - 10), y: hit?.y ?? 6 + Math.random() * (h - 16),
-        radius: r, speed: 0, release: heavy ? .23 + Math.random() * 1.8 : 1.5 + Math.random() * 8.0,
+        radius: r, speed: 0, release: runs ? .18 + Math.random() * 1.7 : 1.9 + Math.random() * 7.6,
         impact: impact ? (heavy ? .13 : .075) : 0, trail: 0, angle: Math.random() * Math.PI * 2,
         light: .55 + Math.random() * .45, age: 0, life: 8 + Math.random() * 12,
         flatten: .68 + Math.random() * .42, drag: .64 + Math.random() * .63, beads: [],
@@ -177,7 +178,7 @@ export function WindowRain({ paused }: { paused: boolean }) {
           add(true, strike)
           distant[distant.indexOf(strike)] = rainLine(false)
         }
-        spawnIn = .19 + Math.random() * .29 + (1 - gust) * .18
+        spawnIn = .15 + Math.random() * .24 + (1 - gust) * .15
       }
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]
@@ -253,5 +254,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-direction="toward-glass" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-direction="toward-glass" data-runoff="frequent" aria-hidden="true" />
 }
