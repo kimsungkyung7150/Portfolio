@@ -13,9 +13,9 @@ const previews = [
   },
   {
     slug: "routoon",
-    image: "/projects/routoon/reader.png",
-    alt: "Routoon 독자 서비스에서 웹소설 본문을 읽는 화면",
-    caption: "실제 독자 서비스 · 작품 읽기",
+    image: "/projects/routoon/home.png",
+    alt: "Routoon 독자 서비스의 메인 배너와 인기 작품 목록이 함께 보이는 전체 화면",
+    caption: "실제 독자 서비스 · 메인 화면",
   },
   {
     slug: "light-knights",
@@ -26,7 +26,6 @@ const previews = [
 ] as const
 
 export function ProjectsContent() {
-
   return (
     <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8">
       <header className="mb-7 max-w-2xl">
@@ -46,14 +45,28 @@ export function ProjectsContent() {
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface hover:border-primarySoft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft"
               >
                 <figure className="border-b border-border">
-                  <div className="relative aspect-video bg-backgroundSoft">
-                    <Image
-                      src={preview.image}
-                      alt={preview.alt}
-                      fill
-                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-                      className="object-contain"
-                    />
+                  <div className="flex aspect-[1440/1112] flex-col bg-backgroundSoft">
+                    {preview.slug === "routoon" && (
+                      <div className="relative flex h-8 shrink-0 items-center justify-center border-b border-white/10 bg-gradient-to-b from-[#303238] to-[#22242a] px-2" aria-hidden="true" data-mac-browser>
+                        <span className="absolute left-3 flex items-center gap-[5px]">
+                          <span className="size-[7px] rounded-full bg-[#ff5f57]" />
+                          <span className="size-[7px] rounded-full bg-[#febc2e]" />
+                          <span className="size-[7px] rounded-full bg-[#28c840]" />
+                        </span>
+                        <span className="max-w-[56%] truncate rounded-[6px] border border-white/10 bg-black/20 px-4 py-0.5 text-center text-[10px] tracking-wide text-[#d3d6dc]">
+                          reader.routoon.com
+                        </span>
+                      </div>
+                    )}
+                    <div className="relative min-h-0 flex-1">
+                      <Image
+                        src={preview.image}
+                        alt={preview.alt}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
                 </figure>
@@ -64,7 +77,7 @@ export function ProjectsContent() {
                   </div>
                   <h2 className="text-xl font-semibold">{project.title}</h2>
                   <p className="text-sm leading-6 text-textSecondary">{project.summary}</p>
-                  <span className="mt-auto pt-1 text-sm font-semibold text-primarySoft">상세 보기 <span aria-hidden="true">→</span></span>
+                  <span className="mt-auto pt-1 text-sm font-semibold text-primarySoft">상세 보기</span>
                 </div>
               </Link>
             </article>
@@ -72,7 +85,7 @@ export function ProjectsContent() {
         })}
       </div>
       <Link href="/project-records" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-textSecondary hover:text-primarySoft">
-        설계·이전 프로젝트 기록 <span aria-hidden="true" className="ml-2">→</span>
+        설계·이전 프로젝트 기록
       </Link>
     </div>
   )
