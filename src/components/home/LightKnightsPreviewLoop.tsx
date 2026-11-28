@@ -19,11 +19,11 @@ function showPosterOnServer() {
   return false
 }
 
-export function LightKnightsPreviewLoop({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+export function LightKnightsPreviewLoop({ src, poster, alt, className }: { src: string; poster: string; alt: string; className?: string }) {
   const animate = useSyncExternalStore(subscribe, canAnimate, showPosterOnServer)
 
   return (
-    <div className="relative flex aspect-[1440/1112] items-center justify-center bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft">
+    <div className={className ?? "relative flex aspect-[1440/1112] items-center justify-center bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft"}>
       {animate ? (
         <video
           aria-hidden="true"
@@ -41,7 +41,7 @@ export function LightKnightsPreviewLoop({ src, poster, alt }: { src: string; pos
           <source src={src} type="video/mp4" />
         </video>
       ) : (
-        <Image src={poster} alt={alt} fill sizes="(max-width: 767px) 56vw, 330px" className="pointer-events-none object-contain" />
+        <Image src={poster} alt={alt} fill sizes={className ? "(max-width: 767px) calc(100vw - 40px), 600px" : "(max-width: 767px) 56vw, 330px"} className="pointer-events-none object-contain" />
       )}
     </div>
   )

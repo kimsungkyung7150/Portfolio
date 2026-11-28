@@ -15,9 +15,10 @@ const previews = [
   },
   {
     slug: "routoon",
-    image: "/projects/routoon/home.png",
-    alt: "Routoon 독자 서비스의 메인 배너와 인기 작품 목록이 함께 보이는 전체 화면",
-    caption: "실제 독자 서비스 · 메인 화면",
+    image: "/projects/routoon/routoon-live-tour-poster.webp",
+    alt: "라우툰 실제 독자 화면에서 추천 작품, 첫 화 읽기, 설정집을 보여주는 소개 영상",
+    caption: "실제 독자 서비스 · 추천 작품, 회차 읽기, 설정집",
+    video: "/projects/routoon/routoon-live-tour.mp4",
   },
   {
     slug: "light-knights",
@@ -67,7 +68,7 @@ export function ProjectsContent() {
           }
 
           return (
-            <article key={preview.slug} id={preview.slug === "haru" ? "haru-record" : undefined} className="min-w-0 scroll-mt-24">
+            <article key={preview.slug} id={preview.slug === "routoon" ? "routoon" : preview.slug === "haru" ? "haru-record" : undefined} className="min-w-0 scroll-mt-24">
               <Link
                 href={`/projects/${preview.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface hover:border-primarySoft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft"
@@ -87,13 +88,22 @@ export function ProjectsContent() {
                       </div>
                     )}
                     <div className="relative min-h-0 flex-1">
-                      <Image
-                        src={preview.image}
-                        alt={preview.alt}
-                        fill
-                        sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
-                        className="object-contain"
-                      />
+                      {preview.slug === "routoon" ? (
+                        <LightKnightsPreviewLoop
+                          src={preview.video}
+                          poster={preview.image}
+                          alt={preview.alt}
+                          className="absolute inset-0 flex items-center justify-center bg-[#10151d]"
+                        />
+                      ) : (
+                        <Image
+                          src={preview.image}
+                          alt={preview.alt}
+                          fill
+                          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
+                          className="object-contain"
+                        />
+                      )}
                     </div>
                   </div>
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
