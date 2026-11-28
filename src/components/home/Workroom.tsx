@@ -64,6 +64,20 @@ export function Workroom() {
           {/* This fixed-aspect, pre-compressed poster is also the CSS registration plane for the rain and hit areas. */}
           <img src="/workroom/desk-clear.webp" alt="" width={1672} height={941} fetchPriority="high" />
         </picture>
+        {/* The wet glass stays in the scene; the canvas controls moving rain only. */}
+        <picture
+          className={styles.photo}
+          aria-hidden="true"
+          data-wet-glass
+          style={{
+            opacity: .74,
+            pointerEvents: "none",
+            clipPath: "polygon(86.97% 0, 100% 0, 100% 73.26%, 87.89% 69.79%, 88.22% 53.12%, 88.02% 51.76%, 86.97% 51.15%)",
+          }}
+        >
+          <source media="(max-width: 620px)" srcSet="/workroom/desk-small.webp" />
+          <img src="/workroom/desk.webp" alt="" width={1672} height={941} decoding="async" />
+        </picture>
         <WindowRain paused={paused} />
         <div className={styles.title}>
           <p className={styles.stack}>C# / ASP.NET / SQL Server</p>
@@ -83,7 +97,7 @@ export function Workroom() {
         </nav>
       </div>
       {opening && <div className={styles.portal} aria-hidden="true" />}
-      <button className={styles.rainToggle} type="button" aria-pressed={paused} aria-label="빗방울 효과 중지" onClick={() => setPaused(p => !p)}>
+      <button className={styles.rainToggle} type="button" aria-pressed={paused} aria-label="비 애니메이션 끄기" onClick={() => setPaused(p => !p)}>
         {paused ? "비 효과 켜기" : "비 효과 끄기"}
       </button>
     </section>
