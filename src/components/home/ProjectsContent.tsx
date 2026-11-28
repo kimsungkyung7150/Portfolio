@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLoop"
 import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
@@ -20,10 +21,10 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/portrait-meteor-combat-hud.webp",
-    alt: "빛의 기사단 세로 전투에서 메테오가 낙하하는 동안 마법사 발밑에 마법진이 펼쳐진 장면",
-    caption: "Unity 세로 전투 · 메테오 시전부터 착탄까지",
-    video: "/projects/light-knights/meteor-portrait-gameplay.mp4",
+    image: "/projects/light-knights/knight-mage-portrait-poster.webp",
+    alt: "빛의 기사단 세로 전투에서 마법사의 메테오가 오크 무리에 떨어지는 장면",
+    caption: "Unity 실제 전투 · 기사 삼연참 → 마법사 메테오",
+    video: "/projects/light-knights/knight-mage-portrait-loop.mp4",
   },
   {
     slug: "haru",
@@ -50,21 +51,9 @@ export function ProjectsContent() {
             return (
               <article key={preview.slug} id="light-knights" className="flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-xl border border-border bg-surface">
                 <figure className="border-b border-border">
-                  <div className="flex aspect-[1440/1112] items-center justify-center bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft">
-                    <video
-                      controls
-                      playsInline
-                      preload="none"
-                      poster={preview.image}
-                      aria-label="빛의 기사단 실제 전투 영상: 메테오 시전과 착탄"
-                      className="h-full w-full object-contain focus-visible:outline-2 focus-visible:outline-primarySoft"
-                    >
-                      <source src={preview.video} type="video/mp4" />
-                      <a href={preview.video}>전투 영상 파일 열기</a>
-                    </video>
-                  </div>
+                  <LightKnightsPreviewLoop src={preview.video} poster={preview.image} alt={preview.alt} />
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">
-                    {preview.caption} · 3초
+                    {preview.caption} · 7초
                   </figcaption>
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">
