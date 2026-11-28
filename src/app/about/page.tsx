@@ -17,11 +17,10 @@ const principles = [
 
 const currentFocus = [
   "여러 AI의 업무 기록을 근거와 함께 기억하는 비서 하루 · Memory OS",
-  "AI 웹소설 생성·품질 검증 플랫폼 Routoon",
-  "WPF 기반 AI 게임 에셋 제작 도구 ShowRoom",
-  "Routoon 연동 Unity WebGL 방치형 게임",
-  "Unity WebGL 랜덤 디펜스 게임",
-  "레거시 실행 흐름 분석 도구 ImpactSuite",
+  "개발 중인 AI 웹소설 생성·품질 검증 플랫폼 Routoon",
+  "개발 중인 WPF 기반 AI 게임 에셋 제작 도구 ShowRoom",
+  "개발 중인 모바일 RPG 빛의 기사단",
+  "개발을 종료한 레거시 실행 흐름 분석 도구 ImpactSuite",
 ]
 
 export default function AboutPage() {

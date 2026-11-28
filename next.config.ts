@@ -16,6 +16,13 @@ const sharedContentPolicy = [
 const appScriptPolicy = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`;
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return ["idle-game", "random-defense"].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: "/projects",
+      permanent: false,
+    }));
+  },
   headers() {
     return [
       {
