@@ -100,13 +100,12 @@ export function Workroom() {
         </nav>
       </div>
       {opening && <div className={styles.portal} aria-hidden="true" />}
-      <button className={styles.themeToggle} type="button" aria-label="테마: 맑은 낮" aria-pressed={sunny} onClick={() => setSunny(s => !s)}>
+      <button className={styles.themeToggle} type="button" aria-label="낮 모드" aria-pressed={sunny} onClick={() => setSunny(s => !s)}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" aria-hidden="true">
           {sunny ? <><circle cx="10" cy="10" r="3.2" /><path d="M10 1.9v2m0 12.2v2m8.1-8.1h-2M3.9 10h-2m2.4-5.7 1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4" /></>
             : <><path d="M5.5 12.1a3.1 3.1 0 1 1 .4-6.2 4.3 4.3 0 0 1 8 1.1 2.6 2.6 0 1 1 .5 5.1" /><path d="m7.3 14.4-.8 1.9m4.8-1.9-.8 1.9m4.7-1.9-.8 1.9" /></>}
         </svg>
-        <span>테마</span>
-        <span className={styles.themeState}>{sunny ? "맑은 낮" : "비 오는 밤"}</span>
+        <span>{sunny ? "낮" : "밤"}</span>
       </button>
     </section>
   )
