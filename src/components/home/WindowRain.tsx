@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react"
 type Drop = {
   x: number; y: number; radius: number; speed: number; release: number;
   impact: number; trail: number; angle: number; light: number; age: number; life: number
+  flatten: number; drag: number; beads: { x: number; y: number }[]
 }
 
 type OutsideRain = {x: number; y: number; length: number; speed: number; opacity: number; drift: number}
@@ -17,12 +18,15 @@ export function WindowRain({ paused }: { paused: boolean }) {
     const context = canvas?.getContext("2d")
     if (!canvas || !context) return
     const ctx = context
+    const backdrop = canvas.parentElement?.querySelector<HTMLImageElement>("picture img")
+    // The crop shares the position and aspect of the CSS canvas over the full photograph.
+    const cropX = .8684, cropW = .1316, cropH = .7545
     const motion = matchMedia("(prefers-reduced-motion: reduce)")
     const w = 220, h = 710
     let frame = 0, visible = true, last = 0, spawnIn = .08
     const drops: Drop[] = []
     const mobile = matchMedia("(max-width: 620px)").matches
-    const limit = mobile ? 35 : 57
+    const limit = mobile ? 29 : 47
     const distant: OutsideRain[] = []
     const wind = (t: number) => .1 + .028 * Math.sin(t * .0017)
     function rainLine(first: boolean): OutsideRain {
@@ -41,13 +45,14 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
     function add(impact: boolean) {
       if (drops.length >= limit) return
-      const heavy = Math.random() > .77
-      const r = heavy ? 2.5 + Math.random() * 3 : .85 + Math.random() ** 1.7 * 2.65
+      const heavy = Math.random() > .83
+      const r = heavy ? 2.1 + Math.random() * 2.7 : .85 + Math.random() ** 2 * 1.8
       drops.push({
         x: 5 + Math.random() * (w - 10), y: 6 + Math.random() * (h - 16),
-        radius: r, speed: 0, release: heavy ? .15 + Math.random() * .8 : 1.2 + Math.random() * 7.0,
-        impact: impact ? (heavy ? .26 : .17) : 0, trail: 0, angle: Math.random() * Math.PI * 2,
-        light: .64 + Math.random() * .36, age: 0, life: 7 + Math.random() * 10,
+        radius: r, speed: 0, release: heavy ? .23 + Math.random() * 1.8 : 1.5 + Math.random() * 8.0,
+        impact: impact ? (heavy ? .13 : .075) : 0, trail: 0, angle: Math.random() * Math.PI * 2,
+        light: .55 + Math.random() * .45, age: 0, life: 8 + Math.random() * 12,
+        flatten: .68 + Math.random() * .42, drag: .64 + Math.random() * .63, beads: [],
       })
     }
     function paint(dt: number, now: number) {
@@ -69,63 +74,87 @@ export function WindowRain({ paused }: { paused: boolean }) {
       ctx.globalAlpha = 1
       for (const d of drops) {
         const r = d.radius
-        const stretch = 1 + Math.min(d.speed / 115, .75)
-        if (d.trail > 2) {
-          const length = Math.min(d.trail, 38 + r * 22)
-          const g = ctx.createLinearGradient(0, d.y - length, 0, d.y)
-          g.addColorStop(0, "rgba(173,209,237,0)")
-          g.addColorStop(.42, "rgba(34,67,101,.26)")
-          g.addColorStop(.82, "rgba(147,192,228,.25)")
-          g.addColorStop(1, "rgba(233,246,255,.64)")
+        const presence = Math.min(1, Math.max(0, (d.life - d.age) * 1.7), d.age * 8 + .08)
+        const wet = Math.min(1, d.speed / 100)
+        const rx = r * (1 - wet * .22)
+        const ry = r * (d.flatten + wet * .70 + d.impact * 2.4)
+        const points = d.beads
+        if (points.length > 1 && d.trail > 5) {
+          const first = points[0]
+          const g = ctx.createLinearGradient(first.x, first.y, d.x, d.y)
+          g.addColorStop(0, "rgba(9,29,48,0)")
+          g.addColorStop(.36, "rgba(11,30,57,.13)")
+          g.addColorStop(.82, "rgba(137,173,199,.20)")
+          g.addColorStop(1, "rgba(157,190,214,.15)")
           ctx.strokeStyle = g
-          ctx.lineWidth = Math.max(.75, r * .62)
+          ctx.globalAlpha = presence * d.light
+          ctx.lineCap = "round"
+          ctx.lineWidth = Math.max(.65, r * .47)
           ctx.beginPath()
-          const sway = (y: number) => d.x + (Math.sin(d.angle + y * .053) - Math.sin(d.angle + d.y * .053)) * Math.min(3.2, r * .72)
-          ctx.moveTo(sway(d.y - length), d.y - length)
-          for (let k = 7; k >= 0; k--) {
-            const y = d.y - length * k / 8
-            ctx.lineTo(sway(y), y)
+          ctx.moveTo(first.x, first.y)
+          for (let k = 1; k < points.length; k++) {
+            const p = points[k], prev = points[k - 1]
+            ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + p.x) / 2, (prev.y + p.y) / 2)
           }
+          ctx.lineTo(d.x, d.y)
           ctx.stroke()
         }
+
         ctx.save()
         ctx.translate(d.x, d.y)
-        ctx.scale(1, stretch)
-        const lens = ctx.createRadialGradient(-r * .29, -r * .30, .02, 0, 0, r * 1.05)
-        lens.addColorStop(0, "rgba(213,235,255,.29)")
-        lens.addColorStop(.37, "rgba(95,142,190,.14)")
-        lens.addColorStop(.72, "rgba(9,24,42,.59)")
-        lens.addColorStop(1, "rgba(155,197,233,.28)")
-        ctx.globalAlpha = d.light * Math.min(1, Math.max(0, (d.life - d.age) * 2.4))
-        ctx.fillStyle = lens
+        ctx.rotate(Math.sin(d.angle + d.y * .014) * .20)
         ctx.beginPath()
-        ctx.ellipse(0, 0, r, r * .9, 0, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.strokeStyle = "rgba(224,242,255,.82)"
-        ctx.lineWidth = Math.max(.5, r * .18)
-        ctx.beginPath()
-        ctx.arc(0, 0, r * .63, 3.55, 4.8)
-        ctx.stroke()
+        ctx.moveTo(rx * -.85, ry * -.35)
+        ctx.bezierCurveTo(rx * -.48, -ry, rx * .48, -ry * 1.13, rx * .82, ry * -.42)
+        ctx.bezierCurveTo(rx * 1.3, ry * .45, rx * .50, ry * 1.12, rx * -.11, ry)
+        ctx.bezierCurveTo(rx * -.77, ry * 1.02, rx * -1.13, ry * .32, rx * -.85, ry * -.35)
+        ctx.closePath()
+        ctx.clip()
+        if (backdrop?.complete && backdrop.naturalWidth > 0) {
+          // Read an offset patch outside the bead, then compress and invert it as a tiny lens.
+          const sampleW = Math.min(45, 11 + r * 5)
+          const sampleH = Math.min(54, 15 + r * 6.2)
+          const x = Math.max(0, Math.min(w - sampleW, d.x - sampleW / 2 + Math.cos(d.angle) * r * 2))
+          const y = Math.max(0, Math.min(h - sampleH, d.y - sampleH * .56 - r * 2.3))
+          const bw = backdrop.naturalWidth, bh = backdrop.naturalHeight
+          ctx.globalAlpha = presence * (.43 + d.light * .33)
+          ctx.save()
+          ctx.scale(-1, -1)
+          ctx.drawImage(backdrop, (cropX + x / w * cropW) * bw, y / h * cropH * bh,
+            sampleW / w * cropW * bw, sampleH / h * cropH * bh, -rx * 1.25, -ry * 1.17, rx * 2.5, ry * 2.34)
+          ctx.restore()
+        }
+        const shade = ctx.createLinearGradient(0, -ry, 0, ry)
+        shade.addColorStop(0, "rgba(9,22,45,.57)")
+        shade.addColorStop(.40, "rgba(9,30,52,.17)")
+        shade.addColorStop(.72, "rgba(161,193,214,.02)")
+        shade.addColorStop(1, "rgba(145,179,205,.24)")
+        ctx.globalAlpha = presence * d.light
+        ctx.fillStyle = shade
+        ctx.fillRect(-rx * 1.3, -ry * 1.25, rx * 2.6, ry * 2.5)
+        const bloom = ctx.createRadialGradient(rx * .25, ry * .53, 0, rx * .25, ry * .53, Math.max(.45, r * .65))
+        bloom.addColorStop(0, "rgba(225,239,248,.33)")
+        bloom.addColorStop(.50, "rgba(187,209,226,.09)")
+        bloom.addColorStop(1, "rgba(163,193,218,0)")
+        ctx.fillStyle = bloom
+        ctx.fillRect(-rx * 1.3, -ry * 1.25, rx * 2.6, ry * 2.5)
         ctx.restore()
+
+        // A brief asymmetric spread for the larger hits, not a white starburst.
         if (d.impact > 0) {
-          const u = 1 - d.impact / (r > 2.5 ? .26 : .17)
-          const fade = (1 - u) ** 1.45
-          ctx.strokeStyle = "rgba(211,234,255," + (.86 * fade) + ")"
-          ctx.fillStyle = ctx.strokeStyle
-          ctx.lineWidth = .74
-          for (let k = 0; k < (r > 2.5 ? 6 : 3); k++) {
-            const a = d.angle + k * 1.06
-            const reach = r + (2.2 + r * 3.1) * u
-            const x = d.x + Math.cos(a) * reach
-            const y = d.y + Math.sin(a) * reach * .79 + u * u * 3
+          const fade = Math.min(1, d.impact / .105)
+          ctx.globalAlpha = fade * d.light * .26
+          ctx.fillStyle = "rgb(184,212,231)"
+          if (r > 2.3 && d.light > .67) {
+            const sweep = (1 - fade) * r * 1.1
             ctx.beginPath()
-            ctx.moveTo(x - Math.cos(a) * (1 + 2 * fade), y - Math.sin(a) * (1 + 2 * fade))
-            ctx.lineTo(x, y)
-            ctx.stroke()
-            ctx.fillRect(x, y, r > 2.5 ? 1.35 : .8, r > 2.5 ? 1.1 : .8)
+            ctx.ellipse(d.x + Math.cos(d.angle) * sweep, d.y + Math.sin(d.angle) * sweep,
+              r * (.64 + .55 * (1 - fade)), Math.max(.4, r * .26), d.angle, 0, Math.PI * 2)
+            ctx.fill()
           }
           d.impact -= dt
         }
+        ctx.globalAlpha = 1
       }
     }
 
@@ -151,10 +180,17 @@ export function WindowRain({ paused }: { paused: boolean }) {
         d.age += dt
         d.release -= dt
         if (d.release <= 0) {
-          d.speed = Math.min(235, d.speed + dt * (20 + d.radius * 13))
+          const friction = .58 + .42 * Math.sin(d.angle + d.y * .065) ** 2
+          d.speed += (Math.min(168, 20 + 29 * d.radius) * d.drag * friction - d.speed) * Math.min(1, dt * 2.25)
           d.y += d.speed * dt
-          d.x += Math.sin(d.angle + d.y * .064) * dt * (1 + d.speed / 18)
+          d.x += (Math.sin(d.angle + d.y * .055) * .10 + Math.cos(d.angle) * .017) * d.speed * dt
           d.trail += d.speed * dt
+          const lastPoint = d.beads.at(-1)
+          if (!lastPoint || d.y - lastPoint.y > 5.8) {
+            d.beads.push({ x: d.x, y: d.y })
+            const reach = Math.min(88, 17 + d.radius * 12)
+            while (d.beads.length > 1 && d.y - d.beads[0].y > reach) d.beads.shift()
+          }
         }
         if (d.age > d.life || d.y > h + 22 || d.x < -5 || d.x > w + 5) drops.splice(i, 1)
       }
@@ -167,9 +203,9 @@ export function WindowRain({ paused }: { paused: boolean }) {
           const reach = (a.radius + b.radius) * .78
           const dx = a.x - b.x, dy = a.y - b.y
           if (dx * dx + dy * dy > reach * reach) continue
-          if (b.speed > a.speed) { a.x = b.x; a.y = b.y; a.angle = b.angle }
+          if (b.speed > a.speed) { a.x = b.x; a.y = b.y; a.angle = b.angle; a.beads = b.beads }
           a.radius = Math.min(6.4, Math.hypot(a.radius, b.radius))
-          a.speed = Math.min(235, Math.max(a.speed, b.speed) + 9)
+          a.speed = Math.min(175, Math.max(a.speed, b.speed) + 9)
           a.life = Math.max(a.life, a.age + 3)
           a.release = 0
           a.trail = Math.max(a.trail, b.trail)
@@ -192,7 +228,10 @@ export function WindowRain({ paused }: { paused: boolean }) {
       }
     }
 
-    for (let i = 0; i < Math.floor(limit * .4); i++) add(false)
+    for (let i = 0; i < Math.floor(limit * .57); i++) {
+      add(false)
+      drops[i].age = .2 + Math.random() * 2.2
+    }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       sync()
@@ -210,5 +249,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="photo-refraction" aria-hidden="true" />
 }
