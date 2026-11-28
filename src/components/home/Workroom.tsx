@@ -7,7 +7,7 @@ import { WindowRain } from "./WindowRain"
 import styles from "./workroom.module.css"
 
 const doors = [
-  { id: "work", href: "/experience", label: "경력·업무 프로젝트" },
+  { id: "work", href: "/work-projects", label: "업무 프로젝트" },
   { id: "personal", href: "/projects", label: "개인 프로젝트" },
 ] as const
 
@@ -85,7 +85,6 @@ export function Workroom() {
         <div className={styles.title}>
           <p className={styles.stack}>C# / ASP.NET / SQL Server</p>
           <h1 id="desk-title">개발자의<br/> 작업실</h1>
-          <p className={styles.career}>업무 시스템을 개발해 온<br/> <strong>8년 6개월</strong></p>
         </div>
         <nav className={styles.doors} aria-label="포트폴리오 바로가기">
           {doors.map(door => (

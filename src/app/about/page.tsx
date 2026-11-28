@@ -80,8 +80,8 @@ export default function AboutPage() {
         <Link href="/projects" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-white">
           프로젝트 보기
         </Link>
-        <Link href="/experience" className="inline-flex min-h-11 items-center rounded-lg border border-borderStrong px-4 text-sm font-semibold text-textPrimary">
-          경력 보기
+        <Link href="/work-projects" className="inline-flex min-h-11 items-center rounded-lg border border-borderStrong px-4 text-sm font-semibold text-textPrimary">
+          업무 프로젝트
         </Link>
       </div>
     </div>

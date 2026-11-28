@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const description = "8년 6개월간 C#·ASP.NET·MS SQL Server로 인사·채용, 재고·도매 등 업무 시스템을 개발한 경력과 대표 실무 사례를 소개합니다."
+const description = "C#·ASP.NET·MS SQL Server 기반 업무 시스템 구축·개선 사례와 개인 프로젝트를 소개합니다."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-seven-pied-70.vercel.app"),
