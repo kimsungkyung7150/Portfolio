@@ -479,6 +479,15 @@ export default async function ProjectDetailPage({
           {project.slug === "routoon" && <p className="mb-5 text-sm leading-7 text-textSecondary">메인·읽기는 다크 테마, 목록·상세는 라이트 테마로 캡처한 기록입니다. 현재 서비스의 모든 화면이 동일한 테마라는 의미는 아닙니다.</p>}
           {project.slug === "showroom" ? (
             <div className="space-y-6">
+              <section className="overflow-hidden rounded-xl border border-border bg-surface">
+                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">빛의 기사단 · 삼연참 막타 모션 검토</h3>
+                <LightKnightsPreviewLoop
+                  src="/projects/showroom/showroom-knight-loop.mp4"
+                  poster="/projects/showroom/showroom-knight-poster.webp"
+                  alt="쇼룸에서 같은 기사 원화와 삼연참 막타를 재생해 확인하는 실제 화면"
+                  className="relative mx-auto aspect-[784/500] w-full max-w-[784px] bg-[#202d3e]"
+                />
+              </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
                 <p>상단은 동일 여성 기사 원화와 8방향 결과를 비교한 예시입니다. 원화와 결과의 세부 차이는 아래 원본으로 확인하세요.</p>
                 <div className="mt-3 flex flex-wrap gap-3">

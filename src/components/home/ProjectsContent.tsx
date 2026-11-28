@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 
 import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLoop"
@@ -9,9 +8,9 @@ import { getProjectDetail } from "@/lib/projectDetails"
 const previews = [
   {
     slug: "showroom",
-    image: "/projects/showroom/pipeline-running.png",
-    alt: "ShowRoom WPF에서 입력 원화를 확인하는 실제 화면",
-    caption: "실제 WPF 화면 · 입력 원화 검수",
+    image: "/projects/showroom/showroom-knight-poster.webp",
+    video: "/projects/showroom/showroom-knight-loop.mp4",
+    alt: "쇼룸 모션 검토 화면에서 빛의 기사단 기사 원화와 삼연참 막타를 확인하는 장면",
   },
   {
     slug: "routoon",
@@ -67,7 +66,7 @@ export function ProjectsContent() {
           }
 
           return (
-            <article key={preview.slug} id={preview.slug === "routoon" ? "routoon" : preview.slug === "haru" ? "haru-record" : undefined} className="min-w-0 scroll-mt-24">
+            <article key={preview.slug} id={preview.slug === "haru" ? "haru-record" : preview.slug} className="min-w-0 scroll-mt-24">
               <Link
                 href={`/projects/${preview.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface hover:border-primarySoft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft"
@@ -87,27 +86,14 @@ export function ProjectsContent() {
                       </div>
                     )}
                     <div className="relative min-h-0 flex-1">
-                      {"video" in preview ? (
-                        <LightKnightsPreviewLoop
-                          src={preview.video}
-                          poster={preview.image}
-                          alt={preview.alt}
-                          className="absolute inset-0 flex items-center justify-center bg-[#10151d]"
-                        />
-                      ) : (
-                        <Image
-                          src={preview.image}
-                          alt={preview.alt}
-                          fill
-                          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
-                          className="object-contain"
-                        />
-                      )}
+                      <LightKnightsPreviewLoop
+                        src={preview.video}
+                        poster={preview.image}
+                        alt={preview.alt}
+                        className="absolute inset-0 flex items-center justify-center bg-[#10151d]"
+                      />
                     </div>
                   </div>
-                  {preview.slug === "showroom" && (
-                    <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
-                  )}
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div className="flex flex-wrap gap-2">
