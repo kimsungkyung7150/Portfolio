@@ -45,8 +45,8 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
     function add(impact: boolean) {
       if (drops.length >= limit) return
-      const heavy = Math.random() > .83
-      const r = heavy ? 2.1 + Math.random() * 2.7 : .85 + Math.random() ** 2 * 1.8
+      const heavy = Math.random() > .90
+      const r = heavy ? 1.55 + Math.random() * .95 : .68 + Math.random() ** 1.7 * 1.15
       drops.push({
         x: 5 + Math.random() * (w - 10), y: 6 + Math.random() * (h - 16),
         radius: r, speed: 0, release: heavy ? .23 + Math.random() * 1.8 : 1.5 + Math.random() * 8.0,
@@ -77,7 +77,7 @@ export function WindowRain({ paused }: { paused: boolean }) {
         const presence = Math.min(1, Math.max(0, (d.life - d.age) * 1.7), d.age * 8 + .08)
         const wet = Math.min(1, d.speed / 100)
         const rx = r * (1 - wet * .22)
-        const ry = r * (d.flatten + wet * .70 + d.impact * 2.4)
+        const ry = r * (d.flatten + wet * .34 + d.impact * 1.35)
         const points = d.beads
         if (points.length > 1 && d.trail > 5) {
           const first = points[0]
@@ -89,7 +89,7 @@ export function WindowRain({ paused }: { paused: boolean }) {
           ctx.strokeStyle = g
           ctx.globalAlpha = presence * d.light
           ctx.lineCap = "round"
-          ctx.lineWidth = Math.max(.65, r * .47)
+          ctx.lineWidth = Math.max(.58, r * .36)
           ctx.beginPath()
           ctx.moveTo(first.x, first.y)
           for (let k = 1; k < points.length; k++) {
@@ -204,7 +204,7 @@ export function WindowRain({ paused }: { paused: boolean }) {
           const dx = a.x - b.x, dy = a.y - b.y
           if (dx * dx + dy * dy > reach * reach) continue
           if (b.speed > a.speed) { a.x = b.x; a.y = b.y; a.angle = b.angle; a.beads = b.beads }
-          a.radius = Math.min(6.4, Math.hypot(a.radius, b.radius))
+          a.radius = Math.min(2.85, Math.hypot(a.radius, b.radius))
           a.speed = Math.min(175, Math.max(a.speed, b.speed) + 9)
           a.life = Math.max(a.life, a.age + 3)
           a.release = 0
@@ -249,5 +249,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="photo-refraction" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" aria-hidden="true" />
 }
