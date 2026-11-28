@@ -24,6 +24,10 @@ const previews = [
     alt: "빛의 기사단에서 마법사가 화염 마법을 시전하는 모바일 RPG 전투 화면",
     caption: "Unity 전투 화면",
   },
+  {
+    slug: "haru",
+    caption: "하루 · 업무 기록 처리 흐름",
+  },
 ] as const
 
 export function ProjectsContent() {
@@ -32,15 +36,15 @@ export function ProjectsContent() {
       <header className="mb-7 max-w-2xl">
         <p className="font-mono text-xs font-semibold tracking-widest text-primarySoft">PERSONAL PROJECTS</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
-        <p className="mt-3 text-sm leading-7 text-textSecondary">개발 중인 세 프로젝트의 실제 화면과 설계·구현 내용을 소개합니다.</p>
+        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 실제 화면과 설계·구현 내용을 소개합니다.</p>
       </header>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {previews.map((preview) => {
           const project = getProjectDetail(preview.slug)
           if (!project) return null
 
           return (
-            <article key={preview.slug} className="min-w-0">
+            <article key={preview.slug} id={preview.slug === "haru" ? "haru-record" : undefined} className="min-w-0 scroll-mt-24">
               <Link
                 href={`/projects/${preview.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface hover:border-primarySoft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft"
@@ -59,21 +63,40 @@ export function ProjectsContent() {
                         </span>
                       </div>
                     )}
-                    <div className="relative min-h-0 flex-1">
-                      <Image
-                        src={preview.image}
-                        alt={preview.alt}
-                        fill
-                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-                        className="object-contain"
-                      />
-                    </div>
+                    {preview.slug === "haru" ? (
+                      <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 bg-gradient-to-br from-primarySoft/10 via-backgroundSoft to-backgroundSoft px-5 py-4 sm:px-8">
+                        <div>
+                          <p className="font-mono text-[10px] font-semibold tracking-widest text-primarySoft">MEMORY OS</p>
+                          <p className="mt-2 text-lg font-semibold text-textPrimary">기록에서 인수인계까지</p>
+                        </div>
+                        <ol className="grid grid-cols-2 gap-2 text-xs sm:gap-3">
+                          {["업무 기록 제출", "원문·첨부 보존", "검색·근거 검증", "인수인계 정리"].map((step, index) => (
+                            <li key={step} className="flex items-center gap-2 rounded-lg border border-border bg-surface p-2 text-textPrimary sm:p-3">
+                              <span aria-hidden="true" className="font-mono text-primarySoft">0{index + 1}</span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    ) : (
+                      <div className="relative min-h-0 flex-1">
+                        <Image
+                          src={preview.image}
+                          alt={preview.alt}
+                          fill
+                          sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
                   </div>
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div className="flex flex-wrap gap-2">
-                    <Badge variant="warning">개발 중</Badge>
+                    <Badge variant={preview.slug === "haru" ? project.statusVariant : "warning"}>
+                      {preview.slug === "haru" ? project.status : "개발 중"}
+                    </Badge>
                     <Badge variant="default">{project.type}</Badge>
                   </div>
                   <h2 className="text-xl font-semibold">{project.title}</h2>
