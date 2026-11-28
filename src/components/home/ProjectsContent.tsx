@@ -21,10 +21,10 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/knight-mage-portrait-poster.webp",
-    alt: "빛의 기사단 세로 전투에서 마법사의 메테오가 오크 무리에 떨어지는 장면",
-    caption: "Unity 실제 전투 · 기사 삼연참 → 마법사 메테오",
-    video: "/projects/light-knights/knight-mage-portrait-loop.mp4",
+    image: "/projects/light-knights/party-combat-15x-poster.webp",
+    alt: "빛의 기사단 세로 전투에서 마법사의 메테오가 오크 무리에 명중해 크리티컬 피해를 입히는 장면",
+    caption: "Unity 전투 테스트 · 삼연참 → 메테오 → 트리플샷 · 1.5배속",
+    video: "/projects/light-knights/party-combat-15x-loop.mp4",
   },
   {
     slug: "haru",
