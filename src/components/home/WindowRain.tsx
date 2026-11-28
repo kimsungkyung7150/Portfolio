@@ -30,13 +30,15 @@ export function WindowRain({ paused }: { paused: boolean }) {
     const distant: OutsideRain[] = []
     const wind = (t: number) => .1 + .028 * Math.sin(t * .0017)
     function rainLine(first: boolean): OutsideRain {
-      const speed = 270 + Math.random() * 360
+      const near = Math.random() < .38
+      const speed = near ? 455 + Math.random() * 320 : 260 + Math.random() * 270
       return {x: Math.random() * (w + 160) - 80,
         y: first ? Math.random() * h : -30 - Math.random() * 170,
-        speed, drift: .055 + Math.random() * .08, length: 18 + Math.random() * 46,
-        opacity: .10 + Math.random() * .24}
+        speed, drift: .055 + Math.random() * .09,
+        length: near ? 41 + Math.random() * 55 : 18 + Math.random() * 42,
+        opacity: near ? .49 + Math.random() * .26 : .22 + Math.random() * .26}
     }
-    for (let i = 0; i < (mobile ? 23 : 37); i++) distant.push(rainLine(true))
+    for (let i = 0; i < (mobile ? 39 : 63); i++) distant.push(rainLine(true))
     const clear = () => ctx.clearRect(0, 0, w, h)
     const stop = () => {
       cancelAnimationFrame(frame)
@@ -61,11 +63,11 @@ export function WindowRain({ paused }: { paused: boolean }) {
         const dx = d.length * (wind(now) + d.drift)
         const mist = ctx.createLinearGradient(d.x - dx, d.y - d.length, d.x, d.y)
         mist.addColorStop(0, "rgba(184,214,239,0)")
-        mist.addColorStop(.68, "rgba(169,203,235,.48)")
+        mist.addColorStop(.68, "rgba(190,217,240,.69)")
         mist.addColorStop(1, "rgba(201,226,251,.02)")
-        ctx.globalAlpha = d.opacity
+        ctx.globalAlpha = d.opacity * (.71 + .29 * Math.sin(now * .0014 + d.drift * 16) ** 2)
         ctx.strokeStyle = mist
-        ctx.lineWidth = d.speed > 500 ? 1.9 : 1.12
+        ctx.lineWidth = d.speed > 500 ? 2.65 : 1.55
         ctx.beginPath()
         ctx.moveTo(d.x - dx, d.y - d.length)
         ctx.lineTo(d.x, d.y)
@@ -249,5 +251,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-strength="shower" aria-hidden="true" />
 }
