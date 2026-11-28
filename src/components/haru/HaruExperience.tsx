@@ -17,12 +17,12 @@ const scenarios = [
   {
     label: "회상",
     actor: "사용자 → 하루",
-    question: "이번 복구는 왜 했고, 무엇이 남았어?",
-    title: "이유와 현재 상태를 구분해 답합니다.",
-    lines: ["미전송과 실패 입력을 구분해 안전하게 복구", "벡터 8개를 추가 저장해 26/27까지 복구", "미확정 1개와 과거 품질 평가 FAIL은 유지"],
-    source: "실제 하루 답변 검수 · 2026.10.23",
-    excerpt: "원래 UNKNOWN 벡터 1개는 결과가 없어 재전송 없이 복구할 수 없다. 이번 SQL 재확인에서도 26개 저장·UNKNOWN 1개의 결과 0건이었다.",
-    footer: "답변 · 선택 인용 · 원문 해시 저장 및 재조회",
+    question: "포트폴리오에 하루를 소개한 이유가 뭐야?",
+    title: "저장된 업무 기록에서 변경 이유를 찾습니다.",
+    lines: ["하루의 사용 흐름과 답변 근거를 보여주기 위해 사례를 추가했습니다.", "보고서에 적힌 변경 내용과 별도로 확인한 결과를 구분합니다.", "원문에서 답변의 근거가 된 구절을 확인할 수 있습니다."],
+    source: "하루 포트폴리오 인수인계 · 2026.10.24",
+    excerpt: "업무 기억 시스템 '하루'의 실제 사용 흐름과 근거 검증 방식을 포트폴리오 방문자에게 설명하기 위해 사례 공개 페이지를 구성·배포했다고 사용자 기록에 보고됨.",
+    footer: "관련 기록 검색 · 원문 근거 확인 · 답변",
   },
   {
     label: "후속 질문",
@@ -47,7 +47,7 @@ const scenarios = [
 ]
 
 export function HaruExperience({ compact = false }: { compact?: boolean }) {
-  const [active, setActive] = useState(compact ? 0 : 1)
+  const [active, setActive] = useState(compact ? 0 : 3)
   const id = useId()
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const scenario = scenarios[active]
