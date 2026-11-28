@@ -20,9 +20,9 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/portrait-meteor-descent.webp",
-    alt: "빛의 기사단 세로 전투에서 불타는 메테오가 오크 무리를 향해 떨어지는 장면",
-    caption: "Unity 세로 전투 · 메테오 낙하",
+    image: "/projects/light-knights/portrait-meteor-ground-seal.webp",
+    alt: "빛의 기사단 세로 전투에서 메테오가 낙하하는 동안 마법사 발밑에 마법진이 펼쳐진 장면",
+    caption: "Unity 세로 전투 · 메테오와 마법진",
   },
   {
     slug: "haru",
