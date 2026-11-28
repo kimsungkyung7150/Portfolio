@@ -3,7 +3,7 @@
 .photo,.photo img{display:block;position:absolute;inset:0;width:100%;height:100%}
 .photo img{object-fit:fill}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#11130d42 0%,transparent 38%);z-index:1}
-.stage :global(.desk-rain){position:absolute;z-index:1;pointer-events:none;left:86.84%;top:0;width:13.16%;height:75.45%;clip-path:polygon(0 0,100% 0,100% 100%,12% 93%,10% 68%,0 66%);opacity:.92}
+.stage :global(.desk-rain){position:absolute;z-index:1;pointer-events:none;left:86.84%;top:0;width:13.16%;height:75.45%;clip-path:polygon(1% 0,100% 0,100% 97.1%,8% 92.5%,10.5% 70.4%,9% 68.6%,1% 67.8%);opacity:.98}
 .title{position:absolute;z-index:2;top:27%;left:5.2%;width:26%;text-shadow:0 2px 18px #0a0a08}
 .stack{font-size:clamp(11px,1.15vw,16px);font-weight:620;color:#d0cbbf}
 .title h1{font-size:clamp(27px,5.2vw,95px);font-weight:760;letter-spacing:-.075em;line-height:1.04;margin-top:.17em}
@@ -15,15 +15,25 @@
 .personal{left:78.2%;width:10.5%;top:51.1%;height:30.1%;--door-tint:#f3d7b7}
 .hit{position:absolute;inset:0;border-radius:inherit;border:1px solid transparent;transition:background-color .17s,border-color .17s,box-shadow .17s}
 .label{position:absolute;left:6%;bottom:14%;display:inline-flex;align-items:center;min-height:44px;gap:.7em;white-space:nowrap;padding:0 .85em;border:1px solid #fbf4e42b;border-radius:5px;background:#121612e8;color:#fff7e7;font-size:clamp(12px,1.2vw,18px);font-weight:700}
-.label span{color:var(--door-tint)}
+
 .personal .label{left:50%;bottom:-22%;transform:translateX(-50%)}
 .doors a:focus-visible{outline:2px solid #ffefcd}
 .doors a:is(:hover,:focus-visible) .hit{border-color:var(--door-tint);background-color:#fff6db0a;box-shadow:0 0 24px #fff6db46}
 .doors a:is(:hover,:focus-visible) .label{border-color:var(--door-tint)}
-.room[data-opening] .stage{animation:enter-device .265s cubic-bezier(.23,.63,.31,1) both}
-.room[data-opening=work] .stage{transform-origin:51.8% 43%}
-.room[data-opening=personal] .stage{transform-origin:83% 65%}
-@keyframes enter-device{to{transform:scale(1.09);opacity:.23}}
+.screen{position:absolute;inset:2.1% 1.2% 3.5%;pointer-events:none}
+.personal .screen{inset:6% 20% 12% 15%}
+.room[data-opening] .stage{transform-origin:var(--origin-x) var(--origin-y);animation:push-into-screen .55s cubic-bezier(.5,.04,.27,1) both}
+.room[data-opening] :is(.label,.title,.rainToggle,.hit){animation:leave-workroom .16s ease both}
+.portal{position:fixed;inset:0;z-index:5;pointer-events:none;background:#101311;animation:open-portal .55s cubic-bezier(.51,.09,.31,1) both}
+.room[data-opening=personal] .portal{background:#15141a}
+@keyframes leave-workroom{to{opacity:0}}
+@keyframes push-into-screen{0%{transform:translate(0,0) scale(1)} 100%{transform:translate(var(--pan-x),var(--pan-y)) scale(var(--zoom))}}
+@keyframes open-portal{
+  0%{clip-path:inset(var(--screen-top) var(--screen-right) var(--screen-bottom) var(--screen-left) round 8px);opacity:0}
+  23%{opacity:.08}
+  80%{opacity:.92}
+  100%{clip-path:inset(0 round 0);opacity:1}
+}
 .rainToggle{position:absolute;z-index:4;right:2%;bottom:1%;min-height:44px;padding:0 13px;border:0;border-radius:4px;background:#151614c9;color:#e7dece;font-size:12px;cursor:pointer}
 .rainToggle:focus-visible{outline:2px solid #fff4da}
 @media(max-width:620px){
@@ -40,7 +50,5 @@
   .work .label{left:-1.9vw}
   .personal .label{left:-3.8vw;top:calc(56.3vw - 28vw + 13px)}
   .rainToggle{bottom:auto;top:calc(126px + 56.3vw + 71px);right:6%}
-  .room[data-opening] .stage{animation:mobile-enter .265s ease both}
-  @keyframes mobile-enter{to{opacity:.23}}
 }
-@media(prefers-reduced-motion:reduce){.room[data-opening] .stage{animation:none!important}.hit{transition:none}.rainToggle{display:none}}
+@media(prefers-reduced-motion:reduce){ .room[data-opening] :is(.stage,.portal){animation:none!important}.hit{transition:none}.rainToggle{display:none}}
