@@ -20,13 +20,15 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/battle-fire-cast-20261119.png",
-    alt: "빛의 기사단에서 마법사가 화염 마법을 시전하는 모바일 RPG 전투 화면",
-    caption: "Unity 전투 화면",
+    image: "/projects/light-knights/portrait-meteor-descent.webp",
+    alt: "빛의 기사단 세로 전투에서 불타는 메테오가 오크 무리를 향해 떨어지는 장면",
+    caption: "Unity 세로 전투 · 메테오 낙하",
   },
   {
     slug: "haru",
-    caption: "하루 · 업무 기록 처리 흐름",
+    image: "/projects/haru/demo-v2/handoff-generated.webp",
+    alt: "하루가 실제 시연에서 생성한 인수인계 문서의 작업 변경 사항 표",
+    caption: "하루 실제 시연 · 인수인계 문서 생성",
   },
 ] as const
 
@@ -63,32 +65,15 @@ export function ProjectsContent() {
                         </span>
                       </div>
                     )}
-                    {preview.slug === "haru" ? (
-                      <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 bg-gradient-to-br from-primarySoft/10 via-backgroundSoft to-backgroundSoft px-5 py-4 sm:px-8">
-                        <div>
-                          <p className="font-mono text-[10px] font-semibold tracking-widest text-primarySoft">MEMORY OS</p>
-                          <p className="mt-2 text-lg font-semibold text-textPrimary">기록에서 인수인계까지</p>
-                        </div>
-                        <ol className="grid grid-cols-2 gap-2 text-xs sm:gap-3">
-                          {["업무 기록 제출", "원문·첨부 보존", "검색·근거 검증", "인수인계 정리"].map((step, index) => (
-                            <li key={step} className="flex items-center gap-2 rounded-lg border border-border bg-surface p-2 text-textPrimary sm:p-3">
-                              <span aria-hidden="true" className="font-mono text-primarySoft">0{index + 1}</span>
-                              <span>{step}</span>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    ) : (
-                      <div className="relative min-h-0 flex-1">
-                        <Image
-                          src={preview.image}
-                          alt={preview.alt}
-                          fill
-                          sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"
-                          className="object-contain"
-                        />
-                      </div>
-                    )}
+                    <div className={preview.slug === "light-knights" ? "relative min-h-0 flex-1 bg-gradient-to-b from-[#1b2d40] via-[#172332] to-backgroundSoft" : "relative min-h-0 flex-1"}>
+                      <Image
+                        src={preview.image}
+                        alt={preview.alt}
+                        fill
+                        sizes={preview.slug === "light-knights" ? "(max-width: 767px) 44vw, 260px" : "(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 50vw, 600px"}
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">{preview.caption}</figcaption>
                 </figure>
