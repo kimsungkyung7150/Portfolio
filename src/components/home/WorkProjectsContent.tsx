@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ExperienceSummary } from "@/components/home/ExperienceSummary"
 
 const otherExperience = [
+  { domain: "HR Systems", title: "인사 시스템 운영·고도화", description: "운영 중인 인사 시스템의 기능을 개선하고, Slack과 Google Calendar 연동을 개발했습니다. 운영 장애 대응도 맡았습니다.", stack: "ASP.NET · MS SQL Server · REST API" },
   { domain: "Accounting", title: "회계 프로그램", description: "백엔드·프로시저·화면 개발을 맡아 매출 시점 관리와 환율 계산 등 회계 업무 자동화를 구현했습니다.", stack: "ASP.NET MVC · JavaScript · jQuery · MS SQL Server" },
   { domain: "B2B / Logistics", title: "B2B 쇼핑몰 · WMS 연동", description: "백엔드·프로시저·UI를 개발하고 화장품·케이팝 주문 시스템과 WMS를 연동한 자동 주문 처리를 구현했습니다.", stack: "ASP.NET MVC · JavaScript · jQuery" },
   { domain: "Approval", title: "전자결재 · 연차 관리", description: "화면과 기능 개발을 맡아 자동 결재선·대체 결재·전자서명 기능을 구현했습니다.", stack: "ASP.NET MVC · MS SQL Server · JavaScript · jQuery" },
@@ -22,7 +23,7 @@ export function WorkProjectsContent({ embedded = false }: { embedded?: boolean }
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primarySoft">Areas of Work</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-textPrimary">그 밖에 담당한 업무</h2>
             <p className="mt-4 max-w-[28rem] text-sm leading-7 text-textSecondary">
-              회계·전자결재를 비롯한 업무 시스템 개발과 운영 자동화 경험입니다.
+              인사·회계·전자결재 시스템 개발과 운영 자동화 경험입니다.
             </p>
           </div>
 
