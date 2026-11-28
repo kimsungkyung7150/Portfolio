@@ -8,9 +8,9 @@ import { getProjectDetail } from "@/lib/projectDetails"
 const previews = [
   {
     slug: "showroom",
-    image: "/projects/showroom/showroom-knight-poster.webp",
-    video: "/projects/showroom/showroom-knight-loop.mp4",
-    alt: "쇼룸 모션 검토 화면에서 빛의 기사단 기사 원화와 삼연참 막타를 확인하는 장면",
+    image: "/projects/showroom/showroom-iaido32-poster.webp",
+    video: "/projects/showroom/showroom-iaido32-loop.mp4",
+    alt: "쇼룸에서 검토한 빛의 기사단 기사 발도술 모션",
   },
   {
     slug: "routoon",

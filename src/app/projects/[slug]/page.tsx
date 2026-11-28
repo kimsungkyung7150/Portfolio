@@ -480,11 +480,11 @@ export default async function ProjectDetailPage({
           {project.slug === "showroom" ? (
             <div className="space-y-6">
               <section className="overflow-hidden rounded-xl border border-border bg-surface">
-                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">빛의 기사단 · 삼연참 막타 모션 검토</h3>
+                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">빛의 기사단 · 발도술 모션 검토</h3>
                 <LightKnightsPreviewLoop
-                  src="/projects/showroom/showroom-knight-loop.mp4"
-                  poster="/projects/showroom/showroom-knight-poster.webp"
-                  alt="쇼룸에서 같은 기사 원화와 삼연참 막타를 재생해 확인하는 실제 화면"
+                  src="/projects/showroom/showroom-iaido32-loop.mp4"
+                  poster="/projects/showroom/showroom-iaido32-poster.webp"
+                  alt="쇼룸에서 검토한 기사 발도술 32프레임. 발검부터 베기와 납도까지."
                   className="relative mx-auto aspect-[784/500] w-full max-w-[784px] bg-[#202d3e]"
                 />
               </section>
