@@ -28,29 +28,27 @@ export function WindowRain({ paused }: { paused: boolean }) {
     const mobile = matchMedia("(max-width: 620px)").matches
     const limit = mobile ? 29 : 47
     const distant: OutsideRain[] = []
-    const wind = (t: number) => .1 + .028 * Math.sin(t * .0017)
+    const wind = (t: number) => -.18 - .037 * Math.sin(t * .0017)
     function rainLine(first: boolean): OutsideRain {
-      const near = Math.random() < .38
-      const speed = near ? 455 + Math.random() * 320 : 260 + Math.random() * 270
-      return {x: Math.random() * (w + 160) - 80,
+      const speed = 270 + Math.random() * 360
+      return {x: Math.random() * (w + 128) - 10,
         y: first ? Math.random() * h : -30 - Math.random() * 170,
-        speed, drift: .055 + Math.random() * .09,
-        length: near ? 41 + Math.random() * 55 : 18 + Math.random() * 42,
-        opacity: near ? .49 + Math.random() * .26 : .22 + Math.random() * .26}
+        speed, drift: -.018 - Math.random() * .07, length: 18 + Math.random() * 46,
+        opacity: .15 + Math.random() * .25}
     }
-    for (let i = 0; i < (mobile ? 39 : 63); i++) distant.push(rainLine(true))
+    for (let i = 0; i < (mobile ? 24 : 38); i++) distant.push(rainLine(true))
     const clear = () => ctx.clearRect(0, 0, w, h)
     const stop = () => {
       cancelAnimationFrame(frame)
       frame = 0
       last = 0
     }
-    function add(impact: boolean) {
+    function add(impact: boolean, hit?: OutsideRain) {
       if (drops.length >= limit) return
       const heavy = Math.random() > .90
       const r = heavy ? 1.55 + Math.random() * .95 : .68 + Math.random() ** 1.7 * 1.15
       drops.push({
-        x: 5 + Math.random() * (w - 10), y: 6 + Math.random() * (h - 16),
+        x: hit?.x ?? 5 + Math.random() * (w - 10), y: hit?.y ?? 6 + Math.random() * (h - 16),
         radius: r, speed: 0, release: heavy ? .23 + Math.random() * 1.8 : 1.5 + Math.random() * 8.0,
         impact: impact ? (heavy ? .13 : .075) : 0, trail: 0, angle: Math.random() * Math.PI * 2,
         light: .55 + Math.random() * .45, age: 0, life: 8 + Math.random() * 12,
@@ -63,11 +61,11 @@ export function WindowRain({ paused }: { paused: boolean }) {
         const dx = d.length * (wind(now) + d.drift)
         const mist = ctx.createLinearGradient(d.x - dx, d.y - d.length, d.x, d.y)
         mist.addColorStop(0, "rgba(184,214,239,0)")
-        mist.addColorStop(.68, "rgba(190,217,240,.69)")
+        mist.addColorStop(.68, "rgba(169,203,235,.48)")
         mist.addColorStop(1, "rgba(201,226,251,.02)")
-        ctx.globalAlpha = d.opacity * (.71 + .29 * Math.sin(now * .0014 + d.drift * 16) ** 2)
+        ctx.globalAlpha = d.opacity
         ctx.strokeStyle = mist
-        ctx.lineWidth = d.speed > 500 ? 2.65 : 1.55
+        ctx.lineWidth = d.speed > 500 ? 1.9 : 1.12
         ctx.beginPath()
         ctx.moveTo(d.x - dx, d.y - d.length)
         ctx.lineTo(d.x, d.y)
@@ -169,13 +167,17 @@ export function WindowRain({ paused }: { paused: boolean }) {
         const d = distant[i]
         d.x += d.speed * (wind(now) + d.drift) * dt
         d.y += d.speed * dt
-        if (d.y - d.length > h || d.x > w + 30) distant[i] = rainLine(false)
+        if (d.y - d.length > h || d.x < -35) distant[i] = rainLine(false)
       }
       spawnIn -= dt
       if (spawnIn <= 0) {
-        add(true)
-        if (gust > .84 && Math.random() < .38) add(true)
-        spawnIn = .095 + Math.random() * .25 + (1 - gust) * .23
+        const crossing = distant.filter(d => d.x > 7 && d.x < w - 7 && d.y > 12 && d.y < h - 50)
+        const strike = crossing[Math.floor(Math.random() * crossing.length)]
+        if (strike) {
+          add(true, strike)
+          distant[distant.indexOf(strike)] = rainLine(false)
+        }
+        spawnIn = .19 + Math.random() * .29 + (1 - gust) * .18
       }
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]
@@ -251,5 +253,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-strength="shower" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-direction="toward-glass" aria-hidden="true" />
 }

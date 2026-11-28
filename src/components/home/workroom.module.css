@@ -23,7 +23,7 @@
 .screen{position:absolute;inset:2.1% 1.2% 3.5%;pointer-events:none}
 .personal .screen{inset:6% 20% 12% 15%}
 .room[data-opening] .stage{transform-origin:var(--origin-x) var(--origin-y);animation:push-into-screen .55s cubic-bezier(.5,.04,.27,1) both}
-.room[data-opening] :is(.label,.title,.rainToggle,.hit){animation:leave-workroom .16s ease both}
+.room[data-opening] :is(.label,.title,.themeToggle,.hit){animation:leave-workroom .16s ease both}
 .portal{position:fixed;inset:0;z-index:5;pointer-events:none;background:#101311;animation:open-portal .55s cubic-bezier(.51,.09,.31,1) both}
 .room[data-opening=personal] .portal{background:#15141a}
 @keyframes leave-workroom{to{opacity:0}}
@@ -34,8 +34,8 @@
   80%{opacity:.92}
   100%{clip-path:inset(0 round 0);opacity:1}
 }
-.rainToggle{position:absolute;z-index:4;right:2%;bottom:1%;min-height:44px;padding:0 13px;border:0;border-radius:4px;background:#151614c9;color:#e7dece;font-size:12px;cursor:pointer}
-.rainToggle:focus-visible{outline:2px solid #fff4da}
+.themeToggle{position:absolute;z-index:4;right:clamp(14px,3%,40px);top:clamp(12px,3vw,32px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #ffffff29;border-radius:8px;background:#171919e6;color:#f1e9dc;font-size:13px;font-weight:650;cursor:pointer;transition:color .25s,background .25s,border-color .25s}
+.themeToggle:focus-visible{outline:2px solid #fff4da}
 @media(max-width:620px){
   .room{min-height:100svh;padding:126px 0 116px}
   .stage::after{display:none}
@@ -49,6 +49,21 @@
   .label,.personal .label{top:calc(56.3vw - 11.55vw + 13px);left:50%;bottom:auto;transform:translateX(-50%);min-height:48px;justify-content:center;font-size:clamp(11px,3.45vw,15px);width:43vw;gap:.55em;background:#262821;border-color:#696457}
   .work .label{left:-1.9vw}
   .personal .label{left:-3.8vw;top:calc(56.3vw - 28vw + 13px)}
-  .rainToggle{bottom:auto;top:calc(126px + 56.3vw + 71px);right:6%}
+  .themeToggle{top:12px;right:6%;min-height:42px}
 }
-@media(prefers-reduced-motion:reduce){ .room[data-opening] :is(.stage,.portal){animation:none!important}.hit{transition:none}.rainToggle{display:none}}
+@media(prefers-reduced-motion:reduce){ .room[data-opening] :is(.stage,.portal){animation:none!important}.hit{transition:none}.sunPhoto,.room,.themeToggle{transition:none!important}}
+
+.sunPhoto{opacity:0;pointer-events:none;transition:opacity .48s ease}
+.room{transition:background-color .35s,color .35s}
+.room[data-theme=sun]{background:#e5d7c4;color:#252019}
+.room[data-theme=sun] .sunPhoto{opacity:1}
+.room[data-theme=sun] .stage::after{opacity:0}
+.room[data-theme=sun] :global(.desk-rain){opacity:0}
+.room[data-theme=sun] .title{text-shadow:none}
+.room[data-theme=sun] .stack,.room[data-theme=sun] .career,.room[data-theme=sun] .career strong{color:#1f1b16}
+.room[data-theme=sun] .themeToggle{background:#fff5e6ed;color:#292119;border-color:#4b3b2e59}
+.room[data-theme=sun] .themeToggle:focus-visible{outline-color:#342920}
+.themeToggle:hover{border-color:currentColor}
+.themeToggle svg{width:19px;height:19px;flex:none}
+.themeState{font-size:11px;border-left:1px solid currentColor;padding-left:8px;opacity:.8}
+@media(max-width:620px){.themeState{padding-left:6px}.room{padding-top:165px;padding-bottom:98px}}
