@@ -28,12 +28,13 @@ export function WindowRain({ paused }: { paused: boolean }) {
     const mobile = matchMedia("(max-width: 620px)").matches
     const limit = mobile ? 35 : 56
     const distant: OutsideRain[] = []
-    const wind = (t: number) => -.18 - .037 * Math.sin(t * .0017)
+    // A slight lean reads as wind without fighting the vertical runoff on the glass.
+    const wind = (t: number) => -.042 - .017 * Math.sin(t * .0017)
     function rainLine(first: boolean): OutsideRain {
       const speed = 270 + Math.random() * 360
       return {x: Math.random() * (w + 128) - 10,
         y: first ? Math.random() * h : -30 - Math.random() * 170,
-        speed, drift: -.018 - Math.random() * .07, length: 18 + Math.random() * 46,
+        speed, drift: -.004 - Math.random() * .019, length: 18 + Math.random() * 46,
         opacity: .15 + Math.random() * .25}
     }
     for (let i = 0; i < (mobile ? 24 : 38); i++) distant.push(rainLine(true))
@@ -254,5 +255,5 @@ export function WindowRain({ paused }: { paused: boolean }) {
     }
   }, [paused])
 
-  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-direction="toward-glass" data-runoff="frequent" aria-hidden="true" />
+  return <canvas ref={ref} width={220} height={710} className="desk-rain" data-optics="fine-photo-refraction" data-rain-direction="near-vertical" data-runoff="frequent" aria-hidden="true" />
 }
