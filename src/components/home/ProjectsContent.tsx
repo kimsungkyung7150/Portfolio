@@ -29,9 +29,10 @@ const previews = [
   },
   {
     slug: "haru",
-    image: "/projects/haru/demo-v2/handoff-generated.webp",
-    alt: "하루가 실제 시연에서 생성한 인수인계 문서의 작업 변경 사항 표",
-    caption: "하루 실제 시연 · 인수인계 문서 생성",
+    image: "/projects/haru/haru-real-workflow-poster.webp",
+    alt: "하루에서 업무 기록을 저장하고 변경 이유를 찾아 인수인계 문서를 확인하는 실제 화면",
+    caption: "실제 사용 영상 · 업무 기록 저장, 이전 작업 찾기, 인수인계 열람",
+    video: "/projects/haru/haru-real-workflow-loop.mp4",
   },
 ] as const
 
@@ -88,7 +89,7 @@ export function ProjectsContent() {
                       </div>
                     )}
                     <div className="relative min-h-0 flex-1">
-                      {preview.slug === "routoon" ? (
+                      {"video" in preview ? (
                         <LightKnightsPreviewLoop
                           src={preview.video}
                           poster={preview.image}
