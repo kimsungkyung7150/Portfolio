@@ -16,19 +16,72 @@ export function Workroom() {
   const router = useRouter()
   const [opening, setOpening] = useState<{ id: (typeof doors)[number]["id"]; geometry: CSSProperties }>()
   const [sunny, setSunny] = useState(false)
+  const [soundOn, setSoundOn] = useState(false)
+  const sound = useRef<HTMLAudioElement | null>(null)
+  const soundAttempt = useRef(0)
   const stage = useRef<HTMLDivElement>(null)
   const screens = useRef<Partial<Record<(typeof doors)[number]["id"], HTMLSpanElement | null>>>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const reset = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => {
     const restore = (event: PageTransitionEvent) => { if (event.persisted) setOpening(undefined) }
+    const syncVisibility = () => {
+      const player = sound.current
+      if (!player) return
+      if (document.hidden) player.pause()
+      else if (player.paused) playSound(player)
+    }
     window.addEventListener("pageshow", restore)
+    document.addEventListener("visibilitychange", syncVisibility)
     return () => {
       window.removeEventListener("pageshow", restore)
+      document.removeEventListener("visibilitychange", syncVisibility)
+      soundAttempt.current += 1
+      sound.current?.pause()
+      sound.current = null
       if (timer.current !== null) clearTimeout(timer.current)
       if (reset.current !== null) clearTimeout(reset.current)
     }
   }, [])
+
+  function playSound(player: HTMLAudioElement) {
+    const attempt = ++soundAttempt.current
+    void player.play().catch(() => {
+      if (sound.current !== player || soundAttempt.current !== attempt || document.hidden) return
+      player.pause()
+      sound.current = null
+      setSoundOn(false)
+    })
+  }
+
+  function soundPath(day: boolean) {
+    return day ? "/workroom/ambience/small-bird.mp3" : "/workroom/ambience/soft-rain.mp3"
+  }
+
+  function toggleSound() {
+    if (sound.current) {
+      soundAttempt.current += 1
+      sound.current.pause()
+      sound.current = null
+      setSoundOn(false)
+      return
+    }
+    const player = new Audio(soundPath(sunny))
+    player.loop = true
+    sound.current = player
+    setSoundOn(true)
+    playSound(player)
+  }
+
+  function toggleTheme() {
+    const next = !sunny
+    setSunny(next)
+    const player = sound.current
+    if (player) {
+      player.src = soundPath(next)
+      playSound(player)
+    }
+  }
 
   function enter(door: (typeof doors)[number]) {
     if (timer.current !== null || reset.current !== null) return true
@@ -101,13 +154,22 @@ export function Workroom() {
         <PublicHaru />
       </div>
       {opening && <div className={styles.portal} aria-hidden="true" />}
-      <button className={styles.themeToggle} type="button" aria-label="낮 모드" aria-pressed={sunny} onClick={() => setSunny(s => !s)}>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" aria-hidden="true">
-          {sunny ? <><circle cx="10" cy="10" r="3.2" /><path d="M10 1.9v2m0 12.2v2m8.1-8.1h-2M3.9 10h-2m2.4-5.7 1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4" /></>
-            : <><path d="M5.5 12.1a3.1 3.1 0 1 1 .4-6.2 4.3 4.3 0 0 1 8 1.1 2.6 2.6 0 1 1 .5 5.1" /><path d="m7.3 14.4-.8 1.9m4.8-1.9-.8 1.9m4.7-1.9-.8 1.9" /></>}
-        </svg>
-        <span>{sunny ? "낮" : "밤"}</span>
-      </button>
+      <div className={styles.roomControls}>
+        <button className={styles.themeToggle} type="button" aria-label="낮 모드" aria-pressed={sunny} onClick={toggleTheme}>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" aria-hidden="true">
+            {sunny ? <><circle cx="10" cy="10" r="3.2" /><path d="M10 1.9v2m0 12.2v2m8.1-8.1h-2M3.9 10h-2m2.4-5.7 1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4" /></>
+              : <><path d="M5.5 12.1a3.1 3.1 0 1 1 .4-6.2 4.3 4.3 0 0 1 8 1.1 2.6 2.6 0 1 1 .5 5.1" /><path d="m7.3 14.4-.8 1.9m4.8-1.9-.8 1.9m4.7-1.9-.8 1.9" /></>}
+          </svg>
+          <span>{sunny ? "낮" : "밤"}</span>
+        </button>
+        <button className={styles.themeToggle} type="button" aria-label="작업실 배경 소리" aria-pressed={soundOn} onClick={toggleSound}>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 8h3l4-3.3v10.6L6 12H3z" />
+            {soundOn ? <><path d="M12.7 7.3a4 4 0 0 1 0 5.4" /><path d="M15 5.4a6.7 6.7 0 0 1 0 9.2" /></> : <path d="m13 8 4 4m0-4-4 4" />}
+          </svg>
+          <span>{soundOn ? "소리 끄기" : "소리 켜기"}</span>
+        </button>
+      </div>
     </section>
   )
 }
