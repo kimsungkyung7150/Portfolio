@@ -414,8 +414,19 @@ export default async function ProjectDetailPage({
                 </header>
                 <LightKnightsPreviewLoop
                   {...showroomComparison}
+                  unoptimizedPoster
                   className="relative mx-auto aspect-[1394/902] w-full bg-[#161e2d]"
                 />
+                <div className="border-t border-border px-4 py-1">
+                  <ImageLightbox
+                    src={showroomComparison.still}
+                    alt="기사 발도술 24번째 프레임의 기준 원화, 보정 전, 보정 후"
+                    caption="기사 발도술 24번째 프레임 · WPF 원본 캡처"
+                    className="inline-flex min-h-11 cursor-zoom-in items-center text-sm font-medium text-primarySoft underline underline-offset-4"
+                  >
+                    보정 전후 화면 확대
+                  </ImageLightbox>
+                </div>
               </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
                 <p>상단의 원화와 8방향 이미지는 발도술 영상과 다른 캐릭터로 제작한 방향별 예시입니다.</p>

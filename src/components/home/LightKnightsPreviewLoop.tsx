@@ -19,7 +19,7 @@ function showPosterOnServer() {
   return false
 }
 
-export function LightKnightsPreviewLoop({ src, poster, alt, className }: { src: string; poster: string; alt: string; className?: string }) {
+export function LightKnightsPreviewLoop({ src, poster, alt, className, unoptimizedPoster = false }: { src: string; poster: string; alt: string; className?: string; unoptimizedPoster?: boolean }) {
   const animate = useSyncExternalStore(subscribe, canAnimate, showPosterOnServer)
 
   return (
@@ -41,7 +41,7 @@ export function LightKnightsPreviewLoop({ src, poster, alt, className }: { src: 
           <source src={src} type="video/mp4" />
         </video>
       ) : (
-        <Image src={poster} alt={alt} fill sizes={className ? "(max-width: 767px) calc(100vw - 40px), 600px" : "(max-width: 767px) 56vw, 330px"} className="pointer-events-none object-contain" />
+        <Image src={poster} alt={alt} fill unoptimized={unoptimizedPoster} sizes={className ? "(max-width: 767px) calc(100vw - 40px), 600px" : "(max-width: 767px) 56vw, 330px"} className="pointer-events-none object-contain" />
       )}
     </div>
   )
