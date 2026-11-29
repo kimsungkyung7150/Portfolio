@@ -36,6 +36,7 @@
 }
 .roomControls{position:absolute;z-index:4;right:clamp(14px,3%,40px);top:clamp(12px,3vw,32px);display:flex;gap:8px}
 .themeToggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #ffffff29;border-radius:8px;background:#171919e6;color:#f1e9dc;font-size:13px;font-weight:650;cursor:pointer;transition:color .25s,background .25s,border-color .25s}
+.soundToggle{width:44px;justify-content:center;padding:0}
 .themeToggle:focus-visible{outline:2px solid #fff4da}
 @media(max-width:620px){
   .room{min-height:100svh;padding:126px 0 116px}

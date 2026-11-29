@@ -4,10 +4,8 @@ soft-rain.mp3 — myLoop, Rain in Munich Westpark (CC0 1.0)
 https://freesound.org/people/myLoop/sounds/849800/
 Edited: selected an even stretch, softened low rumble and upper frequencies, crossfaded loop, reduced level.
 
-small-bird.mp3 — TheSupremeMuffinPooter, Single Bird Chirping.wav (CC0 1.0)
+single-bird.mp3 — TheSupremeMuffinPooter, Single Bird Chirping.wav (CC0 1.0)
 https://freesound.org/people/TheSupremeMuffinPooter/sounds/525271/
-and alegemaate, Single Bird Chirp (CC0 1.0)
-https://freesound.org/people/alegemaate/sounds/233255/
-Edited: selected short chirps, softened level, left quiet gaps.
+Edited: selected a short chirp, softened level, left a quiet gap before repeating.
 
 https://creativecommons.org/publicdomain/zero/1.0/

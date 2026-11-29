@@ -55,7 +55,7 @@ export function Workroom() {
   }
 
   function soundPath(day: boolean) {
-    return day ? "/workroom/ambience/small-bird.mp3" : "/workroom/ambience/soft-rain.mp3"
+    return day ? "/workroom/ambience/single-bird.mp3" : "/workroom/ambience/soft-rain.mp3"
   }
 
   function toggleSound() {
@@ -162,12 +162,11 @@ export function Workroom() {
           </svg>
           <span>{sunny ? "낮" : "밤"}</span>
         </button>
-        <button className={styles.themeToggle} type="button" aria-label="작업실 배경 소리" aria-pressed={soundOn} onClick={toggleSound}>
+        <button className={`${styles.themeToggle} ${styles.soundToggle}`} type="button" aria-label="작업실 배경 소리" title={soundOn ? "소리 끄기" : "소리 켜기"} aria-pressed={soundOn} onClick={toggleSound}>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 8h3l4-3.3v10.6L6 12H3z" />
             {soundOn ? <><path d="M12.7 7.3a4 4 0 0 1 0 5.4" /><path d="M15 5.4a6.7 6.7 0 0 1 0 9.2" /></> : <path d="m13 8 4 4m0-4-4 4" />}
           </svg>
-          <span>{soundOn ? "소리 끄기" : "소리 켜기"}</span>
         </button>
       </div>
     </section>
