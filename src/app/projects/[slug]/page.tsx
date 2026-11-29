@@ -14,6 +14,8 @@ import { getProjectDetail, projectDetails, type ProjectDetail } from "@/lib/proj
 import { lightKnightsCombatPreview } from "@/lib/lightKnightsCombatPreview"
 import { showroomComparison } from "@/lib/showroomComparison"
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return projectDetails.map((project) => ({ slug: project.slug }))
 }
