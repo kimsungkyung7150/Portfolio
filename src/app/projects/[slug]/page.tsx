@@ -480,16 +480,16 @@ export default async function ProjectDetailPage({
           {project.slug === "showroom" ? (
             <div className="space-y-6">
               <section className="overflow-hidden rounded-xl border border-border bg-surface">
-                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">빛의 기사단 · 발도술 모션 검토</h3>
+                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">ShowRoom WPF · 기사 발도술 모션 검토</h3>
                 <LightKnightsPreviewLoop
-                  src="/projects/showroom/showroom-iaido32-loop.mp4"
-                  poster="/projects/showroom/showroom-iaido32-poster.webp"
-                  alt="쇼룸에서 검토한 기사 발도술 32프레임. 발검부터 베기와 납도까지."
-                  className="relative mx-auto aspect-[784/500] w-full max-w-[784px] bg-[#202d3e]"
+                  src="/projects/showroom/showroom-wpf-iaido-loop.mp4"
+                  poster="/projects/showroom/showroom-wpf-iaido-poster.webp"
+                  alt="ShowRoom WPF 공격 모션 작업실에서 기사 발도술 32프레임을 재생하는 화면"
+                  className="relative mx-auto aspect-[1280/754] w-full bg-[#f4f5f7]"
                 />
               </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
-                <p>상단은 동일 여성 기사 원화와 8방향 결과를 비교한 예시입니다. 원화와 결과의 세부 차이는 아래 원본으로 확인하세요.</p>
+                <p>페이지 상단의 원화와 8방향 이미지는 별도의 여성 기사 사례입니다. 원화와 결과의 세부 차이는 아래 원본으로 확인하세요.</p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="ShowRoom 기준 원화 전신" caption="ShowRoom 기준 원화" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">기준 원화 확대</ImageLightbox>
                   <ImageLightbox src="/projects/showroom/directional-row.png" alt="ShowRoom 방향별 전체 결과" caption="ShowRoom 8방향 결과" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">8방향 결과 확대</ImageLightbox>

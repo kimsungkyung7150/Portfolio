@@ -8,9 +8,9 @@ import { getProjectDetail } from "@/lib/projectDetails"
 const previews = [
   {
     slug: "showroom",
-    image: "/projects/showroom/showroom-iaido32-poster.webp",
-    video: "/projects/showroom/showroom-iaido32-loop.mp4",
-    alt: "쇼룸에서 검토한 빛의 기사단 기사 발도술 모션",
+    image: "/projects/showroom/showroom-wpf-iaido-poster.webp",
+    video: "/projects/showroom/showroom-wpf-iaido-loop.mp4",
+    alt: "ShowRoom WPF 공격 모션 작업실에서 기사 발도술을 재생하는 화면",
   },
   {
     slug: "routoon",
