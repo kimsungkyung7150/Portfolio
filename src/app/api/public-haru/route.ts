@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { publicDetail } from "@/lib/publicHaruDetails"
 import { isRestricted, publicOnly, renderSelection, validFact } from "@/lib/publicHaruFacts"
 
 export const runtime = "nodejs"
@@ -51,6 +52,8 @@ export async function POST(req: Request) {
       !data.question.trim() || data.question.length>160 || !Array.isArray(data.context) || data.context.length>4 || !data.context.every(validFact)) return reply({mode:"fallback"},400)
   const question=data.question.trim()
   if (isRestricted(question)) return reply({mode:"restricted", text:publicOnly, links:[], ids:[]})
+  const detail = publicDetail(question, data.context)
+  if (detail) return reply({mode:"guide",...detail})
   if (!allowRate(req)) return reply({mode:"limited"},429)
   // A fixed public-only Worker isolated from the internal Haru hostname. No incoming headers or credentials are forwarded.
   try {
@@ -65,6 +68,7 @@ export async function POST(req: Request) {
     if (output?.mode!=="ai" || Object.keys(output).length!==3) return reply({mode:"fallback"},503)
     const answer=renderSelection({lead:output.lead,ids:output.ids})
     if (!answer) return reply({mode:"fallback"},503)
-    return reply({mode:"ai",...answer})
+    const grounded = publicDetail(question, data.context, answer.ids)
+    return reply(grounded ? {mode:"guide",...grounded} : {mode:"ai",...answer})
   } catch { return reply({mode:"fallback"},503) }
 }

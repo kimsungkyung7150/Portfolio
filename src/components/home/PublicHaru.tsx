@@ -8,7 +8,7 @@ import styles from "./public-haru.module.css"
 type Exchange = {
   question: string
   answer: ReturnType<typeof answerQuestion>
-  mode: "ai" | "fallback" | "restricted" | "topic"
+  mode: "ai" | "guide" | "fallback" | "restricted" | "topic"
 }
 const contextForTopic: Record<TopicId,string> = {work:"work-role",haru:"haru-recall",routoon:"routoon-overview",showroom:"showroom-overview",knights:"knights-overview"}
 
@@ -61,7 +61,7 @@ export function PublicHaru() {
       if (!response.ok) throw new Error("unavailable")
       const result = await response.json()
       if (controller.signal.aborted) return
-      if ((result.mode!=="ai" && result.mode!=="restricted") || !Array.isArray(result.ids) || !result.ids.every(validFact)) throw new Error("invalid")
+      if ((result.mode!=="ai" && result.mode!=="guide" && result.mode!=="restricted") || !Array.isArray(result.ids) || !result.ids.every(validFact)) throw new Error("invalid")
       if (result.ids.length) context.current=result.ids
       add({question,answer:{text:result.text,links:result.links},mode:result.mode})
     } catch {
@@ -105,7 +105,7 @@ export function PublicHaru() {
             <p className={styles.question}>{exchange.question}</p>
             <div className={styles.answer}>
               {exchange.mode==="fallback" && <p className={styles.mode}>AI 연결이 잠시 없어 기본 안내를 보여드려요.</p>}
-              <p>{exchange.answer.text}</p>
+              <p style={{whiteSpace:"pre-line"}}>{exchange.answer.text}</p>
             </div>
             {!!exchange.answer.links.length && <div className={styles.links}>
               {exchange.answer.links.map(link => <a key={link.href} href={link.href}>{link.name}</a>)}
@@ -118,7 +118,7 @@ export function PublicHaru() {
         <form onSubmit={submit}>
           <label className="sr-only" htmlFor="public-haru-question">공개 프로젝트 질문</label>
           <input id="public-haru-question" type="text" value={draft} onChange={e => setDraft(e.target.value)}
-            maxLength={questionLimit} autoComplete="off" placeholder="예: 쇼룸은 어떤 프로젝트인가요?" />
+            maxLength={questionLimit} autoComplete="off" placeholder="예: 쇼룸은 왜 WPF로 만들었나요?" />
           <button type="submit" disabled={!draft.trim() || waiting}>보내기</button>
         </form>
         <p>질문은 Cloudflare의 공개 안내 AI에 전달돼요. 개인정보나 비공개 정보는 입력하지 마세요.</p>

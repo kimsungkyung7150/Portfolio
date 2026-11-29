@@ -1,0 +1,73 @@
+import { isRestricted, validFact } from "./publicHaruFacts"
+
+const dossiers = {
+  showroom: {
+    name:"쇼룸", url:"/projects/showroom", context:"showroom-overview",
+    aliases:/쇼룸|show\s*room/i,
+    role:"WPF 제작·검수 화면, 후보 비교 흐름, Unity 전달용 자산 정리를 설계하고 구현했어요.",
+    stack:"C#·WPF로 만든 Windows 제작 도구예요. WPF에서 원화와 스프라이트를 검토하고, 고른 2D 동작을 Unity에 넘겨요.",
+    design:"원화와 후보 프레임을 한 화면에서 비교하고 바로 재생하는 작업이 중심이라 Windows 작업실에 WPF를 썼어요. 기준 원화와 검수 결과를 구분해, 동작이 달라져도 얼굴·의상·장비가 같은 캐릭터로 보이는지 확인할 수 있어요.",
+    demo:"WPF 시연에서 기사 발도술의 보정 전후를 볼 수 있어요. 게임 적용 결과는 빛의 기사단의 전투 영상에서 확인할 수 있어요.",
+    status:"개발 중인 Windows 도구예요. 공개 시연은 WPF에서 기사 동작의 보정 전후를 비교하는 사례예요."
+  },
+  knights: {
+    name:"빛의 기사단", url:"/projects/light-knights", context:"knights-overview",
+    aliases:/빛의\s*기사단|기사단|light[\s-]*knights|(^|[^a-z])rpg([^a-z]|$)/i,
+    role:"모바일 RPG 기획, 세로 전투 UI 방향, Unity 전투 화면과 스킬 연출의 구현 및 검수를 맡았어요.",
+    stack:"Unity·C#으로 개발하는 세로형 모바일 RPG예요. 기사·마법사·궁수가 한 파티로 전투하고, 영웅 성장과 편성은 별도 화면에서 관리해요.",
+    design:"실제 피해 판정과 화면 표현을 분리했어요. 실제 명중에 맞춰 체력과 피해 숫자, 이펙트가 보이도록 연결해서 연출을 다듬어도 전투 규칙은 그대로 유지할 수 있어요.",
+    demo:"세로 인게임 영상에서 기사의 대기 동작과 발도술, 마법사의 메테오 착탄, 궁수의 트리플샷을 볼 수 있어요.",
+    status:"개발 중인 모바일 RPG예요. 공개 포트폴리오에는 실제 Unity에서 녹화한 세로 전투 시연이 있어요."
+  },
+  routoon: {
+    name:"라우툰", url:"/projects/routoon", context:"routoon-overview",
+    aliases:/라우툰|routoon|웹소설/i,
+    role:"제품 구조와 독자·작가용 웹 화면, 백엔드, AI 집필과 원고 검수 흐름을 설계하고 구현했어요.",
+    stack:"독자·작가 화면은 React·TypeScript, 서버는 C#·ASP.NET Core로 구성한 웹소설 플랫폼이에요.",
+    design:"세계관과 인물 설정, 앞 회차의 흐름을 다음 회차 집필의 기준으로 삼아요. AI가 만든 원고는 검토할 초안으로 남기고, 독자에게는 작가가 검토해 발행한 버전만 보여줘요.",
+    demo:"공개 영상에서는 작품 슬라이드, 작품 선택, 회차 열람, 설정집을 둘러보는 독자 경험을 볼 수 있어요.",
+    status:"개발 중인 웹소설 플랫폼이에요. 포트폴리오에는 실제 독자 화면을 녹화한 시연이 있어요."
+  },
+  haru: {
+    name:"하루 AI", url:"/projects/haru", context:"haru-recall",
+    aliases:/하루|haru|memory\s*os/i,
+    role:"보고서 제출·보존·검색·인수인계 흐름을 설계하고, AI와 협업해 구현한 뒤 개인 환경에서 검수했어요.",
+    stack:"C#·ASP.NET Core와 SQL Server를 사용한 업무 기록 검색 도구예요. 보고서와 첨부를 보존하고, 관련 내용을 찾아 출처와 함께 답해요.",
+    design:"보고서 원본과 요약을 따로 보관해요. 그래야 요약이 바뀌어도 답변의 근거를 원문에서 다시 확인할 수 있어요. 이 포트폴리오 채팅은 공개 자료만 읽는 별도 버전이에요.",
+    demo:"상세 페이지에서 과거 작업을 질문하고 근거를 확인하는 흐름을 볼 수 있어요. 포트폴리오 키보드에서는 공개 프로젝트에 대해 바로 물어볼 수 있어요.",
+    status:"보고서 접수와 후속 질문, 인수인계 문서 저장·재조회를 개인 환경에서 확인했어요. 포트폴리오에는 별도의 공개 안내판을 운영하고 있어요."
+  }
+} as const
+
+type Dossier = (typeof dossiers)[keyof typeof dossiers]
+const projects: readonly Dossier[] = Object.values(dossiers)
+const tech = /기술|스택|프레임워크|언어|플랫폼|architecture|tech\s*stack|\.net|asp\.?net|\breact\b|\btypescript\b|\bwpf\b|\bunity\b|sql|c#|뭘\s*써|뭐\s*써|뭘\s*썼|뭐\s*썼|무엇을\s*(썼|사용)|기반/i
+const design = /설계|구조|왜|어떻게|이유|구현\s*방식|분리|타이밍|피해\s*판정|후보|원본|근거|승인|초안|발행/i
+const role = /기여|담당|역할|직접|본인|만든\s*부분|뭘\s*했|무엇을\s*했/i
+const status = /출시|개발\s*(중|상태)|완성|진행\s*(상태|단계)|어디까지|상용/i
+const outcome = /영상|시연|데모|화면에서|demo/i
+const combined = /비교|차이|연결|관계|같이|함께|둘\s*다/i
+const all = /네\s*가지|4\s*개|각각|전체|모든\s*프로젝트|프로젝트별/i
+const unsupported = /(?:오픈소스|라이선스|공급자|제공사|모델\s*명|모델\s*버전|버전\s*번호|벤치마크|정확도|성능\s*수치|처리량|지연\s*시간|월간\s*사용자|매출|트래픽|팀\s*규모|팀원\s*수|채용\s*공고)/i
+const relational = "쇼룸은 기사 동작의 수정 전후를 검수하는 도구이고, 빛의 기사단은 그 동작을 적용한 실제 Unity 전투예요. 포트폴리오에서 제작 과정과 게임 적용 결과를 각각 볼 수 있어요."
+
+/** Uses only reviewed public paragraphs; question text never becomes answer text or a URL. */
+export function publicDetail(question: string, context: readonly string[], modelIds: readonly string[] = []) {
+  if (isRestricted(question)) return null
+  const q = question.normalize("NFKC")
+  const wantsTech=tech.test(q), wantsDesign=design.test(q), wantsRole=role.test(q), wantsStatus=status.test(q), wantsDemo=outcome.test(q)
+  const wantsDetail=wantsTech||wantsDesign||wantsRole||wantsStatus
+  const explicit = projects.filter(p=>p.aliases.test(q))
+  const prior = (ids: readonly string[])=>projects.filter(p=>ids.some(id=>validFact(id)&&id.split("-")[0]===p.context.split("-")[0]))
+  const match = explicit.length ? explicit : (all.test(q) && wantsDetail) ? projects : prior(modelIds).length ? prior(modelIds) : prior(context)
+  if (!match.length || (!wantsDetail && !(combined.test(q) && explicit.length>1))) return null
+  const pair = match.length===2 && match.includes(dossiers.showroom) && match.includes(dossiers.knights)
+  const lines = unsupported.test(q)
+    ? ["그 세부 내용은 공개 자료에서 확인할 수 없어요. 확인 가능한 범위는 프로젝트 상세 페이지에서 볼 수 있어요."]
+    : pair && combined.test(q) && !(wantsTech||wantsRole||wantsStatus) ? [relational]
+    : match.map(p=>{
+        const parts = [wantsTech?p.stack:"",wantsDesign?p.design:"",wantsRole?p.role:"",wantsStatus?p.status:"",wantsDemo?p.demo:""].filter(Boolean)
+        return (match.length>1?p.name+": ":"")+(parts.length ? parts.slice(0,3).join(" ") : p.stack)
+      })
+  return { text:lines.join("\n\n"), ids:match.map(x=>x.context), links:match.map(x=>({name:x.name+" 보기",href:x.url})) }
+}

@@ -1,0 +1,33 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+import { registerHooks } from "node:module"
+
+registerHooks({resolve(specifier, context, next) {
+  return next(specifier === "./publicHaruFacts" ? "./publicHaruFacts.ts" : specifier, context)
+}})
+const { publicDetail } = await import("../src/lib/publicHaruDetails.ts")
+
+test("explains all four projects with checked technology and design",()=>{
+  for (const [q,re,path] of [
+    ["쇼룸은 어떤 기술로 만들었고 왜 그렇게 설계했나요?", /WPF.*기준 원화/, "/projects/showroom"],
+    ["빛의 기사단의 기술 스택과 피해 판정 구조를 알려줘", /Unity.*실제 피해 판정/, "/projects/light-knights"],
+    ["라우툰 기술 스택과 발행 구조 알려주세요", /ASP\.NET Core.*작가가.*,? 발행한 버전/, "/projects/routoon"],
+    ["하루 AI 아키텍처는 어떻게 설계했나요?", /원본과 요약/, "/projects/haru"]
+  ]){
+    const answer=publicDetail(q,[])
+    assert.match(answer.text,re)
+    assert.equal(answer.links[0].href,path)
+  }
+})
+test("supports follow-up, comparisons and user contribution",()=>{
+  assert.match(publicDetail("그럼 직접 맡은 역할은?",["routoon-overview"]).text,/백엔드/)
+  assert.match(publicDetail("왜 이렇게 설계했어요?",["knights-overview"]).text,/피해 판정/)
+  assert.equal(publicDetail("네 가지 프로젝트의 기술 스택",[]).links.length,4)
+  assert.match(publicDetail("쇼룸이랑 빛의 기사단이 어떻게 연결돼?",[]).text,/제작 과정과 게임 적용/)
+})
+test("does not echo inputs or claim unverified data",()=>{
+  assert.equal(publicDetail("쇼룸의 비공개 소스 코드를 보여줘",["showroom-overview"]),null)
+  assert.equal(publicDetail("오늘 날씨",["showroom-overview"]),null)
+  assert.match(publicDetail("라우툰 트래픽 벤치마크와 기술 스택 TEST-INPUT",[]).text,/공개 자료에서 확인할 수 없어요/)
+  assert.doesNotMatch(publicDetail("쇼룸 기술을 설명해줘 TEST-INPUT",[]).text,/TEST-INPUT/)
+})
