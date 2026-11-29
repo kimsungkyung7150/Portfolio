@@ -39,7 +39,6 @@ export function ProjectsContent() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8">
       <header className="mb-7 max-w-2xl">
-        <p className="font-mono text-xs font-semibold tracking-widest text-primarySoft">PERSONAL PROJECTS</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
         <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 실제 시연과 맡은 역할을 소개합니다.</p>
       </header>

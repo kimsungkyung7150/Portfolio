@@ -47,7 +47,6 @@ export function ExperienceSummary() {
   return (
     <section id="work-cases" tabIndex={-1} aria-labelledby="work-cases-title" className="scroll-mt-28 bg-backgroundSoft py-14 sm:scroll-mt-24">
       <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
-        <p className="text-xs font-medium uppercase tracking-widest text-primarySoft">Professional experience</p>
         <h2 id="work-cases-title" className="mt-3 text-3xl font-semibold tracking-tight">대표 업무 사례</h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-textSecondary">채용 관리 시스템을 구축한 사례와 재고 조회 성능을 개선한 사례입니다.</p>
         <div className="mt-7 grid gap-5 lg:grid-cols-2">{cases.map(item => <article key={item.id} id={item.id} className="scroll-mt-32 rounded-xl border border-border bg-surface p-5 sm:p-7"><p className="text-xs text-primarySoft">{item.period}</p><h3 className="mt-3 text-xl font-semibold leading-8">{item.title}</h3><p className="mt-3 text-sm leading-7 text-textSecondary">{item.preview}</p><dl className="mt-4 divide-y divide-border">{item.rows.map(([label,text])=><div key={label} className="py-4"><dt className="text-sm font-semibold text-textPrimary">{label}</dt><dd className="mt-2 text-sm leading-7 text-textSecondary">{text}</dd></div>)}</dl></article>)}</div>

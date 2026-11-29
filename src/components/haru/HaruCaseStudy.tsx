@@ -8,14 +8,14 @@ import { HaruExperience } from "./HaruExperience"
 import { HaruFlow } from "./HaruFlow"
 import { HaruDemo } from "./HaruDemo"
 
-function CaseSection({ id, eyebrow, title, description, children, soft = false }: {
-  id: string; eyebrow: string; title: string; description?: string; children: ReactNode; soft?: boolean
+function CaseSection({ id, title, description, children, soft = false }: {
+  id: string; title: string; description?: string; children: ReactNode; soft?: boolean
 }) {
   return (
     <section id={id} className={`scroll-mt-36 border-b border-border py-14 sm:py-20 ${soft ? "bg-backgroundSoft" : "bg-background"}`}>
       <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
         <div className="mb-8 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div><p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primarySoft">{eyebrow}</p><h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-tight tracking-tight">{title}</h2></div>
+          <div><h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-tight tracking-tight">{title}</h2></div>
           {description && <p className="max-w-[640px] text-sm leading-7 text-textSecondary lg:justify-self-end">{description}</p>}
         </div>
         {children}
@@ -26,22 +26,22 @@ function CaseSection({ id, eyebrow, title, description, children, soft = false }
 
 const engineeringCases = [
   {
-    number: "01", title: "잘 찾은 근거가 답변에서 빠지는 문제",
+    number: "01", title: "찾아낸 근거를 답변에서 빠뜨리지 않기",
     problem: "검색 결과에 정답이 있어도 복합 질문의 일부 요구나 필수 첨부가 답변 문맥에서 누락됐습니다.",
-    decision: "요구별 근거 검색과 후보 분산, 본문·개별 작업·필수 첨부의 우선 전달 경로를 연결했습니다. 원문 구절 ID를 선택하고 서버가 정확한 인용을 복원합니다.",
+    decision: "질문을 항목별로 나눠 본문·작업 기록·필요한 첨부에서 근거를 찾게 했습니다. 인용은 서버에서 원문과 대조합니다.",
     boundary: "근거를 찾았다는 사실과 답변을 완성했다는 판정을 분리합니다.",
   },
   {
     number: "02", title: "검색이 불완전해도 확인 가능한 원문 조회",
-    problem: "검색용 색인에 일부 기록이 없더라도 저장된 원문은 남아 있습니다. 두 상태를 구분해야 했습니다.",
+    problem: "검색 목록에서 기록이 빠져도 저장된 원본은 남습니다. 검색 결과에 없다고 원본이 없는 것은 아닙니다.",
     decision: "질문의 대상이 확인되면 권한이 있는 원문과 첨부를 직접 조회합니다. 확인하지 못한 범위는 답변에 따로 표시합니다.",
     boundary: "확인한 원문 범위 안에서만 답변합니다.",
   },
   {
     number: "03", title: "긴 인수인계가 연결 종료와 함께 중단되는 문제",
-    problem: "인수인계는 답변보다 생성 시간이 길어, 클라이언트 연결 수명에 작업을 묶으면 결과를 잃기 쉬웠습니다.",
-    decision: "요청을 먼저 영구 접수하고 서버에서 계속 생성하도록 분리했습니다. 같은 요청 ID로 상태를 확인하고 완료된 모든 문서 분할을 재조회합니다.",
-    boundary: "결과를 모르는 호출을 새 ID로 재전송해 중복 생성하지 않습니다.",
+    problem: "인수인계 문서는 일반 답변보다 오래 걸립니다. 작업이 화면 연결에 묶여 있으면, 화면을 닫았을 때 결과를 놓칠 수 있었습니다.",
+    decision: "요청을 먼저 저장해 화면을 닫아도 서버에서 문서 생성을 이어갑니다. 같은 요청 번호로 진행 상태와 완성된 문서를 다시 확인할 수 있습니다.",
+    boundary: "결과가 보이지 않아도 새 요청을 보내지 않고, 기존 요청의 상태부터 확인합니다.",
   },
 ]
 
@@ -73,15 +73,15 @@ export function HaruCaseStudy() {
 
       <nav aria-label="하루 사례 목차" className="sticky top-[72px] z-30 border-b border-border bg-background/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:px-6">
-          {[["demo", "인수인계 결과물"], ["difference", "차별점"], ["pipeline", "기억 파이프라인"], ["engineering", "문제 해결"], ["verification", "검증 결과"]].map(([id, label]) => <a key={id} href={`#${id}`} className="shrink-0 rounded-md px-3 py-2.5 text-xs text-textSecondary transition hover:bg-surface hover:text-primarySoft focus-visible:outline-2 focus-visible:outline-primarySoft">{label}</a>)}
+          {[["demo", "인수인계 결과물"], ["difference", "차별점"], ["pipeline", "기록 처리 흐름"], ["engineering", "문제 해결"], ["verification", "검증 결과"]].map(([id, label]) => <a key={id} href={`#${id}`} className="shrink-0 rounded-md px-3 py-2.5 text-xs text-textSecondary transition hover:bg-surface hover:text-primarySoft focus-visible:outline-2 focus-visible:outline-primarySoft">{label}</a>)}
         </div>
       </nav>
 
       <HaruDemo />
 
-      <CaseSection id="difference" eyebrow="Why a memory system" title="기억의 기준을 서비스에 둡니다." description="프로젝트 공간의 편리한 맥락 공유 위에, 업무 기록의 출처·변경 이력·확인 상태를 관리하는 별도의 계층을 더했습니다." soft>
+      <CaseSection id="difference" title="기억의 기준을 서비스에 둡니다." description="프로젝트 공간의 편리한 맥락 공유 위에, 업무 기록의 출처와 변경 이력, 어디까지 확인했는지를 함께 기록합니다." soft>
         <div className="mb-9 grid gap-6 sm:grid-cols-3">
-          {[{ icon: Layers3, title: "AI가 달라도, 같은 업무 기억", text: "업무 AI의 제출 경로와 중앙 비서의 답변 경로를 분리합니다. 도구마다 흩어진 보고서를 같은 저장 계약으로 모읍니다." }, { icon: GitBranch, title: "결과와 함께, 바뀐 이유", text: "이전/이후 상태, 변경 이유, 작업자와 시각을 원문에 연결합니다. 당시 보고한 내용과 현재 확인한 상태를 구분합니다." }, { icon: Fingerprint, title: "답변 뒤에, 확인할 수 있는 원본", text: "요약은 원본을 대체하지 않습니다. 인용 구절과 바이트·해시를 확인하고 부족한 근거는 상태로 드러냅니다." }].map(({ icon: Icon, title, text }) => (
+          {[{ icon: Layers3, title: "AI가 달라도, 같은 업무 기억", text: "작업에 사용한 AI는 보고서를 제출하고, 하루는 모인 기록을 검색해 답합니다." }, { icon: GitBranch, title: "결과와 함께, 바뀐 이유", text: "이전/이후 상태, 변경 이유, 작업자와 시각을 원문에 연결합니다. 당시 보고한 내용과 현재 확인한 상태를 구분합니다." }, { icon: Fingerprint, title: "답변 뒤에, 확인할 수 있는 원본", text: "요약은 원본을 대체하지 않습니다. 인용한 구절은 원문과 비교하고, 근거가 부족하면 그 범위를 답변에 표시합니다." }].map(({ icon: Icon, title, text }) => (
             <article key={title} className="border-t border-primarySoft/40 pt-5"><Icon className="size-5 text-primarySoft" aria-hidden="true" /><h3 className="mt-4 text-base font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-textSecondary">{text}</p></article>
           ))}
         </div>
@@ -96,7 +96,7 @@ export function HaruCaseStudy() {
         <p className="mt-4 max-w-4xl text-xs leading-6 text-textMuted">ChatGPT도 프로젝트의 채팅·파일·지침·연결 자료를 공유하며 메모리 기능을 제공합니다. 위 비교는 기능의 유무나 성능 우열이 아니라, 하루에서 직접 구현·검증하는 업무 기록 관리 범위를 설명합니다. <a href="https://learn.chatgpt.com/docs/projects" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">공식 프로젝트 문서</a> · <a href="https://learn.chatgpt.com/docs/personalize#carry-context-forward-with-memories" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">메모리 문서</a> <span className="whitespace-nowrap">(2026.10.24 확인)</span></p>
       </CaseSection>
 
-      <CaseSection id="pipeline" eyebrow="System architecture" title="저장부터 인수인계까지, 하나의 흐름." description="기억은 모델 내부가 아니라 Memory OS에 영속 저장합니다. 모델을 교체할 수 있도록 생성·임베딩·재랭킹 어댑터와 저장 계약을 분리했습니다.">
+      <CaseSection id="pipeline" title="저장부터 인수인계까지, 하나의 흐름." description="보고서와 첨부는 AI 모델과 별도로 보관합니다. 기록을 찾는 기능과 답변을 만드는 기능도 나눠, 모델을 바꿔도 원본을 다시 쓸 수 있습니다.">
         <HaruFlow />
         <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {haruProject.architecture.map((step, index) => <li key={step.title} className="border-t border-border pt-5"><span className="font-mono text-[11px] text-primarySoft">0{index + 1}</span><h3 className="mt-3 text-base font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-7 text-textSecondary">{step.description}</p></li>)}
@@ -104,7 +104,7 @@ export function HaruCaseStudy() {
         <div className="mt-8 flex items-start gap-3 rounded-xl border border-border bg-surface p-5"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-primarySoft" aria-hidden="true" /><p className="text-xs leading-6 text-textSecondary">일반적인 AI 대화 전체를 자동 수집하지 않습니다. 사용자가 저장을 요청해 제출한 업무 보고서·첨부가 기억의 출발점입니다. 업무 AI는 제출과 자기 영수증 조회만 허용하며, 하루는 현재 사용자 권한으로 읽습니다.</p></div>
       </CaseSection>
 
-      <CaseSection id="engineering" eyebrow="Engineering decisions" title="실제 사용에서 드러난 문제를 풀었습니다." description="검색 모델 하나를 붙이는 것보다 어려웠던 것은, 수집부터 답변 저장까지 근거와 상태를 잃지 않게 연결하는 일이었습니다." soft>
+      <CaseSection id="engineering" title="실제 사용에서 드러난 문제를 풀었습니다." description="보고서를 저장하는 단계부터 최종 답변을 만드는 단계까지 출처가 끊기지 않도록 연결했습니다." soft>
         <div className="divide-y divide-border border-y border-border">
           {engineeringCases.map((item) => <article key={item.number} className="grid gap-5 py-7 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
             <div><span className="font-mono text-[11px] text-primarySoft">{item.number}</span><h3 className="mt-3 max-w-[448px] text-xl font-semibold leading-8 tracking-tight">{item.title}</h3></div>
@@ -117,7 +117,7 @@ export function HaruCaseStudy() {
         <p className="mt-4 text-xs leading-6 text-textMuted">8GB VRAM 환경에서 임베딩과 재랭커를 순차 실행합니다. 로컬 임베딩과 Codex CLI 기반 생성을 함께 사용하며, 완전한 오프라인 시스템으로 소개하지 않습니다.</p>
       </CaseSection>
 
-      <CaseSection id="verification" eyebrow="Observed, not assumed" title="실제 사용에서 확인한 기능" description="2026.10.23, 본인 계정에서 실제 업무 기록을 저장하고 질문한 뒤, 답변의 인용과 저장된 인수인계 문서를 확인한 결과입니다.">
+      <CaseSection id="verification" title="실제 사용에서 확인한 기능" description="2026.10.23, 본인 계정에서 실제 업무 기록을 저장하고 질문한 뒤, 답변의 인용과 저장된 인수인계 문서를 확인한 결과입니다.">
         <div className="grid divide-y divide-border rounded-xl border border-border bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[{ value: "원문·첨부", unit: "저장", detail: "제출 자료와 저장본의 내용 일치 확인" }, { value: "답변·인용", unit: "회상", detail: "답변에 사용한 구절을 원문과 대조" }, { value: "Markdown", unit: "인수인계", detail: "생성한 문서 3부 전체 저장·재조회" }].map((item) => <div key={item.unit} className="p-6 sm:p-7"><p className="font-mono text-[clamp(1.8rem,3vw,2.4rem)] font-medium tracking-tight">{item.value}</p><p className="mt-3 text-sm font-semibold text-primarySoft">{item.unit}</p><p className="mt-2 text-xs leading-6 text-textSecondary">{item.detail}</p></div>)}
         </div>

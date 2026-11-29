@@ -43,16 +43,16 @@ function ImpactSuiteHero({ project }: { project: ProjectDetail }) {
     <div className="rounded-[18px] border border-border bg-surface p-5 shadow-card sm:p-7">
       <div className="mb-5 flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">
-          Evidence-driven analysis flow
+          실행 기록으로 영향 범위 분석
         </p>
         <span className="rounded-md border border-border px-2 py-1 font-mono text-[9px] text-textMuted">
-          ARCHITECTURE
+          처리 흐름
         </span>
       </div>
 
       <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center">
         <div className="rounded-xl border border-border bg-background px-4 py-5 text-center">
-          <p className="text-[13px] font-semibold text-textPrimary sm:text-sm">Browser Trace</p>
+          <p className="text-[13px] font-semibold text-textPrimary sm:text-sm">브라우저</p>
           <p className="mt-1 text-[11px] text-textMuted">사용자 행동 수집</p>
         </div>
         <ChevronRight className="mx-auto hidden h-4 w-4 text-textMuted md:block" />
@@ -170,20 +170,15 @@ function EvidenceFigure({ src, alt, caption, wide = false, crop = false, portrai
 }
 
 function SectionHeading({
-  eyebrow,
   title,
   description,
 }: {
-  eyebrow: string
   title: string
   description?: string
 }) {
   return (
     <div className="mb-5 grid gap-3 sm:mb-7 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
       <div>
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primarySoft">
-          {eyebrow}
-        </p>
         <h2 className="mt-1.5 text-[clamp(1.85rem,3vw,2.45rem)] font-[740] tracking-[-0.04em] text-textPrimary">
           {title}
         </h2>
@@ -280,18 +275,17 @@ export default async function ProjectDetailPage({
       <section className="bg-backgroundSoft py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
-            eyebrow="Context"
             title="구현 목표와 제약"
           />
 
           <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
             <article className="rounded-xl border border-border bg-surface p-6 lg:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">Problem</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">해결하려던 문제</p>
               <p className="mt-4 text-[15px] leading-7 text-textSecondary">{project.problem}</p>
             </article>
 
             <article className="rounded-xl border border-border bg-surface p-6 lg:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">Constraints</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">고려한 조건</p>
               <ul className="mt-4 space-y-3">
                 {project.constraints.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-6 text-textSecondary">
@@ -308,7 +302,6 @@ export default async function ProjectDetailPage({
       <section className="border-y border-white/[0.06] bg-background py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
-            eyebrow="Architecture"
             title="시스템 구성과 처리 흐름"
           />
 
@@ -334,7 +327,6 @@ export default async function ProjectDetailPage({
       <section className="bg-backgroundSoft py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
-            eyebrow="Key Decisions"
             title="주요 설계 결정"
           />
 
@@ -353,7 +345,6 @@ export default async function ProjectDetailPage({
       <section className="border-y border-white/[0.06] bg-background py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
-            eyebrow="Technology"
             title="사용 기술"
           />
 
@@ -381,7 +372,6 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <div className="grid gap-4 lg:grid-cols-2">
             <article className="rounded-xl border border-border bg-surface p-6 lg:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">Design Principles</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-textPrimary">설계 원칙</h2>
               <ul className="mt-5 space-y-3">
                 {project.architectureNotes.map((item) => (
@@ -394,7 +384,6 @@ export default async function ProjectDetailPage({
             </article>
 
             <article className="rounded-xl border border-border bg-surface p-6 lg:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primarySoft">Current Scope</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-textPrimary">현재 구현 범위</h2>
               <ul className="mt-5 space-y-3">
                 {project.currentScope.map((item) => (
@@ -412,7 +401,6 @@ export default async function ProjectDetailPage({
       <section className="bg-background py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
-            eyebrow={isLightKnights ? "Design" : "Evidence"}
             title={isLightKnights ? "세로 인게임 전투" : isImpactSuite ? "SQL 분석 결과" : "화면 및 검증 자료"}
             description={isImpactSuite ? "보관된 ImpactSuite SQL 파서에 합성 재고 조회 쿼리를 입력해 테이블, 조회 열, 조인과 필터를 추출했습니다." : project.screenshotNote}
           />
@@ -455,7 +443,6 @@ export default async function ProjectDetailPage({
       <section className="border-t border-white/[0.06] bg-backgroundSoft py-8 sm:py-10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-textMuted">Next Project</p>
             <p className="mt-1 text-lg font-semibold text-textPrimary">다른 개인 프로젝트</p>
           </div>
           <Link

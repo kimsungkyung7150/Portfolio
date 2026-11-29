@@ -6,12 +6,12 @@ const principles = [
     body: "문제가 생긴 지점만 고치기보다 사용자 행동, API, 데이터와 상태 변화가 어디서 이어지는지 추적합니다.",
   },
   {
-    title: "권위와 경계를 분리합니다",
-    body: "UI, 도메인 규칙, 저장소, AI 작업자가 서로의 책임을 침범하지 않도록 상태의 소유권과 변경 경로를 먼저 정합니다.",
+    title: "어디서 데이터를 바꾸는지 정합니다",
+    body: "화면, 업무 규칙, 저장소, AI가 각각 무엇을 하고 어느 단계에서 데이터를 바꿀 수 있는지 먼저 정합니다.",
   },
   {
     title: "검증 가능한 결과를 남깁니다",
-    body: "결정론 테스트, 후보 버전, 품질 게이트처럼 다시 확인할 수 있는 증거를 제품 구조 안에 넣으려고 합니다.",
+    body: "같은 조건에서 결과를 다시 확인할 수 있도록 테스트 결과와 수정 전후 버전, 검수 기록을 남깁니다.",
   },
 ]
 
@@ -28,7 +28,6 @@ export default function AboutPage() {
     <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
       <header className="grid gap-8 border-b border-border pb-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primarySoft">About</p>
           <h1 className="mt-3 text-[clamp(2.75rem,5vw,4rem)] font-[760] leading-[1.08] tracking-[-0.045em] text-textPrimary">
             기능보다 구조를,
             <span className="block text-textSecondary">구조보다 실제 동작을 봅니다.</span>
@@ -47,7 +46,6 @@ export default function AboutPage() {
 
       <section className="grid gap-10 py-16 lg:grid-cols-[0.65fr_1.35fr]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primarySoft">How I Work</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-textPrimary">개발할 때 중요하게 보는 것</h2>
         </div>
         <div className="grid gap-4">
@@ -65,7 +63,6 @@ export default function AboutPage() {
 
       <section className="grid gap-10 border-t border-border py-16 lg:grid-cols-[0.65fr_1.35fr]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primarySoft">Current Focus</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-textPrimary">개인 프로젝트 기록</h2>
         </div>
         <div className="divide-y divide-border border-y border-border">
