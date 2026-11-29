@@ -4,13 +4,14 @@ import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLo
 import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
+import { showroomComparison } from "@/lib/showroomComparison"
 
 const previews = [
   {
     slug: "showroom",
-    image: "/projects/showroom/showroom-wpf-iaido-poster.webp",
-    video: "/projects/showroom/showroom-wpf-iaido-loop.mp4",
-    alt: "ShowRoom WPF 공격 모션 작업실에서 기사 발도술을 재생하는 화면",
+    image: showroomComparison.poster,
+    video: showroomComparison.src,
+    alt: showroomComparison.alt,
   },
   {
     slug: "routoon",

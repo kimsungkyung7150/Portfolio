@@ -11,6 +11,7 @@ import { ImageLightbox } from "@/components/projects/ImageLightbox"
 import { ImpactSuiteExample } from "@/components/projects/ImpactSuiteExample"
 import { RoutoonStatusLink } from "@/components/projects/RoutoonStatusLink"
 import { getProjectDetail, projectDetails, type ProjectDetail } from "@/lib/projectDetails"
+import { showroomComparison } from "@/lib/showroomComparison"
 
 export function generateStaticParams() {
   return projectDetails.map((project) => ({ slug: project.slug }))
@@ -485,9 +486,7 @@ export default async function ProjectDetailPage({
                   <p className="mt-1 text-sm leading-6 text-textSecondary">같은 32프레임을 ShowRoom WPF에서 함께 재생했습니다. 가운데는 보정 전 원본, 오른쪽은 머리 비율·옷 끝단·검집·칼날을 정리한 보정 후입니다.</p>
                 </header>
                 <LightKnightsPreviewLoop
-                  src="/projects/showroom/showroom-iaido-original-v3-wpf.mp4"
-                  poster="/projects/showroom/showroom-iaido-original-v3-wpf.webp"
-                  alt="ShowRoom WPF 기사 발도술 32프레임. 왼쪽 기준 원화, 가운데 보정 전 원본, 오른쪽 머리·의상·검집·칼날 보정 후"
+                  {...showroomComparison}
                   className="relative mx-auto aspect-[1394/902] w-full bg-[#161e2d]"
                 />
               </section>
