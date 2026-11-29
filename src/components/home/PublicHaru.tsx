@@ -121,7 +121,7 @@ export function PublicHaru() {
             maxLength={questionLimit} autoComplete="off" placeholder="예: 쇼룸은 어떤 프로젝트인가요?" />
           <button type="submit" disabled={!draft.trim() || waiting}>보내기</button>
         </form>
-        <p>질문은 Vercel을 통해 AI 모델에 전달돼요. 개인정보나 비공개 정보는 입력하지 마세요.</p>
+        <p>질문은 Cloudflare의 공개 안내 AI에 전달돼요. 개인정보나 비공개 정보는 입력하지 마세요.</p>
       </footer>
     </dialog>
   </>

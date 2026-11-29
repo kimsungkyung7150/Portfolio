@@ -1,0 +1,11 @@
+{
+  "name": "haru-public-portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "haru.routoon.com/portfolio/ask", "zone_name": "routoon.com" }],
+  "ai": { "binding": "AI" },
+  "ratelimits": [{ "name": "PORTFOLIO_LIMIT", "namespace_id": "681929", "simple": { "limit": 8, "period": 60 } }],
+  "observability": { "enabled": false }
+}
