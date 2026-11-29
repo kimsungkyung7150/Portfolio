@@ -66,4 +66,4 @@
 .themeToggle:hover{border-color:currentColor}
 .themeToggle svg{width:19px;height:19px;flex:none}
 .themeState{font-size:11px;border-left:1px solid currentColor;padding-left:8px;opacity:.8}
-@media(max-width:620px){.themeState{padding-left:6px}.room{padding-top:165px;padding-bottom:98px}}
+@media(max-width:620px){.themeState{padding-left:6px}.room{padding-top:165px;padding-bottom:130px}}
