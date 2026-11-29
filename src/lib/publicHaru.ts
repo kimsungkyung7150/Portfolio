@@ -14,7 +14,7 @@ const topics = [
     text: "쇼룸은 게임 원화와 애니메이션을 검토하는 제작 도구예요. 공개 시연에서는 기사 동작의 수정 전후를 비교할 수 있어요." },
   { id: "knights", name: "빛의 기사단", href: "/projects/light-knights",
     terms: ["빛의기사단", "기사단", "lightknights", "rpg", "발도술", "메테오", "트리플샷"],
-    text: "빛의 기사단은 기사·마법사·궁수가 함께 싸우는 모바일 방치형 RPG예요. 최신 공개 영상에서 기사의 삼연참과 오크의 근접 공격을 볼 수 있어요." },
+    text: "빛의 기사단은 기사·마법사·궁수가 함께 싸우는 모바일 방치형 RPG예요. 최신 공개 영상에서 기사의 삼연참, 마법사의 메테오, 궁수의 트리플샷과 오크의 근접 공격을 볼 수 있어요." },
 ] as const
 
 export const publicTopics = topics.map(({ id, name }) => ({ id, name }))

@@ -11,7 +11,7 @@ export const facts = {
   "showroom-compare": ["showroom", "공개 시연은 기사 동작의 수정 전후를 비교해, 장면마다 달라 보이던 부분을 확인하는 데 초점을 맞췄어요.", "/projects/showroom"],
   "showroom-knights": ["showroom", "쇼룸 시연의 기사 동작은 제작 단계의 비교이고, 빛의 기사단 영상은 기사 동작이 들어간 실제 전투 화면이에요.", "/projects/showroom"],
   "knights-overview": ["knights", "빛의 기사단은 기사·마법사·궁수가 함께 싸우는 모바일 방치형 RPG예요.", "/projects/light-knights"],
-  "knights-video": ["knights", "최신 전투 영상에는 기사의 삼연참과 오크가 다가와 휘두르는 동작이 담겨 있어요. 메테오와 트리플샷 장면은 상세 페이지 이미지에서 확인할 수 있어요.", "/projects/light-knights"],
+  "knights-video": ["knights", "최신 전투 영상에 기사의 삼연참, 마법사의 메테오, 궁수의 트리플샷이 모두 나와요. 오크가 다가와 멈춘 뒤 공격하고, 맞은 영웅의 피격 연출과 함께 골드·다이아 표시도 확인할 수 있어요.", "/projects/light-knights"],
 } as const
 const names: Record<string,string> = { portfolio:"개인 프로젝트", work:"업무 프로젝트", haru:"하루 AI", routoon:"라우툰", showroom:"쇼룸", knights:"빛의 기사단" }
 type Fact = keyof typeof facts
