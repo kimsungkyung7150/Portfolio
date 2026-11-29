@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import worker from "../cloudflare/public-haru/worker.mjs"
 
-const base="https://haru.routoon.com"
+const base="https://haru-public-portfolio.f8989d.workers.dev"
 const origin="https://portfolio-seven-pied-70.vercel.app"
 const post=(path,input,source=origin)=>new Request(base+path,{method:"POST",headers:{origin:source,"Content-Type":"application/json"},body:JSON.stringify(input)})
 

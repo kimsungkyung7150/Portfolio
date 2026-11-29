@@ -52,9 +52,9 @@ export async function POST(req: Request) {
   const question=data.question.trim()
   if (isRestricted(question)) return reply({mode:"restricted", text:publicOnly, links:[], ids:[]})
   if (!allowRate(req)) return reply({mode:"limited"},429)
-  // A fixed public-only Worker on the existing Haru hostname. No incoming headers or credentials are forwarded.
+  // A fixed public-only Worker isolated from the internal Haru hostname. No incoming headers or credentials are forwarded.
   try {
-    const upstream=await fetch("https://haru.routoon.com/portfolio/ask",{
+    const upstream=await fetch("https://haru-public-portfolio.f8989d.workers.dev/portfolio/ask",{
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{Origin:origin,"Content-Type":"application/json"},
       body:JSON.stringify({question,context:data.context})

@@ -1,6 +1,6 @@
 import { factIDs, facts, isRestricted, renderSelection, validFact } from "../../src/lib/publicHaruFacts.ts"
 
-const host = "haru.routoon.com"
+const host = "haru-public-portfolio.f8989d.workers.dev"
 const approvedOrigin = "https://portfolio-seven-pied-70.vercel.app"
 const path = "/portfolio/ask"
 const model = "@cf/meta/llama-3.1-8b-instruct"
