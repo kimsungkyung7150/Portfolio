@@ -4,6 +4,7 @@ import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLo
 import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
+import { lightKnightsCombatPreview } from "@/lib/lightKnightsCombatPreview"
 import { showroomComparison } from "@/lib/showroomComparison"
 
 const previews = [
@@ -21,10 +22,10 @@ const previews = [
   },
   {
     slug: "light-knights",
-    image: "/projects/light-knights/knight-wind-15x-poster.webp",
-    alt: "빛의 기사단 세로 전투에서 삼연참 막타 뒤 흰 바람이 오크 발밑으로 퍼지는 장면",
-    caption: "Unity 전투 테스트 · 삼연참 → 메테오 → 트리플샷 · 1.5배속",
-    video: "/projects/light-knights/knight-wind-15x-loop.mp4",
+    image: lightKnightsCombatPreview.poster,
+    alt: lightKnightsCombatPreview.alt,
+    caption: "Unity 전투 테스트 · 기사 발도 모션 · 메테오 · 트리플샷 · 1.5배속",
+    video: lightKnightsCombatPreview.src,
   },
   {
     slug: "haru",
@@ -53,7 +54,7 @@ export function ProjectsContent() {
                 <figure className="border-b border-border">
                   <LightKnightsPreviewLoop src={preview.video} poster={preview.image} alt={preview.alt} />
                   <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">
-                    {preview.caption} · 7초
+                    {preview.caption}
                   </figcaption>
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">

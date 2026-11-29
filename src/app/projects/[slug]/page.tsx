@@ -11,6 +11,7 @@ import { ImageLightbox } from "@/components/projects/ImageLightbox"
 import { ImpactSuiteExample } from "@/components/projects/ImpactSuiteExample"
 import { RoutoonStatusLink } from "@/components/projects/RoutoonStatusLink"
 import { getProjectDetail, projectDetails, type ProjectDetail } from "@/lib/projectDetails"
+import { lightKnightsCombatPreview } from "@/lib/lightKnightsCombatPreview"
 import { showroomComparison } from "@/lib/showroomComparison"
 
 export function generateStaticParams() {
@@ -132,9 +133,7 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
   if (project.slug === "light-knights") {
     return (
       <LightKnightsPreviewLoop
-        src="/projects/light-knights/knight-wind-15x-loop.mp4"
-        poster="/projects/light-knights/knight-wind-15x-poster.webp"
-        alt="빛의 기사단 세로 인게임 전투"
+        {...lightKnightsCombatPreview}
         className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[18px] border border-borderStrong bg-background shadow-card"
       />
     )
