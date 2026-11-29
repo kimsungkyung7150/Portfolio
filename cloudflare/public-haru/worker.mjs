@@ -3,7 +3,7 @@ import { factIDs, facts, isRestricted, renderSelection, validFact } from "../../
 const host = "haru-public-portfolio.f8989d.workers.dev"
 const approvedOrigin = "https://portfolio-seven-pied-70.vercel.app"
 const path = "/portfolio/ask"
-const model = "@cf/meta/llama-3.1-8b-instruct"
+const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 const schema = {type:"object",additionalProperties:false,required:["lead","ids"],
   properties:{lead:{type:"string",enum:["direct","followup","compare"]},ids:{type:"array",items:{type:"string",enum:factIDs}}}}
 const system = [
