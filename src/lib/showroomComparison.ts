@@ -1,6 +1,6 @@
 export const showroomComparison = {
-  src: "/projects/showroom/showroom-iaido-wpf-clear.mp4",
-  poster: "/projects/showroom/showroom-iaido-wpf-clear.webp",
-  still: "/projects/showroom/showroom-iaido-wpf-frame24.png",
+  src: "/projects/showroom/showroom-iaido-wpf-face-v4.mp4",
+  poster: "/projects/showroom/showroom-iaido-wpf-face-v4.webp",
+  still: "/projects/showroom/showroom-iaido-wpf-face-v4-frame24.png",
   alt: "ShowRoom WPF 남자 기사 발도술 32프레임. 왼쪽 기준 원화, 가운데 보정 전 원본, 오른쪽 머리·의상·검집·칼날 보정 후",
 } as const
