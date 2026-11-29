@@ -52,7 +52,7 @@ export const projectDetails: ProjectDetail[] = [
     slug: "routoon",
     title: "Routoon",
     type: "AI / 웹소설 플랫폼",
-    status: "고도화 예정",
+    status: "개발 중",
     statusVariant: "info",
     subtitle: "AI 웹소설 생성·품질 검증·독자 서비스 플랫폼",
     summary:
@@ -245,7 +245,7 @@ export const projectDetails: ProjectDetail[] = [
     slug: "showroom",
     title: "ShowRoom",
     type: "AI / 게임 에셋",
-    status: "하드웨어 환경 개선 후 개발 재개 예정",
+    status: "개발 중",
     statusVariant: "warning",
     subtitle: "WPF 기반 AI 게임 에셋 제작·검수·전달 도구",
     summary:
