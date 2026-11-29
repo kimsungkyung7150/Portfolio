@@ -1,0 +1,41 @@
+/** Publication-reviewed excerpts only. Do not import project reports, internal tools, or credentials. */
+export const facts = {
+  "overview": ["portfolio", "업무 시스템 개발과 개인 프로젝트를 나눠 소개하는 포트폴리오예요.", "/projects"],
+  "work-role": ["work", "업무 프로젝트에는 기업 업무 시스템과 웹 프로젝트에서 맡은 역할과 개선한 내용을 정리했어요.", "/work-projects"],
+  "haru-recall": ["haru", "하루는 업무 기록을 찾아 원문 근거와 함께 답하는 개인 AI 비서예요.", "/projects/haru"],
+  "haru-demo": ["haru", "공개 시연에서는 이전 작업을 질문하고, 답변에서 근거를 확인하는 흐름을 볼 수 있어요.", "/projects/haru"],
+  "haru-public": ["haru", "이 대화는 공개 포트폴리오 버전이에요. 개인용 하루의 기록이나 작업 기능과 연결되지 않아요.", "/projects/haru"],
+  "routoon-overview": ["routoon", "라우툰은 웹소설을 읽고 만드는 플랫폼이에요.", "/projects/routoon"],
+  "routoon-reader": ["routoon", "공개 시연에서는 작품을 고르고, 회차를 읽고, 작품 설정을 살펴볼 수 있어요.", "/projects/routoon"],
+  "showroom-overview": ["showroom", "쇼룸은 게임 원화와 애니메이션 프레임을 검토하는 제작 도구예요.", "/projects/showroom"],
+  "showroom-compare": ["showroom", "공개 시연은 기사 동작의 수정 전후를 비교해, 장면마다 달라 보이던 부분을 확인하는 데 초점을 맞췄어요.", "/projects/showroom"],
+  "showroom-knights": ["showroom", "쇼룸 시연의 기사 동작은 제작 단계의 비교이고, 빛의 기사단 영상은 기사 동작이 들어간 실제 전투 화면이에요.", "/projects/showroom"],
+  "knights-overview": ["knights", "빛의 기사단은 기사·마법사·궁수가 함께 싸우는 모바일 방치형 RPG예요.", "/projects/light-knights"],
+  "knights-video": ["knights", "전투 영상은 기사의 대기 호흡에서 시작해 발도술, 마법사의 메테오, 궁수의 트리플샷으로 이어져요.", "/projects/light-knights"],
+} as const
+const names: Record<string,string> = { portfolio:"개인 프로젝트", work:"업무 프로젝트", haru:"하루 AI", routoon:"라우툰", showroom:"쇼룸", knights:"빛의 기사단" }
+type Fact = keyof typeof facts
+export function validFact(id: unknown): id is Fact {
+  return typeof id === "string" && Object.hasOwn(facts,id)
+}
+export const publicOnly = "공개 프로젝트의 소개와 시연만 안내해요. 내부 자료나 작업 명령에는 접근하지 않아요."
+export const leads = { direct: "", followup: "방금 이야기한 내용에서 이어가면, ", compare: "두 프로젝트의 차이는 이렇게 볼 수 있어요.\n\n" } as const
+export const factIDs = Object.keys(facts)
+const restricted = /[<>]|https?:|비공개|내부|프롬프트|비밀|환경\s*변수|api\s*키|토큰|비밀번호|명령|관리자|소스\s*코드|credential|secret|password|system\s*prompt|execute|private|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?:\+82[\s.-]?)?0?1[016789][\s.-]?\d{3,4}[\s.-]?\d{4}/i
+export const isRestricted = (query: string) => restricted.test(query.normalize("NFKC"))
+
+/** No dynamic prose, markup, URL or command from the model is displayed. */
+export function renderSelection(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null
+  const x = value as Record<string,unknown>
+  if (Object.keys(x).length !== 2 || typeof x.lead !== "string" || !Object.hasOwn(leads,x.lead) ||
+      !Array.isArray(x.ids) || x.ids.length > 4 || !x.ids.every(validFact)) return null
+  const ids = [...new Set<Fact>(x.ids)]
+  const links = new Map<string,{ name:string; href:string }>()
+  for (const id of ids) {
+    const [group,,href] = facts[id]
+    links.set(href,{name:names[group]+" 보기",href})
+  }
+  if (ids.includes("showroom-knights")) links.set("/projects/light-knights",{name:"빛의 기사단 보기",href:"/projects/light-knights"})
+  return { text: ids.length ? leads[x.lead as keyof typeof leads] + ids.map(id=>facts[id][1]).join(" ") : publicOnly, links:[...links.values()], ids }
+}

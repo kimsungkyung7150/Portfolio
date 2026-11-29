@@ -34,3 +34,4 @@
   .header,.footer,.content{padding-right:15px;padding-left:15px}
   .topics button,.links a{min-height:44px}
 }
+.mode{font-size:12px;color:#e4c9a4;line-height:1.5;margin:0 0 5px}.response>.mode{margin:12px 0}.topics button:disabled{opacity:.58;cursor:default}
