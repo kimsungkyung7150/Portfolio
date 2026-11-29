@@ -198,7 +198,7 @@ export const projectDetails: ProjectDetail[] = [
     techGroups: [
       { name: "Windows 화면", items: [".NET 10 Windows", "WPF / XAML", "WebView2", "작업·검수 화면"] },
       { name: "작업 실행", items: ["C#", "Microsoft.Extensions.Hosting", "프로세스 간 통신(IPC)"] },
-      { name: "기록 저장", items: ["Microsoft.Data.Sqlite", "SQLite", "CAS / Vault", "SHA-256"] },
+      { name: "작업 기록과 파일 저장", items: ["SQLite", "로컬 에셋 저장소(CAS)"] },
       { name: "제작 도구", items: ["MCP", "명령줄 생성 도구(CLI)", "ComfyUI", "Blender", "SAM 계열 도구"] },
       { name: "게임 적용", items: ["Unity", "PNG 프레임", "스프라이트 아틀라스", "2D·2.5D·3D"] },
     ],
@@ -206,7 +206,7 @@ export const projectDetails: ProjectDetail[] = [
       { title: "WPF 작업 화면", description: "원화 입력, 작업 계획, 진행 상태, 비교·검수와 승인 UI" },
       { title: "작업 요청과 결과 조회", description: "화면에서 작업을 요청하고 실행 서비스에서 결과를 조회" },
       { title: "작업 실행 서비스", description: "작업 요청과 진행 상태, 실행 한도, 재시도·취소를 한곳에서 관리" },
-      { title: "SQLite + CAS / Vault", description: "작업 상태와 결과 버전, 검수 기록과 제작 이력을 보관" },
+      { title: "SQLite + 로컬 에셋 저장소(CAS)", description: "작업 상태, 결과 버전과 검수 기록은 SQLite에 저장합니다. 이미지와 영상은 별도의 로컬 저장소에 두고, 파일 이름이 달라도 내용이 같으면 중복 저장하지 않습니다." },
       { title: "도구별 작업 실행", description: "이미지 생성·Blender 작업·2D 동작 제작을 도구별로 실행" },
       { title: "결과 검수", description: "방향·외형·배경 투명도·동작 연결을 확인하고 결과 버전을 확정" },
       { title: "Unity 전달", description: "검수한 이미지와 이미지 묶음을 Unity에서 쓸 수 있게 정리" },
