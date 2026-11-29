@@ -479,13 +479,20 @@ export default async function ProjectDetailPage({
           {project.slug === "routoon" && <p className="mb-5 text-sm leading-7 text-textSecondary">메인·읽기는 다크 테마, 목록·상세는 라이트 테마로 캡처한 기록입니다. 현재 서비스의 모든 화면이 동일한 테마라는 의미는 아닙니다.</p>}
           {project.slug === "showroom" ? (
             <div className="space-y-6">
-              <section className="overflow-hidden rounded-xl border border-border bg-surface">
-                <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">ShowRoom WPF · 기사 발도술 모션 검토</h3>
+              <section className="overflow-hidden rounded-xl border border-border bg-surface" id="iaido-comparison">
+                <header className="border-b border-border px-4 py-3">
+                  <h3 className="text-sm font-semibold">ShowRoom WPF · 기사 발도술 보정 전후</h3>
+                  <p className="mt-1 text-sm leading-6 text-textSecondary">같은 32프레임의 동작을 나란히 재생합니다. 동작은 유지하고 머리 비율, 옷 끝단, 검집을 맞췄습니다.</p>
+                </header>
+                <div aria-hidden="true" className="grid grid-cols-2 divide-x divide-border border-b border-border text-center text-xs font-semibold">
+                  <span className="px-2 py-2 text-textSecondary">보정 전</span>
+                  <span className="px-2 py-2 text-primarySoft">보정 후</span>
+                </div>
                 <LightKnightsPreviewLoop
-                  src="/projects/showroom/showroom-wpf-iaido-loop.mp4"
-                  poster="/projects/showroom/showroom-wpf-iaido-poster.webp"
-                  alt="ShowRoom WPF 공격 모션 작업실에서 기사 발도술 32프레임을 재생하는 화면"
-                  className="relative mx-auto aspect-[1280/754] w-full bg-[#f4f5f7]"
+                  src="/projects/showroom/showroom-iaido-before-after.mp4"
+                  poster="/projects/showroom/showroom-iaido-before-after.webp"
+                  alt="ShowRoom WPF의 기사 발도술 32프레임 비교. 왼쪽은 보정 전, 오른쪽은 머리 비율, 옷 끝단, 검집을 보정한 결과"
+                  className="relative mx-auto aspect-[1280/620] w-full bg-[#161e2d]"
                 />
               </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
