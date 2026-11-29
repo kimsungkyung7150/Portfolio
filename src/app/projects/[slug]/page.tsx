@@ -482,17 +482,13 @@ export default async function ProjectDetailPage({
               <section className="overflow-hidden rounded-xl border border-border bg-surface" id="iaido-comparison">
                 <header className="border-b border-border px-4 py-3">
                   <h3 className="text-sm font-semibold">ShowRoom WPF · 기사 발도술 보정 전후</h3>
-                  <p className="mt-1 text-sm leading-6 text-textSecondary">같은 32프레임의 동작을 나란히 재생합니다. 동작은 유지하고 머리 비율, 옷 끝단, 검집을 맞췄습니다.</p>
+                  <p className="mt-1 text-sm leading-6 text-textSecondary">같은 32프레임을 ShowRoom WPF에서 함께 재생했습니다. 가운데는 보정 전 원본, 오른쪽은 머리 비율·옷 끝단·검집·칼날을 정리한 보정 후입니다.</p>
                 </header>
-                <div aria-hidden="true" className="grid grid-cols-2 divide-x divide-border border-b border-border text-center text-xs font-semibold">
-                  <span className="px-2 py-2 text-textSecondary">보정 전</span>
-                  <span className="px-2 py-2 text-primarySoft">보정 후</span>
-                </div>
                 <LightKnightsPreviewLoop
-                  src="/projects/showroom/showroom-iaido-before-after.mp4"
-                  poster="/projects/showroom/showroom-iaido-before-after.webp"
-                  alt="ShowRoom WPF의 기사 발도술 32프레임 비교. 왼쪽은 보정 전, 오른쪽은 머리 비율, 옷 끝단, 검집을 보정한 결과"
-                  className="relative mx-auto aspect-[1280/620] w-full bg-[#161e2d]"
+                  src="/projects/showroom/showroom-iaido-original-v3-wpf.mp4"
+                  poster="/projects/showroom/showroom-iaido-original-v3-wpf.webp"
+                  alt="ShowRoom WPF 기사 발도술 32프레임. 왼쪽 기준 원화, 가운데 보정 전 원본, 오른쪽 머리·의상·검집·칼날 보정 후"
+                  className="relative mx-auto aspect-[1394/902] w-full bg-[#161e2d]"
                 />
               </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
