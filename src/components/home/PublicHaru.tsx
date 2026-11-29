@@ -89,11 +89,11 @@ export function PublicHaru() {
     </button>
     <dialog ref={dialog} id="public-haru" className={styles.panel} aria-labelledby="public-haru-title" onClose={closeSession}>
       <header className={styles.header}>
-        <div><p className={styles.eyebrow}>포트폴리오 프로젝트 검색</p><h2 id="public-haru-title">하루 AI</h2></div>
-        <button ref={close} type="button" className={styles.close} aria-label="하루 닫기" onClick={() => dialog.current?.close()}>×</button>
+        <h2 id="public-haru-title">포트폴리오 프로젝트 검색</h2>
+        <button ref={close} type="button" className={styles.close} aria-label="프로젝트 검색 닫기" onClick={() => dialog.current?.close()}>×</button>
       </header>
       <div className={styles.content} ref={scroll}>
-        <p className={styles.intro}>안녕하세요, 하루예요. 프로젝트에 대해 묻거나, 앞에서 나눈 이야기를 이어서 물어보세요.</p>
+        <p className={styles.intro}>프로젝트에서 어떤 일을 했는지, 어떻게 만들었는지 궁금한 점을 물어보세요. 아래에서 프로젝트를 골라도 돼요.</p>
         <div className={styles.topics} aria-label="공개 프로젝트">
           {publicTopics.map(({ id, name }) => <button key={id} type="button" disabled={waiting} onClick={() => {
             context.current=[contextForTopic[id]]
@@ -104,7 +104,7 @@ export function PublicHaru() {
           {exchanges.map((exchange,index)=><div key={index} data-answer-mode={exchange.mode}>
             <p className={styles.question}>{exchange.question}</p>
             <div className={styles.answer}>
-              {exchange.mode==="fallback" && <p className={styles.mode}>AI 연결이 잠시 없어 기본 안내를 보여드려요.</p>}
+              {exchange.mode==="fallback" && <p className={styles.mode}>검색 연결이 잠시 끊겨 기본 안내를 보여드려요.</p>}
               <p style={{whiteSpace:"pre-line"}}>{exchange.answer.text}</p>
             </div>
             {!!exchange.answer.links.length && <div className={styles.links}>
@@ -121,7 +121,6 @@ export function PublicHaru() {
             maxLength={questionLimit} autoComplete="off" placeholder="예: 쇼룸은 왜 WPF로 만들었나요?" />
           <button type="submit" disabled={!draft.trim() || waiting}>보내기</button>
         </form>
-        <p>질문은 Cloudflare의 공개 안내 AI에 전달돼요. 개인정보나 비공개 정보는 입력하지 마세요.</p>
       </footer>
     </dialog>
   </>
