@@ -394,7 +394,6 @@ export default async function ProjectDetailPage({
           <SectionHeading
             eyebrow="Key Decisions"
             title="핵심 기술적 의사결정"
-            description="무엇을 썼는지가 아니라, 왜 그 구조를 선택했는지 설명합니다."
           />
 
           <div className="grid gap-4 lg:grid-cols-3">
