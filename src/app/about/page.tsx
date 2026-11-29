@@ -36,8 +36,7 @@ export default function AboutPage() {
         </div>
         <div className="max-w-[36rem] text-[1.05rem] leading-8 text-textSecondary">
           <p>
-            ASP.NET과 MS SQL Server 기반 업무 시스템을 오래 개발·운영하며 HR, 회계, 결재,
-            커머스와 재고 같은 복잡한 업무 흐름을 다뤘습니다.
+            ASP.NET과 MS SQL Server를 기반으로 인사·회계·전자결재·커머스·재고 시스템을 구축하고 개선했습니다.
           </p>
           <p className="mt-4">
             지금은 그 경험을 업무 기억 비서 하루와 AI 플랫폼으로 확장하면서

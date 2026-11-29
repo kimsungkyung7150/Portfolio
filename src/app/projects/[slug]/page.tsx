@@ -36,55 +36,6 @@ export async function generateMetadata({
   }
 }
 
-function BrowserFrame({
-  src,
-  alt,
-  label,
-  contain = false,
-}: {
-  src: string
-  alt: string
-  label: string
-  contain?: boolean
-}) {
-  return (
-    <div className="overflow-hidden rounded-[14px] border border-borderStrong bg-surface shadow-card">
-      <div className="flex h-9 items-center justify-between border-b border-border bg-surfaceElevated/90 px-3">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-[#ff6b6b]/80" />
-          <span className="h-2 w-2 rounded-full bg-[#fbbf24]/80" />
-          <span className="h-2 w-2 rounded-full bg-[#34d399]/80" />
-        </div>
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-textMuted">{label}</span>
-      </div>
-      <div className="relative aspect-[16/9] bg-backgroundSoft">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 700px"
-          className={contain ? "object-contain p-3" : "object-cover object-top"}
-          priority
-        />
-      </div>
-    </div>
-  )
-}
-
-function IdleGameHero() {
-  return (
-    <div className="relative pb-0 sm:pb-10">
-      <BrowserFrame
-        src="/projects/idle-game/ui-concept.png"
-        alt="Routoon 연동 웹 방치형 게임 상용 UI 방향 시안"
-        label="TARGET UI CONCEPT"
-        contain
-      />
-
-    </div>
-  )
-}
-
 function ImpactSuiteHero({ project }: { project: ProjectDetail }) {
   return (
     <div className="rounded-[18px] border border-border bg-surface p-5 shadow-card sm:p-7">
@@ -126,10 +77,6 @@ function ImpactSuiteHero({ project }: { project: ProjectDetail }) {
 }
 
 function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
-  if (project.slug === "random-defense") {
-    return <div className="rounded-2xl border border-border bg-backgroundSoft p-8"><p className="text-sm text-primarySoft">{project.status}</p><p className="mt-4 leading-8 text-textSecondary">{project.summary}</p></div>
-  }
-
   if (project.slug === "light-knights") {
     return (
       <LightKnightsPreviewLoop
@@ -137,10 +84,6 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
         className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[18px] border border-borderStrong bg-background shadow-card"
       />
     )
-  }
-
-  if (project.slug === "idle-game") {
-    return <IdleGameHero />
   }
 
   if (project.slug === "impactsuite") {
@@ -153,32 +96,32 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
         <div className="relative overflow-hidden rounded-xl border border-border bg-[#e8ebef]">
           <Image
             src="/projects/showroom/fullbody-reference.png"
-            alt="ShowRoom 기준 원화 전신"
+            alt="8방향 예시 캐릭터의 전신 원화"
             fill
             sizes="(max-width: 768px) 36vw, 240px"
             className="object-contain p-3"
             priority
           />
           <span className="absolute left-2 top-2 rounded bg-background/85 px-2 py-1 font-mono text-[9px] text-white/70">
-            ORIGINAL ART
+            8방향 예시 · 원화
           </span>
-          <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="ShowRoom 기준 원화 전신" caption="ShowRoom 기준 원화" className="absolute inset-x-0 bottom-0 flex min-h-11 cursor-zoom-in items-center justify-center bg-background/90 text-xs text-primarySoft">원화 확대</ImageLightbox>
+          <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="8방향 예시 캐릭터의 전신 원화" caption="8방향 예시 · 기준 원화" className="absolute inset-x-0 bottom-0 flex min-h-11 cursor-zoom-in items-center justify-center bg-background/90 text-xs text-primarySoft">원화 확대</ImageLightbox>
         </div>
 
         <div className="grid gap-3">
           <div className="relative overflow-hidden rounded-xl border border-border bg-[#111722]">
             <Image
               src="/projects/showroom/directional-row.png"
-              alt="ShowRoom 방향별 전체 결과"
+              alt="별도 캐릭터의 8방향 이미지"
               fill
               sizes="(max-width: 768px) 64vw, 420px"
               className="object-contain p-3"
               priority
             />
             <span className="absolute left-2 top-2 rounded bg-background/85 px-2 py-1 font-mono text-[9px] text-white/70">
-              DIRECTIONAL RESULT
+              8방향 예시 · 결과
             </span>
-            <ImageLightbox src="/projects/showroom/directional-row.png" alt="ShowRoom 방향별 전체 결과" caption="ShowRoom 8방향 결과" className="absolute inset-x-0 bottom-0 flex min-h-11 cursor-zoom-in items-center justify-center bg-background/90 text-xs text-primarySoft">8방향 확대</ImageLightbox>
+            <ImageLightbox src="/projects/showroom/directional-row.png" alt="별도 캐릭터의 8방향 이미지" caption="별도 캐릭터 · 8방향 결과" className="absolute inset-x-0 bottom-0 flex min-h-11 cursor-zoom-in items-center justify-center bg-background/90 text-xs text-primarySoft">8방향 확대</ImageLightbox>
           </div>
 
 
@@ -305,11 +248,11 @@ export default async function ProjectDetailPage({
 
               <div className="mt-7 grid gap-3 border-y border-border py-4 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-textMuted">Role</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-textMuted">담당 역할</p>
                   <p className="mt-1.5 text-sm font-medium leading-6 text-textPrimary">{project.role}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-textMuted">Status</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-textMuted">진행 상태</p>
                   <p className="mt-1.5 text-sm font-medium text-textPrimary">{project.status}</p>
                 </div>
               </div>
@@ -336,8 +279,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
             eyebrow="Context"
-            title="왜 이 구조가 필요했는가"
-            description="기능 목록보다 먼저, 프로젝트가 풀려고 한 문제와 실제 제약을 정리합니다."
+            title="구현 목표와 제약"
           />
 
           <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
@@ -365,8 +307,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
             eyebrow="Architecture"
-            title="요청에서 결과까지"
-            description="실제 구현의 계층과 책임을 흐름 순서대로 요약했습니다."
+            title="시스템 구성과 처리 흐름"
           />
 
           <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
@@ -392,7 +333,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
             eyebrow="Key Decisions"
-            title="핵심 기술적 의사결정"
+            title="주요 설계 결정"
           />
 
           <div className="grid gap-4 lg:grid-cols-3">
@@ -411,8 +352,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
           <SectionHeading
             eyebrow="Technology"
-            title="역할별 기술 스택"
-            description="프로젝트 안에서 실제로 맡은 역할 기준으로 기술을 묶었습니다."
+            title="사용 기술"
           />
 
           <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -475,13 +415,12 @@ export default async function ProjectDetailPage({
             description={isImpactSuite ? "보관된 ImpactSuite SQL 파서에 합성 재고 조회 쿼리를 입력해 테이블, 조회 열, 조인과 필터를 추출했습니다." : project.screenshotNote}
           />
 
-          {project.slug === "routoon" && <p className="mb-5 text-sm leading-7 text-textSecondary">메인·읽기는 다크 테마, 목록·상세는 라이트 테마로 캡처한 기록입니다. 현재 서비스의 모든 화면이 동일한 테마라는 의미는 아닙니다.</p>}
           {project.slug === "showroom" ? (
             <div className="space-y-6">
               <section className="overflow-hidden rounded-xl border border-border bg-surface" id="iaido-comparison">
                 <header className="border-b border-border px-4 py-3">
-                  <h3 className="text-sm font-semibold">ShowRoom WPF · 기사 발도술 보정 전후</h3>
-                  <p className="mt-1 text-sm leading-6 text-textSecondary">같은 32프레임을 ShowRoom WPF에서 함께 재생했습니다. 가운데는 보정 전 원본, 오른쪽은 머리 비율·옷 끝단·검집·칼날을 정리한 보정 후입니다.</p>
+                  <h3 className="text-sm font-semibold">남자 기사 발도술 · ShowRoom WPF 보정 전후</h3>
+                  <p className="mt-1 text-sm leading-6 text-textSecondary">남자 기사의 발도술 32프레임을 WPF에서 비교합니다. 왼쪽은 기준 원화, 가운데는 보정 전, 오른쪽은 동작을 유지하면서 머리 비율·옷 끝단·검집·칼날을 맞춘 결과입니다.</p>
                 </header>
                 <LightKnightsPreviewLoop
                   {...showroomComparison}
@@ -489,13 +428,13 @@ export default async function ProjectDetailPage({
                 />
               </section>
               <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
-                <p>페이지 상단의 원화와 8방향 이미지는 별도의 여성 기사 사례입니다. 원화와 결과의 세부 차이는 아래 원본으로 확인하세요.</p>
+                <p>상단의 원화와 8방향 이미지는 발도술 영상과 다른 캐릭터로 제작한 방향별 예시입니다.</p>
                 <div className="mt-3 flex flex-wrap gap-3">
-                  <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="ShowRoom 기준 원화 전신" caption="ShowRoom 기준 원화" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">기준 원화 확대</ImageLightbox>
-                  <ImageLightbox src="/projects/showroom/directional-row.png" alt="ShowRoom 방향별 전체 결과" caption="ShowRoom 8방향 결과" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">8방향 결과 확대</ImageLightbox>
+                  <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="8방향 예시 캐릭터의 전신 원화" caption="8방향 예시 · 기준 원화" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">기준 원화 확대</ImageLightbox>
+                  <ImageLightbox src="/projects/showroom/directional-row.png" alt="별도 캐릭터의 8방향 이미지" caption="별도 캐릭터 · 8방향 결과" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">8방향 결과 확대</ImageLightbox>
                 </div>
               </div>
-              <EvidenceFigure src="/projects/showroom/motion-lab.png" alt="별도 불늑대 캐릭터의 WPF Motion Lab" caption="별도 예시 · 불늑대 모션 프레임 검토 화면. 상단 여성 기사의 모션 결과가 아닙니다." />
+              <EvidenceFigure src="/projects/showroom/motion-lab.png" alt="별도 불늑대 캐릭터의 WPF Motion Lab" caption="별도 사례 · 불늑대 모션 프레임 검토" />
             </div>
           ) : evidenceShots.length > 0 ? (
             <div className="grid gap-5 lg:grid-cols-2">
@@ -515,7 +454,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-textMuted">Next Project</p>
-            <p className="mt-1 text-lg font-semibold text-textPrimary">다른 프로젝트도 같은 깊이로 확인해보세요.</p>
+            <p className="mt-1 text-lg font-semibold text-textPrimary">다른 개인 프로젝트</p>
           </div>
           <Link
             href="/projects"

@@ -60,7 +60,7 @@ export function HaruCaseStudy() {
               <p className="mt-6 max-w-[520px] text-[15px] leading-8 text-textSecondary">여러 AI와 진행한 작업을 하나의 업무 기억으로 연결합니다. 무엇을 했는지부터 <strong className="font-medium text-textPrimary">왜 바꿨고, 무엇을 확인했고, 무엇이 남았는지</strong>까지 원본 근거로 다시 설명하는 비서입니다.</p>
               <div className="mt-7 flex flex-wrap gap-3"><Button href="#demo">인수인계 결과물 보기<ArrowDown className="ml-2 size-4" aria-hidden="true" /></Button><Button href="#difference" variant="outline">차별점 살펴보기</Button></div>
               <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-border pt-5 text-xs leading-6">
-                <dt className="text-textMuted">진행</dt><dd className="text-textSecondary">2026.10 시작 · 개인 환경 테스트 완료 · 실사용 예정</dd>
+                <dt className="text-textMuted">진행</dt><dd className="text-textSecondary">2026.10 시작 · 개인 환경에서 핵심 기능 검증</dd>
                 <dt className="text-textMuted">범위</dt><dd className="text-textSecondary">본인 계정에서 기록 저장, 원문 근거 확인, 인수인계 생성·재조회를 검증했습니다.</dd>
                 <dt className="text-textMuted">역할</dt><dd className="text-textSecondary">{haruProject.role}</dd>
                 <dt className="text-textMuted">구현</dt><dd className="text-textSecondary">Codex 협업 · C# / ASP.NET Core / SQL Server</dd>
@@ -127,7 +127,7 @@ export function HaruCaseStudy() {
             <ul className="mt-5 space-y-3 text-sm leading-7 text-textSecondary">
               {["Writer 제출 → 원본·첨부 저장 → 자동 정리·색인", "하루 회상 → 같은 업무의 정상 후속 질문", "인수인계 Markdown 3부 전체 저장·재조회", "원문 바이트·해시·선택 인용 ID와 실제 SQL 대조"].map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
-            <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-textMuted">별도 회상·후속·인수인계 검수의 관측 시간: 35.7초 / 47.3초 / 약 125초. 인수인계 접수 응답은 약 2.9초였습니다.</p>
+            <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-textMuted">해당 검수에서 첫 답변은 35.7초, 후속 답변은 47.3초, 인수인계 문서 생성은 약 125초가 걸렸습니다. 문서 생성 요청은 약 2.9초에 접수됐습니다.</p>
           </article>
           <article className="rounded-xl border border-border bg-backgroundSoft p-6">
             <p className="text-sm font-semibold text-warning">검증 범위</p>
@@ -144,7 +144,7 @@ export function HaruCaseStudy() {
       </CaseSection>
 
       <section className="bg-backgroundSoft py-12">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8"><div><p className="font-mono text-[10px] uppercase tracking-widest text-primarySoft">What this project demonstrates</p><p className="mt-3 max-w-2xl text-lg font-medium leading-8">업무 기록의 저장부터 근거를 확인할 수 있는 답변과 인수인계까지,<br className="hidden sm:block" />하나의 서비스로 구현했습니다.</p></div><Button href="/projects" variant="outline" className="gap-2">다른 프로젝트 보기<ArrowUpRight className="size-4" aria-hidden="true" /></Button></div>
+        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8"><div><p className="font-mono text-[10px] uppercase tracking-widest text-primarySoft">구현 요약</p><p className="mt-3 max-w-2xl text-lg font-medium leading-8">업무 기록의 저장부터 근거를 확인할 수 있는 답변과 인수인계까지,<br className="hidden sm:block" />하나의 서비스로 구현했습니다.</p></div><Button href="/projects" variant="outline" className="gap-2">다른 프로젝트 보기<ArrowUpRight className="size-4" aria-hidden="true" /></Button></div>
       </section>
     </div>
   )

@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="font-semibold text-textPrimary">Portfolio</p>
           <p className="mt-1 text-sm text-textMuted">
-            실제 제품과 시스템 구조로 경험을 설명하는 개발자 포트폴리오
+            업무 시스템 개발과 개인 프로젝트
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm text-textSecondary">

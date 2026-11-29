@@ -24,7 +24,7 @@ const previews = [
     slug: "light-knights",
     image: lightKnightsCombatPreview.poster,
     alt: lightKnightsCombatPreview.alt,
-    caption: "Unity 전투 테스트 · 기사 발도 모션 · 메테오 · 트리플샷 · 1.5배속",
+    caption: "세로 전투 · 기사 삼연참, 마법사 메테오, 궁수 트리플샷, 오크 반격 · 1.5배속",
     video: lightKnightsCombatPreview.src,
   },
   {
@@ -41,7 +41,7 @@ export function ProjectsContent() {
       <header className="mb-7 max-w-2xl">
         <p className="font-mono text-xs font-semibold tracking-widest text-primarySoft">PERSONAL PROJECTS</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
-        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 실제 화면과 설계·구현 내용을 소개합니다.</p>
+        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 실제 시연과 맡은 역할을 소개합니다.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-2">
         {previews.map((preview) => {

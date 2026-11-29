@@ -18,7 +18,7 @@ export default function ContactPage() {
         {contactEmail}
       </a>
       <div className="mt-8 flex flex-wrap gap-5">
-        <Link href="/experience" className="inline-flex min-h-11 items-center text-primarySoft">경력 보기</Link>
+        <Link href="/work-projects" className="inline-flex min-h-11 items-center text-primarySoft">업무 프로젝트 보기</Link>
         <Link href="/projects/haru" className="inline-flex min-h-11 items-center text-primarySoft">대표 사례 · 하루</Link>
         <Link href="/" className="inline-flex min-h-11 items-center text-primarySoft">처음으로</Link>
       </div>

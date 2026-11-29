@@ -8,7 +8,7 @@ export const facts = {
   "routoon-overview": ["routoon", "라우툰은 웹소설을 읽고 만드는 플랫폼이에요.", "/projects/routoon"],
   "routoon-reader": ["routoon", "공개 시연에서는 작품을 고르고, 회차를 읽고, 작품 설정을 살펴볼 수 있어요.", "/projects/routoon"],
   "showroom-overview": ["showroom", "쇼룸은 게임 원화와 애니메이션 프레임을 검토하는 제작 도구예요.", "/projects/showroom"],
-  "showroom-compare": ["showroom", "공개 시연은 기사 동작의 수정 전후를 비교해, 장면마다 달라 보이던 부분을 확인하는 데 초점을 맞췄어요.", "/projects/showroom"],
+  "showroom-compare": ["showroom", "공개 시연은 남자 기사 발도술의 보정 전후를 비교해요. 상단 8방향 이미지는 별도 캐릭터 예시예요.", "/projects/showroom"],
   "showroom-knights": ["showroom", "쇼룸 시연의 기사 동작은 제작 단계의 비교이고, 빛의 기사단 영상은 기사 동작이 들어간 실제 전투 화면이에요.", "/projects/showroom"],
   "knights-overview": ["knights", "빛의 기사단은 기사·마법사·궁수가 함께 싸우는 모바일 방치형 RPG예요.", "/projects/light-knights"],
   "knights-video": ["knights", "최신 전투 영상에 기사의 삼연참, 마법사의 메테오, 궁수의 트리플샷이 모두 나와요. 오크가 다가와 멈춘 뒤 공격하고, 맞은 영웅의 피격 연출과 함께 골드·다이아 표시도 확인할 수 있어요.", "/projects/light-knights"],
