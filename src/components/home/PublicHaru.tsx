@@ -84,12 +84,12 @@ export function PublicHaru() {
 
   return <>
     <button ref={trigger} type="button" className={styles.hotspot} onClick={show}
-      aria-label="키보드: 하루 AI 안내 열기" aria-haspopup="dialog" aria-controls="public-haru" aria-expanded={open}>
-      <span className={styles.tag}>하루 AI</span>
+      aria-label="프로젝트 검색 열기" aria-haspopup="dialog" aria-controls="public-haru" aria-expanded={open}>
+      <span className={styles.tag}>프로젝트 검색</span>
     </button>
     <dialog ref={dialog} id="public-haru" className={styles.panel} aria-labelledby="public-haru-title" onClose={closeSession}>
       <header className={styles.header}>
-        <div><p className={styles.eyebrow}>공개 프로젝트 대화</p><h2 id="public-haru-title">하루 AI</h2></div>
+        <div><p className={styles.eyebrow}>포트폴리오 프로젝트 검색</p><h2 id="public-haru-title">하루 AI</h2></div>
         <button ref={close} type="button" className={styles.close} aria-label="하루 닫기" onClick={() => dialog.current?.close()}>×</button>
       </header>
       <div className={styles.content} ref={scroll}>
