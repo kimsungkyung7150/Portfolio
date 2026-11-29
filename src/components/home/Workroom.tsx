@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { WindowRain } from "./WindowRain"
+import { PublicHaru } from "./PublicHaru"
 import styles from "./workroom.module.css"
 
 const doors = [
@@ -97,6 +98,7 @@ export function Workroom() {
             </Link>
           ))}
         </nav>
+        <PublicHaru />
       </div>
       {opening && <div className={styles.portal} aria-hidden="true" />}
       <button className={styles.themeToggle} type="button" aria-label="낮 모드" aria-pressed={sunny} onClick={() => setSunny(s => !s)}>
