@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
 import { WindowRain } from "./WindowRain"
 import { PublicHaru } from "./PublicHaru"
 import styles from "./workroom.module.css"
@@ -23,16 +23,13 @@ function soundPath(day: boolean) {
   return day ? "/workroom/ambience/morning-birdsong.mp3" : "/workroom/ambience/window-rain.mp3"
 }
 
-function playSound(player: HTMLAudioElement) {
-  // A fresh visitor may not have granted autoplay. The next click can start playback.
-  void player.play().catch(() => {})
-}
-
 export function Workroom() {
   const router = useRouter()
   const [opening, setOpening] = useState<{ id: (typeof doors)[number]["id"]; geometry: CSSProperties }>()
   const [sunny, setSunny] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
+  const [needsGesture, setNeedsGesture] = useState(false)
+  const gestureBlocked = useRef(false)
   const soundEnabled = useRef(true)
   const dayMode = useRef(false)
   const sound = useRef<HTMLAudioElement | null>(null)
@@ -40,6 +37,24 @@ export function Workroom() {
   const screens = useRef<Partial<Record<(typeof doors)[number]["id"], HTMLSpanElement | null>>>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const reset = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const markGestureBlocked = useCallback((blocked: boolean) => {
+    gestureBlocked.current = blocked
+    setNeedsGesture(blocked)
+  }, [])
+
+  const playSound = useCallback((player: HTMLAudioElement) => {
+    void player.play().then(() => {
+      if (sound.current === player && soundEnabled.current && !player.paused) {
+        markGestureBlocked(false)
+      }
+    }).catch((error: unknown) => {
+      if (sound.current === player && soundEnabled.current && player.paused &&
+          error instanceof DOMException && error.name === "NotAllowedError") {
+        markGestureBlocked(true)
+      }
+    })
+  }, [markGestureBlocked])
+
   useEffect(() => {
     const preference = rememberedSound()
     soundEnabled.current = preference
@@ -61,10 +76,8 @@ export function Workroom() {
       resume()
     }
     const restore = (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        setOpening(undefined)
-        resume()
-      }
+      if (event.persisted) setOpening(undefined)
+      resume()
     }
     const syncVisibility = () => {
       if (document.hidden) player.pause()
@@ -84,17 +97,24 @@ export function Workroom() {
       if (timer.current !== null) clearTimeout(timer.current)
       if (reset.current !== null) clearTimeout(reset.current)
     }
-  }, [])
+  }, [playSound])
 
   function toggleSound() {
+    const player = sound.current
+    if (gestureBlocked.current && soundEnabled.current && player) {
+      if (!document.hidden) playSound(player)
+      return
+    }
     const enabled = !soundEnabled.current
     soundEnabled.current = enabled
     setSoundOn(enabled)
     try { window.localStorage.setItem(soundPreferenceKey, enabled ? "on" : "off") } catch { /* Storage is optional. */ }
-    const player = sound.current
     if (!player) return
     if (enabled && !document.hidden) playSound(player)
-    else player.pause()
+    else {
+      markGestureBlocked(false)
+      player.pause()
+    }
   }
 
   function toggleTheme() {
@@ -186,11 +206,12 @@ export function Workroom() {
           </svg>
           <span>{sunny ? "낮" : "밤"}</span>
         </button>
-        <button className={`${styles.themeToggle} ${styles.soundToggle}`} type="button" data-ambience-control aria-label="작업실 배경 소리" title={soundOn ? "소리 끄기" : "소리 켜기"} aria-pressed={soundOn} onClick={toggleSound}>
+        <button className={`${styles.themeToggle} ${styles.soundToggle}`} type="button" data-ambience-control data-awaiting-gesture={needsGesture || undefined} aria-label={needsGesture ? "배경 소리 재생" : "작업실 배경 소리"} title={needsGesture ? "소리 재생" : soundOn ? "소리 끄기" : "소리 켜기"} aria-pressed={needsGesture ? undefined : soundOn} onClick={toggleSound}>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 8h3l4-3.3v10.6L6 12H3z" />
             {soundOn ? <><path d="M12.7 7.3a4 4 0 0 1 0 5.4" /><path d="M15 5.4a6.7 6.7 0 0 1 0 9.2" /></> : <path d="m13 8 4 4m0-4-4 4" />}
           </svg>
+          {needsGesture && <span>소리 재생</span>}
         </button>
       </div>
     </section>
