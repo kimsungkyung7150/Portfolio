@@ -29,9 +29,9 @@ const previews = [
   },
   {
     slug: "haru",
-    image: "/projects/haru/haru-clean.webp",
-    alt: "하루에서 업무 기록을 저장하고 변경 이유를 찾아 인수인계 문서를 확인하는 실제 화면",
-    video: "/projects/haru/haru-clean.mp4",
+    image: "/projects/haru/haru-card-poster.webp",
+    alt: "하루의 실제 업무 기록을 바탕으로 질문, 원문 확인, 인수인계를 보여주는 사례 영상",
+    video: "/projects/haru/haru-card-loop.mp4",
   },
 ] as const
 
@@ -40,7 +40,7 @@ export function ProjectsContent() {
     <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8">
       <header className="mb-7 max-w-2xl">
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
-        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 실제 시연과 맡은 역할을 소개합니다.</p>
+        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 시연과 실제 작업 사례를 소개합니다.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-2">
         {previews.map((preview) => {
