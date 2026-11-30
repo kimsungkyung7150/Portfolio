@@ -29,9 +29,9 @@ const previews = [
   },
   {
     slug: "haru",
-    image: "/projects/haru/haru-live-20261201.webp",
+    image: "/projects/haru/haru-premium-card.webp",
     alt: "하루에 질문을 보내 실제 답변과 작업 보고서 원문을 확인하는 영상",
-    video: "/projects/haru/haru-live-20261201.mp4",
+    video: "/projects/haru/haru-premium-card.mp4",
   },
 ] as const
 
