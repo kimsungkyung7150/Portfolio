@@ -11,3 +11,7 @@ Edited: selected a short chirp, softened level, left a quiet gap before repeatin
 https://creativecommons.org/publicdomain/zero/1.0/
 
 day-birdsong.mp3: alternate arrangement of the same CC0 Single Bird Chirping recording. Five softly varied calls in two groups, with quiet pauses and a 15-second loop.
+
+morning-birdsong.mp3 — Sacha.Julien, Blackbird song, solo, Good quality, Forest South of France (CC0 1.0)
+https://freesound.org/people/Sacha.Julien/sounds/725332/
+Edited: selected naturally varied full phrases; filtered low rumble and reduced background noise, shortened two longer pauses, softened level and crossfaded the loop.

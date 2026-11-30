@@ -20,7 +20,7 @@ function rememberedSound() {
 }
 
 function soundPath(day: boolean) {
-  return day ? "/workroom/ambience/day-birdsong.mp3" : "/workroom/ambience/soft-rain.mp3"
+  return day ? "/workroom/ambience/morning-birdsong.mp3" : "/workroom/ambience/soft-rain.mp3"
 }
 
 function playSound(player: HTMLAudioElement) {
