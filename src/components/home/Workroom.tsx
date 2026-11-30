@@ -12,75 +12,99 @@ const doors = [
   { id: "personal", href: "/projects", label: "개인 프로젝트" },
 ] as const
 
+const soundPreferenceKey = "portfolio-workroom-ambience"
+
+function rememberedSound() {
+  try { return window.localStorage.getItem(soundPreferenceKey) !== "off" }
+  catch { return true }
+}
+
+function soundPath(day: boolean) {
+  return day ? "/workroom/ambience/day-birdsong.mp3" : "/workroom/ambience/soft-rain.mp3"
+}
+
+function playSound(player: HTMLAudioElement) {
+  // A fresh visitor may not have granted autoplay. The next click can start playback.
+  void player.play().catch(() => {})
+}
+
 export function Workroom() {
   const router = useRouter()
   const [opening, setOpening] = useState<{ id: (typeof doors)[number]["id"]; geometry: CSSProperties }>()
   const [sunny, setSunny] = useState(false)
-  const [soundOn, setSoundOn] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
+  const soundEnabled = useRef(true)
+  const dayMode = useRef(false)
   const sound = useRef<HTMLAudioElement | null>(null)
-  const soundAttempt = useRef(0)
   const stage = useRef<HTMLDivElement>(null)
   const screens = useRef<Partial<Record<(typeof doors)[number]["id"], HTMLSpanElement | null>>>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const reset = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => {
-    const restore = (event: PageTransitionEvent) => { if (event.persisted) setOpening(undefined) }
+    const preference = rememberedSound()
+    soundEnabled.current = preference
+    // Defer the UI update until after hydration.
+    let active = true
+    queueMicrotask(() => { if (active) setSoundOn(preference) })
+
+    const player = new Audio(soundPath(dayMode.current))
+    player.loop = true
+    player.preload = "none"
+    sound.current = player
+
+    const resume = () => {
+      if (soundEnabled.current && !document.hidden && player.paused) playSound(player)
+    }
+    const unlock = (event: MouseEvent) => {
+      // The two controls already handle sound synchronously in their own click handlers.
+      if (event.target instanceof Element && event.target.closest("[data-ambience-control]")) return
+      resume()
+    }
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setOpening(undefined)
+        resume()
+      }
+    }
     const syncVisibility = () => {
-      const player = sound.current
-      if (!player) return
       if (document.hidden) player.pause()
-      else if (player.paused) playSound(player)
+      else resume()
     }
     window.addEventListener("pageshow", restore)
     document.addEventListener("visibilitychange", syncVisibility)
+    document.addEventListener("click", unlock, true)
+    resume()
     return () => {
+      active = false
       window.removeEventListener("pageshow", restore)
       document.removeEventListener("visibilitychange", syncVisibility)
-      soundAttempt.current += 1
-      sound.current?.pause()
+      document.removeEventListener("click", unlock, true)
+      player.pause()
       sound.current = null
       if (timer.current !== null) clearTimeout(timer.current)
       if (reset.current !== null) clearTimeout(reset.current)
     }
   }, [])
 
-  function playSound(player: HTMLAudioElement) {
-    const attempt = ++soundAttempt.current
-    void player.play().catch(() => {
-      if (sound.current !== player || soundAttempt.current !== attempt || document.hidden) return
-      player.pause()
-      sound.current = null
-      setSoundOn(false)
-    })
-  }
-
-  function soundPath(day: boolean) {
-    return day ? "/workroom/ambience/single-bird.mp3" : "/workroom/ambience/soft-rain.mp3"
-  }
-
   function toggleSound() {
-    if (sound.current) {
-      soundAttempt.current += 1
-      sound.current.pause()
-      sound.current = null
-      setSoundOn(false)
-      return
-    }
-    const player = new Audio(soundPath(sunny))
-    player.loop = true
-    sound.current = player
-    setSoundOn(true)
-    playSound(player)
+    const enabled = !soundEnabled.current
+    soundEnabled.current = enabled
+    setSoundOn(enabled)
+    try { window.localStorage.setItem(soundPreferenceKey, enabled ? "on" : "off") } catch { /* Storage is optional. */ }
+    const player = sound.current
+    if (!player) return
+    if (enabled && !document.hidden) playSound(player)
+    else player.pause()
   }
 
   function toggleTheme() {
-    const next = !sunny
+    const next = !dayMode.current
+    dayMode.current = next
     setSunny(next)
     const player = sound.current
-    if (player) {
-      player.src = soundPath(next)
-      playSound(player)
-    }
+    if (!player) return
+    player.src = soundPath(next)
+    if (soundEnabled.current && !document.hidden) playSound(player)
   }
 
   function enter(door: (typeof doors)[number]) {
@@ -155,14 +179,14 @@ export function Workroom() {
       </div>
       {opening && <div className={styles.portal} aria-hidden="true" />}
       <div className={styles.roomControls}>
-        <button className={styles.themeToggle} type="button" aria-label="낮 모드" aria-pressed={sunny} onClick={toggleTheme}>
+        <button className={styles.themeToggle} type="button" data-ambience-control aria-label="낮 모드" aria-pressed={sunny} onClick={toggleTheme}>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" aria-hidden="true">
             {sunny ? <><circle cx="10" cy="10" r="3.2" /><path d="M10 1.9v2m0 12.2v2m8.1-8.1h-2M3.9 10h-2m2.4-5.7 1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4" /></>
               : <><path d="M5.5 12.1a3.1 3.1 0 1 1 .4-6.2 4.3 4.3 0 0 1 8 1.1 2.6 2.6 0 1 1 .5 5.1" /><path d="m7.3 14.4-.8 1.9m4.8-1.9-.8 1.9m4.7-1.9-.8 1.9" /></>}
           </svg>
           <span>{sunny ? "낮" : "밤"}</span>
         </button>
-        <button className={`${styles.themeToggle} ${styles.soundToggle}`} type="button" aria-label="작업실 배경 소리" title={soundOn ? "소리 끄기" : "소리 켜기"} aria-pressed={soundOn} onClick={toggleSound}>
+        <button className={`${styles.themeToggle} ${styles.soundToggle}`} type="button" data-ambience-control aria-label="작업실 배경 소리" title={soundOn ? "소리 끄기" : "소리 켜기"} aria-pressed={soundOn} onClick={toggleSound}>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 8h3l4-3.3v10.6L6 12H3z" />
             {soundOn ? <><path d="M12.7 7.3a4 4 0 0 1 0 5.4" /><path d="M15 5.4a6.7 6.7 0 0 1 0 9.2" /></> : <path d="m13 8 4 4m0-4-4 4" />}

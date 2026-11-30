@@ -9,3 +9,5 @@ https://freesound.org/people/TheSupremeMuffinPooter/sounds/525271/
 Edited: selected a short chirp, softened level, left a quiet gap before repeating.
 
 https://creativecommons.org/publicdomain/zero/1.0/
+
+day-birdsong.mp3: alternate arrangement of the same CC0 Single Bird Chirping recording. Five softly varied calls in two groups, with quiet pauses and a 15-second loop.
