@@ -29,9 +29,9 @@ const previews = [
   },
   {
     slug: "haru",
-    image: "/projects/haru/haru-card-poster.webp",
-    alt: "하루의 실제 업무 기록을 바탕으로 질문, 원문 확인, 인수인계를 보여주는 사례 영상",
-    video: "/projects/haru/haru-card-loop.mp4",
+    image: "/projects/haru/haru-live-20261201.webp",
+    alt: "하루에 질문을 보내 실제 답변과 작업 보고서 원문을 확인하는 영상",
+    video: "/projects/haru/haru-live-20261201.mp4",
   },
 ] as const
 
