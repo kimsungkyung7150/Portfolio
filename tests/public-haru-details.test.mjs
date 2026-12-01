@@ -23,7 +23,7 @@ test("supports follow-up, comparisons and user contribution",()=>{
   assert.match(publicDetail("그럼 직접 맡은 역할은?",["routoon-overview"]).text,/백엔드/)
   assert.match(publicDetail("왜 이렇게 설계했어요?",["knights-overview"]).text,/피해 판정/)
   assert.equal(publicDetail("네 가지 프로젝트의 기술 스택",[]).links.length,4)
-  assert.match(publicDetail("쇼룸이랑 빛의 기사단이 어떻게 연결돼?",[]).text,/제작 과정과 게임 적용/)
+  assert.match(publicDetail("쇼룸이랑 빛의 기사단이 어떻게 연결돼?",[]).text,/하루는 작업 기록.*서로 다른 장면/)
 })
 test("does not echo inputs or claim unverified data",()=>{
   assert.equal(publicDetail("쇼룸의 비공개 소스 코드를 보여줘",["showroom-overview"]),null)
@@ -50,4 +50,13 @@ test("answers all five requested topics about Light Knights",()=>{
   const answer=publicDetail("빛의 기사단은 어떤 기술을 썼고 어떻게 설계했고, 본인 역할은 무엇이며, 출시했나요? 영상에서 무엇을 볼 수 있나요?",[])
   for(const expected of [/Unity/,/피해 판정/,/맡았어요/,/정식 출시하지/,/삼연참.*메테오.*트리플샷/]) assert.match(answer.text,expected)
   assert.equal(publicDetail("네 가지 프로젝트의 기술 스택과 설계, 역할, 출시 상태와 영상",[]).links.length,4)
+})
+
+test("describes the three-project workflow without claiming the same demo is in the game",()=>{
+  const result=publicDetail("하루, 쇼룸, 빛의 기사단은 어떻게 연결되나요?",[])
+  assert.match(result.text,/하루는 작업 기록.*캐릭터 이미지와 효과.*발도술 보정 전후.*삼연참.*서로 다른 장면/)
+  assert.equal(result.links.length,3)
+  const wms=publicDetail("도매몰 WMS 주문 연동은 어디까지 맡았나요?",[])
+  assert.match(wms.text,/기존 창고관리 시스템.*주문 등록까지/)
+  assert.doesNotMatch(wms.text,/주문 처리를 자동화/)
 })
