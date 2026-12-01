@@ -212,6 +212,61 @@ export default async function ProjectDetailPage({
   const isImpactSuite = project.slug === "impactsuite"
   const evidenceShots = project.screenshots
 
+  const evidenceSection = (
+      <section className="bg-background py-10 sm:py-12 lg:py-16">
+        <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
+          <SectionHeading
+            title={isLightKnights ? "세로 인게임 전투" : isImpactSuite ? "SQL 분석 결과" : "화면 및 검증 자료"}
+            description={isImpactSuite ? "보관된 ImpactSuite SQL 파서에 합성 재고 조회 쿼리를 입력해 테이블, 조회 열, 조인과 필터를 추출했습니다." : project.screenshotNote}
+          />
+
+          {project.slug === "showroom" ? (
+            <div className="space-y-6">
+              <section className="overflow-hidden rounded-xl border border-border bg-surface" id="iaido-comparison">
+                <header className="border-b border-border px-4 py-3">
+                  <h3 className="text-sm font-semibold">남자 기사 발도술 · ShowRoom WPF 보정 전후</h3>
+                  <p className="mt-1 text-sm leading-6 text-textSecondary">발도 동작은 유지하고 프레임마다 달라지던 머리 크기, 옷 끝단, 검집과 칼날을 맞췄습니다. 왼쪽부터 기준 원화, 보정 전, 보정 후입니다.</p>
+                </header>
+                <LightKnightsPreviewLoop
+                  {...showroomComparison}
+                  unoptimizedPoster
+                  className="relative mx-auto aspect-[1394/902] w-full bg-[#161e2d]"
+                />
+                <div className="border-t border-border px-4 py-1">
+                  <ImageLightbox
+                    src={showroomComparison.still}
+                    alt="기사 발도술 24번째 프레임의 기준 원화, 보정 전, 보정 후"
+                    caption="기사 발도술 24번째 프레임 · WPF 원본 캡처"
+                    className="inline-flex min-h-11 cursor-zoom-in items-center text-sm font-medium text-primarySoft underline underline-offset-4"
+                  >
+                    보정 전후 화면 확대
+                  </ImageLightbox>
+                </div>
+              </section>
+              <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
+                <p>상단의 원화와 8방향 이미지는 발도술 영상과 다른 캐릭터로 제작한 방향별 예시입니다.</p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="8방향 예시 캐릭터의 전신 원화" caption="8방향 예시 · 기준 원화" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">기준 원화 확대</ImageLightbox>
+                  <ImageLightbox src="/projects/showroom/directional-row.png" alt="별도 캐릭터의 8방향 이미지" caption="별도 캐릭터 · 8방향 결과" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">8방향 결과 확대</ImageLightbox>
+                </div>
+              </div>
+              <EvidenceFigure src="/projects/showroom/motion-lab.png" alt="별도 불늑대 캐릭터의 WPF Motion Lab" caption="별도 사례 · 불늑대 모션 프레임 검토" />
+            </div>
+          ) : evidenceShots.length > 0 ? (
+            <div className="grid gap-5 lg:grid-cols-2">
+              {evidenceShots.map((shot, index) => (
+                <EvidenceFigure key={shot.src} src={shot.src} alt={shot.alt} caption={shot.caption}
+                  wide={!isLightKnights && (index === 0 || shot.src.includes("reader.png"))}
+                  crop={shot.src.endsWith("gold-active.png")}
+                  portrait={isLightKnights || shot.src.endsWith("boss-fight.png")} />
+              ))}
+            </div>
+           ) : isImpactSuite ? <ImpactSuiteExample /> : null}
+
+        </div>
+      </section>
+  )
+
   return (
     <div>
       <section className="border-b border-white/[0.06] bg-background">
@@ -271,6 +326,8 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </section>
+
+      {project.slug === "showroom" && evidenceSection}
 
       <section className="bg-backgroundSoft py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
@@ -398,58 +455,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      <section className="bg-background py-10 sm:py-12 lg:py-16">
-        <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
-          <SectionHeading
-            title={isLightKnights ? "세로 인게임 전투" : isImpactSuite ? "SQL 분석 결과" : "화면 및 검증 자료"}
-            description={isImpactSuite ? "보관된 ImpactSuite SQL 파서에 합성 재고 조회 쿼리를 입력해 테이블, 조회 열, 조인과 필터를 추출했습니다." : project.screenshotNote}
-          />
-
-          {project.slug === "showroom" ? (
-            <div className="space-y-6">
-              <section className="overflow-hidden rounded-xl border border-border bg-surface" id="iaido-comparison">
-                <header className="border-b border-border px-4 py-3">
-                  <h3 className="text-sm font-semibold">남자 기사 발도술 · ShowRoom WPF 보정 전후</h3>
-                  <p className="mt-1 text-sm leading-6 text-textSecondary">남자 기사의 발도술 32프레임을 WPF에서 비교합니다. 왼쪽은 기준 원화, 가운데는 보정 전, 오른쪽은 동작을 유지하면서 머리 비율·옷 끝단·검집·칼날을 맞춘 결과입니다.</p>
-                </header>
-                <LightKnightsPreviewLoop
-                  {...showroomComparison}
-                  unoptimizedPoster
-                  className="relative mx-auto aspect-[1394/902] w-full bg-[#161e2d]"
-                />
-                <div className="border-t border-border px-4 py-1">
-                  <ImageLightbox
-                    src={showroomComparison.still}
-                    alt="기사 발도술 24번째 프레임의 기준 원화, 보정 전, 보정 후"
-                    caption="기사 발도술 24번째 프레임 · WPF 원본 캡처"
-                    className="inline-flex min-h-11 cursor-zoom-in items-center text-sm font-medium text-primarySoft underline underline-offset-4"
-                  >
-                    보정 전후 화면 확대
-                  </ImageLightbox>
-                </div>
-              </section>
-              <div className="rounded-xl border border-border p-5 text-sm leading-7 text-textSecondary">
-                <p>상단의 원화와 8방향 이미지는 발도술 영상과 다른 캐릭터로 제작한 방향별 예시입니다.</p>
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <ImageLightbox src="/projects/showroom/fullbody-reference.png" alt="8방향 예시 캐릭터의 전신 원화" caption="8방향 예시 · 기준 원화" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">기준 원화 확대</ImageLightbox>
-                  <ImageLightbox src="/projects/showroom/directional-row.png" alt="별도 캐릭터의 8방향 이미지" caption="별도 캐릭터 · 8방향 결과" className="inline-flex min-h-11 cursor-zoom-in items-center text-primarySoft underline">8방향 결과 확대</ImageLightbox>
-                </div>
-              </div>
-              <EvidenceFigure src="/projects/showroom/motion-lab.png" alt="별도 불늑대 캐릭터의 WPF Motion Lab" caption="별도 사례 · 불늑대 모션 프레임 검토" />
-            </div>
-          ) : evidenceShots.length > 0 ? (
-            <div className="grid gap-5 lg:grid-cols-2">
-              {evidenceShots.map((shot, index) => (
-                <EvidenceFigure key={shot.src} src={shot.src} alt={shot.alt} caption={shot.caption}
-                  wide={!isLightKnights && (index === 0 || shot.src.includes("reader.png"))}
-                  crop={shot.src.endsWith("gold-active.png")}
-                  portrait={isLightKnights || shot.src.endsWith("boss-fight.png")} />
-              ))}
-            </div>
-           ) : isImpactSuite ? <ImpactSuiteExample /> : null}
-
-        </div>
-      </section>
+      {project.slug !== "showroom" && evidenceSection}
 
       <section className="border-t border-white/[0.06] bg-backgroundSoft py-8 sm:py-10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">

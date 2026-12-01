@@ -56,7 +56,7 @@ export const projectDetails: ProjectDetail[] = [
     statusVariant: "info",
     subtitle: "독자 서비스와 AI 집필 도구를 연결한 웹소설 플랫폼",
     summary:
-      "작가는 세계관과 이전 회차를 바탕으로 AI 초안을 검토하고, 독자는 발행된 회차와 설정집을 볼 수 있습니다.",
+      "AI가 세계관과 이전 회차를 참고해 초안을 씁니다. 작가가 검토해 발행한 회차만 독자에게 공개됩니다.",
     description:
       "작가와 AI가 대화를 통해 작품의 정본을 만들고, 회차 생성·비평·품질 검증·발행 후보 선정을 하나의 제품 흐름으로 연결합니다. 독자 서비스와 작가 작업실을 함께 운영하면서 장편 문맥 유지, 세계관 일관성, 문체 자연스러움과 발행 안전성을 지속적으로 고도화하고 있습니다.",
     role: "서비스 구조 설계 · 서버와 웹 화면 개발 · AI 집필·검토 기능 구현",
@@ -98,7 +98,7 @@ export const projectDetails: ProjectDetail[] = [
       { title: "작품과 회차 관리", description: "작품 설정과 회차 상태, 발행 규칙, 초안 작성 절차를 나눠 관리" },
       { title: "MS SQL + Neo4j", description: "운영 상태와 세계관·관계 그래프를 역할에 맞게 저장" },
       { title: "AI 초안 작성과 검토", description: "작품 설정·인물 말투·이전 회차를 참고해 초안을 작성하고 점검" },
-      { title: "작가 검토와 발행", description: "검증된 후보만 작가 검토와 발행 흐름으로 전달" },
+      { title: "작가 검토와 발행", description: "작가가 초안을 검토한 뒤 공개할 회차를 결정합니다." },
     ],
     architectureNotes: [
       "AI가 데이터베이스를 직접 수정하지 않고 애플리케이션 계층을 통해 상태를 변경합니다.",
@@ -123,7 +123,7 @@ export const projectDetails: ProjectDetail[] = [
       { src: "/projects/routoon/work-detail.png", alt: "Routoon 공개 작품 상세 화면", caption: "공개 작품 상세" },
       { src: "/projects/routoon/reader.png", alt: "Routoon 실제 회차 읽기 화면", caption: "실제 공개 회차 읽기 화면" },
     ],
-    screenshotNote: "실제 독자 화면을 캡처했습니다. 메인과 회차 읽기는 다크 테마, 작품 목록과 상세는 라이트 테마입니다.",
+    screenshotNote: "실제 독자 화면에서 작품을 찾고 회차를 읽은 뒤 설정집을 볼 수 있습니다.",
   },
   {
     slug: "light-knights",
@@ -131,8 +131,8 @@ export const projectDetails: ProjectDetail[] = [
     type: "모바일 RPG / Unity",
     status: "개발 중",
     statusVariant: "warning",
-    subtitle: "모바일 세로 화면의 전투·영웅 성장·편성",
-    summary: "기사·마법사·궁수로 파티를 구성하는 Unity 모바일 RPG입니다. 세로형 전투와 영웅 성장·편성 화면을 구현했습니다.",
+    subtitle: "파티 전투와 영웅 성장·편성을 구현한 모바일 RPG",
+    summary: "기사·마법사·궁수로 파티를 꾸리는 Unity 모바일 RPG입니다. 공격이 명중하는 순간 체력, 피해 숫자, 피격 효과가 함께 표시되도록 구현했습니다.",
     description: "Unity에서 구현한 모바일 RPG입니다. 9:16 세로 화면에 전투, 영웅 성장과 편성 UI를 배치했습니다.",
     role: "게임 기획 · 모바일 화면 설계 · 전투 구현과 검수",
     problem: "세로 화면에서 전투를 가리지 않으면서 행동 순서, 체력과 스킬 상태를 한눈에 읽을 수 있도록 화면을 구성했습니다.",
@@ -148,7 +148,7 @@ export const projectDetails: ProjectDetail[] = [
       {
         src: "/projects/light-knights/portrait-meteor.webp",
         alt: "빛의 기사단 세로 전투에서 마법사의 메테오가 오크에게 명중하는 장면",
-        caption: "마법사 · 메테오 착탄",
+        caption: "마법사 · 메테오 명중",
       },
       {
         src: "/projects/light-knights/portrait-triple-shot.webp",
@@ -165,7 +165,7 @@ export const projectDetails: ProjectDetail[] = [
     statusVariant: "warning",
     subtitle: "게임 캐릭터 그림과 동작을 만들고 검수하는 도구",
     summary:
-      "캐릭터 원화와 동작 장면을 나란히 비교하고, 검수한 2D 이미지를 Unity에서 쓸 수 있게 정리하는 Windows 도구입니다.",
+      "움직일 때 캐릭터의 얼굴이나 장비가 달라지는 문제를 찾아 수정 전후를 비교하는 Windows 도구입니다. 기사 발도술 32프레임을 검수한 실제 사례를 담았습니다.",
     description:
       "WPF 화면에서 원화와 후보 프레임을 골라 재생하고 보정 전후를 비교합니다. 작업 상태와 후보 버전은 실행 서비스에 기록하고, 검수한 결과를 Unity에 전달할 수 있게 구성했습니다.",
     role: "Windows 앱 구조 설계 · WPF 화면 개발 · 제작과 검수 도구 구현",
@@ -198,7 +198,7 @@ export const projectDetails: ProjectDetail[] = [
     techGroups: [
       { name: "Windows 화면", items: [".NET 10 Windows", "WPF / XAML", "WebView2", "작업·검수 화면"] },
       { name: "작업 실행", items: ["C#", "Microsoft.Extensions.Hosting", "프로세스 간 통신(IPC)"] },
-      { name: "작업 기록과 파일 저장", items: ["SQLite", "로컬 에셋 저장소(CAS)"] },
+      { name: "작업 기록과 파일 저장", items: ["SQLite", "로컬 이미지·영상 저장소"] },
       { name: "제작 도구", items: ["MCP", "명령줄 생성 도구(CLI)", "ComfyUI", "Blender", "SAM 계열 도구"] },
       { name: "게임 적용", items: ["Unity", "PNG 프레임", "스프라이트 아틀라스", "2D·2.5D·3D"] },
     ],
@@ -206,7 +206,7 @@ export const projectDetails: ProjectDetail[] = [
       { title: "WPF 작업 화면", description: "원화 입력, 작업 계획, 진행 상태, 비교·검수와 승인 UI" },
       { title: "작업 요청과 결과 조회", description: "화면에서 작업을 요청하고 실행 서비스에서 결과를 조회" },
       { title: "작업 실행 서비스", description: "작업 요청과 진행 상태, 실행 한도, 재시도·취소를 한곳에서 관리" },
-      { title: "SQLite + 로컬 에셋 저장소(CAS)", description: "작업 상태, 결과 버전과 검수 기록은 SQLite에 저장합니다. 이미지와 영상은 별도의 로컬 저장소에 두고, 파일 이름이 달라도 내용이 같으면 중복 저장하지 않습니다." },
+      { title: "작업 기록과 이미지 저장", description: "작업 상태, 결과 버전과 검수 기록은 SQLite에 저장합니다. 이미지와 영상은 별도의 로컬 저장소에 두고, 파일 이름이 달라도 내용이 같으면 중복 저장하지 않습니다." },
       { title: "도구별 작업 실행", description: "이미지 생성·Blender 작업·2D 동작 제작을 도구별로 실행" },
       { title: "결과 검수", description: "방향·외형·배경 투명도·동작 연결을 확인하고 결과 버전을 확정" },
       { title: "Unity 전달", description: "검수한 이미지와 이미지 묶음을 Unity에서 쓸 수 있게 정리" },
@@ -256,7 +256,7 @@ export const projectDetails: ProjectDetail[] = [
     statusVariant: "default",
     subtitle: "운영 중인 시스템을 바꾸지 않고 동작을 분석하는 도구",
     summary:
-      "운영 시스템을 직접 수정하지 않고 브라우저 행동·API·SQL 실행 흐름을 수집해 변경 영향과 병목을 구조적으로 분석하는 도구입니다.",
+      "브라우저 조작부터 API 호출과 SQL 실행까지 이어지는 기록을 모으는 분석 도구입니다. SQL 분석 예제를 볼 수 있으며, AI가 변경 영향을 자동으로 탐색하는 기능은 설계·개발 단계에서 종료했습니다.",
     description:
       "문서가 부족한 레거시 시스템에서도 추측이 아니라 실제 실행 흐름을 근거로 분석하는 것을 목표로 설계했습니다. 브라우저 사용자 행동과 API 호출, SQL 실행을 하나의 흐름으로 연결하고 Neo4j에 의존성 그래프를 구성한 뒤, AI(MCP)가 해당 증거를 바탕으로 변경 영향과 병목 원인을 탐색하도록 설계했습니다.",
     role: "분석 도구 설계 · 실행 기록 수집 · 연결 관계 분석 · MCP 연동",
@@ -272,7 +272,7 @@ export const projectDetails: ProjectDetail[] = [
       {
         title: "화면 조작부터 API와 SQL 실행까지 한 흐름으로 연결",
         reason:
-          "사용자 행동과 서버·데이터베이스 사이의 인과 관계를 실제 실행 순서로 따라갈 수 있게 했습니다.",
+          "화면에서 한 조작이 어떤 API 호출과 SQL 실행으로 이어졌는지 순서대로 볼 수 있게 했습니다.",
       },
       {
         title: "Neo4j로 의존성 그래프 구성",
@@ -282,7 +282,7 @@ export const projectDetails: ProjectDetail[] = [
       {
         title: "AI가 MCP로 실행 기록을 조회하도록 연결",
         reason:
-          "AI가 시스템을 임의로 추측하지 않고 수집한 실행 기록과 연결 관계를 바탕으로 조회·탐색하도록 연결했습니다.",
+          "AI가 수집한 실행 기록과 연결 관계를 조회하도록 인터페이스를 만들었습니다. 자동 탐색은 완료하지 않았습니다.",
       },
     ],
     tags: ["C#", "ASP.NET Core", "Playwright", "Neo4j", "GraphRAG", "MCP"],

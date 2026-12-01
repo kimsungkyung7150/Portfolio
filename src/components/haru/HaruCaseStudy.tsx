@@ -32,13 +32,13 @@ const engineeringCases = [
     boundary: "근거를 찾았다는 사실과 답변을 완성했다는 판정을 분리합니다.",
   },
   {
-    number: "02", title: "검색이 불완전해도 확인 가능한 원문 조회",
+    number: "02", title: "검색 결과에 빠진 원문 다시 찾기",
     problem: "검색 목록에서 기록이 빠져도 저장된 원본은 남습니다. 검색 결과에 없다고 원본이 없는 것은 아닙니다.",
     decision: "질문의 대상이 확인되면 권한이 있는 원문과 첨부를 직접 조회합니다. 확인하지 못한 범위는 답변에 따로 표시합니다.",
     boundary: "확인한 원문 범위 안에서만 답변합니다.",
   },
   {
-    number: "03", title: "긴 인수인계가 연결 종료와 함께 중단되는 문제",
+    number: "03", title: "화면을 닫아도 인수인계 문서 작성",
     problem: "인수인계 문서는 일반 답변보다 오래 걸립니다. 작업이 화면 연결에 묶여 있으면, 화면을 닫았을 때 결과를 놓칠 수 있었습니다.",
     decision: "요청을 먼저 저장해 화면을 닫아도 서버에서 문서 생성을 이어갑니다. 같은 요청 번호로 진행 상태와 완성된 문서를 다시 확인할 수 있습니다.",
     boundary: "결과가 보이지 않아도 새 요청을 보내지 않고, 기존 요청의 상태부터 확인합니다.",
@@ -56,8 +56,8 @@ export function HaruCaseStudy() {
             <div>
               <div className="flex flex-wrap gap-2"><Badge>AI / 업무 기억 시스템</Badge><Badge variant="info">개인 실사용 검증</Badge></div>
               <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-primarySoft">Haru · Memory OS</p>
-              <h1 className="mt-3 text-[clamp(2.65rem,4.5vw,4rem)] font-semibold leading-[1.15] tracking-[-0.045em]">일이 끝나도,<br /><span className="text-primarySoft">맥락은 남도록.</span></h1>
-              <p className="mt-6 max-w-[520px] text-[15px] leading-8 text-textSecondary">여러 AI와 진행한 작업을 하나의 업무 기억으로 연결합니다. 무엇을 했는지부터 <strong className="font-medium text-textPrimary">왜 바꿨고, 무엇을 확인했고, 무엇이 남았는지</strong>까지 원본 근거로 다시 설명하는 비서입니다.</p>
+              <h1 className="mt-3 text-[clamp(2.65rem,4.5vw,4rem)] font-semibold leading-[1.15] tracking-[-0.045em]">지난 작업을 찾아주는<br /><span className="text-primarySoft">AI 비서, 하루</span></h1>
+              <p className="mt-6 max-w-[520px] text-[15px] leading-8 text-textSecondary">지난 작업에서 왜 바꿨는지, 어디까지 확인했는지 보고서와 첨부 파일에서 찾아줍니다. 답변에 참고한 기록을 함께 보여줘 다음 작업을 이어갈 수 있습니다.</p>
               <div className="mt-7 flex flex-wrap gap-3"><Button href="#demo">인수인계 결과물 보기<ArrowDown className="ml-2 size-4" aria-hidden="true" /></Button><Button href="#difference" variant="outline">차별점 살펴보기</Button></div>
               <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-border pt-5 text-xs leading-6">
                 <dt className="text-textMuted">진행</dt><dd className="text-textSecondary">2026.10 시작 · 개인 환경에서 핵심 기능 검증</dd>
@@ -79,24 +79,16 @@ export function HaruCaseStudy() {
 
       <HaruDemo />
 
-      <CaseSection id="difference" title="기억의 기준을 서비스에 둡니다." description="프로젝트 공간의 편리한 맥락 공유 위에, 업무 기록의 출처와 변경 이력, 어디까지 확인했는지를 함께 기록합니다." soft>
+      <CaseSection id="difference" title="하루가 남기는 작업 기록" description="여러 AI가 남긴 보고서를 모아 바꾼 이유와 확인한 결과를 원문에서 다시 찾아볼 수 있습니다." soft>
         <div className="mb-9 grid gap-6 sm:grid-cols-3">
-          {[{ icon: Layers3, title: "AI가 달라도, 같은 업무 기억", text: "작업에 사용한 AI는 보고서를 제출하고, 하루는 모인 기록을 검색해 답합니다." }, { icon: GitBranch, title: "결과와 함께, 바뀐 이유", text: "이전/이후 상태, 변경 이유, 작업자와 시각을 원문에 연결합니다. 당시 보고한 내용과 현재 확인한 상태를 구분합니다." }, { icon: Fingerprint, title: "답변 뒤에, 확인할 수 있는 원본", text: "요약은 원본을 대체하지 않습니다. 인용한 구절은 원문과 비교하고, 근거가 부족하면 그 범위를 답변에 표시합니다." }].map(({ icon: Icon, title, text }) => (
+          {[{ icon: Layers3, title: "여러 AI의 작업 기록을 한곳에", text: "작업에 사용한 AI는 보고서를 제출하고, 하루는 모인 기록을 검색해 답합니다." }, { icon: GitBranch, title: "무엇을 왜 바꿨는지 기록", text: "이전/이후 상태, 변경 이유, 작업자와 시각을 원문에 연결합니다. 당시 보고한 내용과 현재 확인한 상태를 구분합니다." }, { icon: Fingerprint, title: "답변에 참고한 원문", text: "요약은 원본을 대체하지 않습니다. 인용한 구절은 원문과 비교하고, 근거가 부족하면 그 범위를 답변에 표시합니다." }].map(({ icon: Icon, title, text }) => (
             <article key={title} className="border-t border-primarySoft/40 pt-5"><Icon className="size-5 text-primarySoft" aria-hidden="true" /><h3 className="mt-4 text-base font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-textSecondary">{text}</p></article>
           ))}
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
-          <div className="hidden grid-cols-[0.8fr_1fr_1.2fr] gap-5 border-b border-border bg-surfaceElevated px-6 py-4 text-xs font-medium md:grid"><span className="text-textSecondary">업무에서 필요한 것</span><span className="text-textSecondary">프로젝트 맥락 공유</span><span className="text-primarySoft">하루가 추가로 관리하는 것</span></div>
-          {haruComparison.map((row) => <div key={row.question} className="grid gap-4 border-b border-border px-5 py-5 last:border-0 md:grid-cols-[0.8fr_1fr_1.2fr] md:gap-5 md:px-6">
-            <h3 className="text-sm font-semibold leading-6">{row.question}</h3>
-            <p className="text-xs leading-6 text-textSecondary"><span className="mb-1 block text-[10px] text-textMuted md:hidden">프로젝트 맥락 공유</span>{row.context}</p>
-            <p className="text-xs leading-6 text-textPrimary"><span className="mb-1 block text-[10px] text-primarySoft md:hidden">하루가 추가로 관리하는 것</span>{row.memory}</p>
-          </div>)}
-        </div>
-        <p className="mt-4 max-w-4xl text-xs leading-6 text-textMuted">ChatGPT도 프로젝트의 채팅·파일·지침·연결 자료를 공유하며 메모리 기능을 제공합니다. 위 비교는 기능의 유무나 성능 우열이 아니라, 하루에서 직접 구현·검증하는 업무 기록 관리 범위를 설명합니다. <a href="https://learn.chatgpt.com/docs/projects" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">공식 프로젝트 문서</a> · <a href="https://learn.chatgpt.com/docs/personalize#carry-context-forward-with-memories" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">메모리 문서</a> <span className="whitespace-nowrap">(2026.10.24 확인)</span></p>
+
       </CaseSection>
 
-      <CaseSection id="pipeline" title="저장부터 인수인계까지, 하나의 흐름." description="보고서와 첨부는 AI 모델과 별도로 보관합니다. 기록을 찾는 기능과 답변을 만드는 기능도 나눠, 모델을 바꿔도 원본을 다시 쓸 수 있습니다.">
+      <CaseSection id="pipeline" title="작업 기록을 찾고 넘겨주는 과정" description="보고서와 첨부는 AI 모델과 별도로 보관합니다. 기록을 찾는 기능과 답변을 만드는 기능도 나눠, 모델을 바꿔도 원본을 다시 쓸 수 있습니다.">
         <HaruFlow />
         <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {haruProject.architecture.map((step, index) => <li key={step.title} className="border-t border-border pt-5"><span className="font-mono text-[11px] text-primarySoft">0{index + 1}</span><h3 className="mt-3 text-base font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-7 text-textSecondary">{step.description}</p></li>)}
@@ -114,7 +106,7 @@ export function HaruCaseStudy() {
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {haruProject.techGroups.map((group) => <div key={group.name} className="rounded-xl border border-border bg-surface p-5"><h3 className="text-sm font-semibold">{group.name}</h3><ul className="mt-4 space-y-2 font-mono text-[11px] leading-5 text-textSecondary">{group.items.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
         </div>
-        <p className="mt-4 text-xs leading-6 text-textMuted">8GB VRAM 환경에서 임베딩과 재랭커를 순차 실행합니다. 로컬 임베딩과 Codex CLI 기반 생성을 함께 사용하며, 완전한 오프라인 시스템으로 소개하지 않습니다.</p>
+        <p className="mt-4 text-xs leading-6 text-textMuted">8GB 그래픽 메모리에서 검색 모델 두 개를 하나씩 실행합니다. 검색은 로컬 모델을, 답변 생성은 Codex CLI를 사용합니다.</p>
       </CaseSection>
 
       <CaseSection id="verification" title="실제 사용에서 확인한 기능" description="2026.10.23, 본인 계정에서 실제 업무 기록을 저장하고 질문한 뒤, 답변의 인용과 저장된 인수인계 문서를 확인한 결과입니다.">
@@ -125,9 +117,8 @@ export function HaruCaseStudy() {
           <article className="rounded-xl border border-border bg-surface p-6">
             <p className="flex items-center gap-2 text-sm font-semibold"><FileCheck2 className="size-4 text-success" aria-hidden="true" />개인 실사용 경로 확인</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-textSecondary">
-              {["Writer 제출 → 원본·첨부 저장 → 자동 정리·색인", "하루 회상 → 같은 업무의 정상 후속 질문", "인수인계 Markdown 3부 전체 저장·재조회", "원문 바이트·해시·선택 인용 ID와 실제 SQL 대조"].map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden="true" /><span>{item}</span></li>)}
+              {["보고서와 첨부 파일을 저장한 뒤 자동 정리", "같은 업무를 이어서 물어보고 답변 확인", "인수인계 Markdown 3부 전체 저장·재조회", "답변에 사용한 구절과 저장된 원문 비교"].map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
-            <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-textMuted">해당 검수에서 첫 답변은 35.7초, 후속 답변은 47.3초, 인수인계 문서 생성은 약 125초가 걸렸습니다. 문서 생성 요청은 약 2.9초에 접수됐습니다.</p>
           </article>
           <article className="rounded-xl border border-border bg-backgroundSoft p-6">
             <p className="text-sm font-semibold text-warning">검증 범위</p>
@@ -137,9 +128,23 @@ export function HaruCaseStudy() {
             </ul>
           </article>
         </div>
+        <details className="mt-6 rounded-xl border border-border bg-surface p-5">
+          <summary className="cursor-pointer text-sm font-semibold">ChatGPT 프로젝트와 하루의 기록 관리 비교</summary>
+          <div className="mt-4">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+          <div className="hidden grid-cols-[0.8fr_1fr_1.2fr] gap-5 border-b border-border bg-surfaceElevated px-6 py-4 text-xs font-medium md:grid"><span className="text-textSecondary">업무에서 필요한 것</span><span className="text-textSecondary">프로젝트 맥락 공유</span><span className="text-primarySoft">하루가 추가로 관리하는 것</span></div>
+          {haruComparison.map((row) => <div key={row.question} className="grid gap-4 border-b border-border px-5 py-5 last:border-0 md:grid-cols-[0.8fr_1fr_1.2fr] md:gap-5 md:px-6">
+            <h3 className="text-sm font-semibold leading-6">{row.question}</h3>
+            <p className="text-xs leading-6 text-textSecondary"><span className="mb-1 block text-[10px] text-textMuted md:hidden">프로젝트 맥락 공유</span>{row.context}</p>
+            <p className="text-xs leading-6 text-textPrimary"><span className="mb-1 block text-[10px] text-primarySoft md:hidden">하루가 추가로 관리하는 것</span>{row.memory}</p>
+          </div>)}
+        </div>
+        <p className="mt-4 max-w-4xl text-xs leading-6 text-textMuted">ChatGPT도 프로젝트의 채팅·파일·지침·연결 자료를 공유하며 메모리 기능을 제공합니다. 위 비교는 기능의 유무나 성능 우열이 아니라, 하루에서 직접 구현·검증하는 업무 기록 관리 범위를 설명합니다. <a href="https://learn.chatgpt.com/docs/projects" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">공식 프로젝트 문서</a> · <a href="https://learn.chatgpt.com/docs/personalize#carry-context-forward-with-memories" target="_blank" rel="noreferrer" className="text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">메모리 문서</a> <span className="whitespace-nowrap">(2026.10.24 확인)</span></p>
+          </div>
+        </details>
         <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-surface px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <div><p className="text-sm font-semibold">공개 검증 요약</p><p className="mt-1 text-xs leading-6 text-textSecondary">관측 범위·수치·한계를 담았습니다. 계정 정보와 내부 접속 정보는 포함하지 않습니다.</p></div>
-          <a href="/projects/haru/verification-summary.md" download="haru-verification-summary.md" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-borderStrong px-4 text-xs font-medium transition hover:border-primarySoft focus-visible:outline-2 focus-visible:outline-primarySoft"><Download className="size-4" aria-hidden="true" />검증 요약 Markdown</a>
+          <div><p className="text-sm font-semibold">공개 검증 요약</p><p className="mt-1 text-xs leading-6 text-textSecondary">당시 검수에서 확인한 항목과 응답에 걸린 시간을 정리했습니다.</p></div>
+          <a href="/projects/haru/verification-summary.md" download="haru-verification-summary.md" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-borderStrong px-4 text-xs font-medium transition hover:border-primarySoft focus-visible:outline-2 focus-visible:outline-primarySoft"><Download className="size-4" aria-hidden="true" />검증 기록 내려받기</a>
         </div>
       </CaseSection>
 

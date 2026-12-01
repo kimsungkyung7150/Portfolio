@@ -31,3 +31,23 @@ test("does not echo inputs or claim unverified data",()=>{
   assert.match(publicDetail("라우툰 트래픽 벤치마크와 기술 스택 TEST-INPUT",[]).text,/공개 자료에서 확인할 수 없어요/)
   assert.doesNotMatch(publicDetail("쇼룸 기술을 설명해줘 TEST-INPUT",[]).text,/TEST-INPUT/)
 })
+
+test("explains the archer walk in the Haru video without mixing in the ShowRoom knight demo",()=>{
+  for (const q of ["하루 AI 영상에서 쇼룸 궁수 걷기를 몇 컷 골랐고 유니티에 바로 넣을 수 있나요?", "하루 AI 영상에서는 어떤 사례를 보여주나요?"]) {
+    const answer=publicDetail(q,[])
+    assert.match(answer.text,/36컷 중 12컷.*정상 속도와 절반 속도/)
+    assert.match(answer.text,/유니티에서의 재생과 게임 적용은 아직 확인하지/)
+    assert.doesNotMatch(answer.text,/발도술/)
+    assert.equal(answer.links[1].href,"/projects/haru/report/portfolio-handoff.html")
+  }
+  assert.match(publicDetail("유니티에서 바로 쓸 수 있나요?",["haru-demo"]).text,/아직 확인하지/)
+  const showroom=publicDetail("쇼룸 영상에서는 뭘 볼 수 있나요?",[])
+  assert.match(showroom.text,/기사 발도술/)
+  assert.doesNotMatch(showroom.text,/36컷/)
+})
+
+test("answers all five requested topics about Light Knights",()=>{
+  const answer=publicDetail("빛의 기사단은 어떤 기술을 썼고 어떻게 설계했고, 본인 역할은 무엇이며, 출시했나요? 영상에서 무엇을 볼 수 있나요?",[])
+  for(const expected of [/Unity/,/피해 판정/,/맡았어요/,/정식 출시하지/,/삼연참.*메테오.*트리플샷/]) assert.match(answer.text,expected)
+  assert.equal(publicDetail("네 가지 프로젝트의 기술 스택과 설계, 역할, 출시 상태와 영상",[]).links.length,4)
+})

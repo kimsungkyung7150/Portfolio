@@ -70,3 +70,6 @@
 .themeToggle svg{width:19px;height:19px;flex:none}
 .themeState{font-size:11px;border-left:1px solid currentColor;padding-left:8px;opacity:.8}
 @media(max-width:620px){.themeState{padding-left:6px}.room{padding-top:165px;padding-bottom:130px}}
+
+.workTeaser{max-width:24ch;font-size:clamp(12px,1.05vw,16px);margin-top:8px;line-height:1.5;overflow-wrap:break-word}
+@media(max-width:620px){.workTeaser{max-width:36ch;margin-top:4px}}
