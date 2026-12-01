@@ -7,7 +7,7 @@ const dossiers = {
     role:"WPF 작업 화면과 수정 전후 비교 기능을 만들고, 검수한 이미지를 Unity에서 쓸 수 있도록 정리했어요.",
     stack:"C#·WPF로 만든 Windows 제작 도구예요. WPF에서 원화와 스프라이트를 검토하고, 고른 2D 동작을 Unity에 넘겨요.",
     design:"원화와 후보 프레임을 한 화면에서 비교하고 바로 재생하는 작업이 중심이라 Windows 작업실에 WPF를 썼어요. 기준 원화와 결과를 나란히 보면서, 움직여도 얼굴·의상·장비가 같은 캐릭터로 보이는지 확인할 수 있어요.",
-    demo:"WPF 시연에서 남자 기사 발도술의 보정 전후를 볼 수 있어요. 상단 8방향 이미지는 별도 캐릭터 예시예요. 게임 적용 결과는 빛의 기사단의 전투 영상에서 확인할 수 있어요.",
+    demo:"WPF 시연에서 남자 기사 발도술의 보정 전후를 볼 수 있어요. 8방향 이미지는 별도 캐릭터 예시예요. 빛의 기사단 전투 영상과는 다른 장면이에요.",
     status:"개발 중인 Windows 도구예요. 공개 시연은 WPF에서 기사 동작의 보정 전후를 비교하는 사례예요."
   },
   knights: {
@@ -67,7 +67,7 @@ function workDetail(q: string, context: readonly string[]) {
   return answer && { ...answer, links: cases.map(item=>({name:item.title+" 보기",href:"/work-projects#"+item.anchor})) }
 }
 
-const relational = "쇼룸은 기사 동작의 수정 전후를 검수하는 도구이고, 빛의 기사단은 그 동작을 적용한 실제 Unity 전투예요. 포트폴리오에서 제작 과정과 게임 적용 결과를 각각 볼 수 있어요."
+const relational = facts["showroom-knights"][1]
 
 /** Uses only reviewed public paragraphs; question text never becomes answer text or a URL. */
 export function publicDetail(question: string, context: readonly string[], modelIds: readonly string[] = []) {
@@ -77,6 +77,7 @@ export function publicDetail(question: string, context: readonly string[], model
   const wantsDetail=wantsTech||wantsDesign||wantsRole||wantsStatus
   const explicit = projects.filter(p=>p.aliases.test(q))
   const archerWalk = /궁수.{0,22}(?:걷|보행)|(?:걷|보행).{0,22}궁수/i.test(q)
+  const asksWorkflow = /연결|체인|흐름|연계|엮|같은\s*동작|적용/.test(q) && explicit.includes(dossiers.showroom) && explicit.includes(dossiers.knights)
   const asksHaruExample = wantsDemo && explicit.length === 1 && explicit[0] === dossiers.haru && !wantsDetail
   const asksArcherExample = archerWalk && !combined.test(q) &&
     !explicit.some(p=>p!==dossiers.haru && p!==dossiers.showroom)
@@ -87,6 +88,9 @@ export function publicDetail(question: string, context: readonly string[], model
       {name: "하루 시연 보기", href: "/projects/haru#demo"},
       {name: "쇼룸 인수인계 사례 읽기", href: "/projects/haru/report/portfolio-handoff.html"},
     ] }
+  }
+  if (asksWorkflow && !unsupported.test(q) && !(wantsTech || wantsRole || wantsStatus)) {
+    return { text: relational, ids: ["showroom-knights","haru-recall"], links: [dossiers.haru,dossiers.showroom,dossiers.knights].map(p=>({name:p.name+" 보기",href:p.url})) }
   }
   if (!explicit.length) {
     const work = workDetail(q, context)
