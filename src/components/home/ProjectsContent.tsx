@@ -4,6 +4,7 @@ import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLo
 import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
+import { haruShowroomDemo } from "@/lib/haruShowroomDemo"
 import { lightKnightsCombatPreview } from "@/lib/lightKnightsCombatPreview"
 import { showroomComparison } from "@/lib/showroomComparison"
 
@@ -29,6 +30,9 @@ const previews = [
   },
   {
     slug: "haru",
+    image: haruShowroomDemo.poster,
+    video: haruShowroomDemo.src,
+    alt: haruShowroomDemo.alt,
   },
 ] as const
 
@@ -84,18 +88,12 @@ export function ProjectsContent() {
                       </div>
                     )}
                     <div className="relative min-h-0 flex-1">
-                      {preview.slug === "haru" ? (
-                        <div className="absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden bg-gradient-to-br from-[#17152a] to-[#222037] p-5 sm:p-8">
-                          <p className="text-xs font-semibold text-primarySoft">하루 · 쇼룸 작업 인수인계</p>
-                          <p className="text-xl font-semibold leading-tight tracking-tight sm:text-3xl">궁수 걷기, 어디까지 했지?</p>
-                          <p className="max-w-xs rounded-lg border border-white/10 bg-white/5 p-3 text-xs leading-6 text-textSecondary sm:text-sm">쇼룸 재생 확인 · 유니티에서 확인할 작업 정리</p>
-                        </div>
-                      ) : <LightKnightsPreviewLoop
+                      <LightKnightsPreviewLoop
                         src={preview.video}
                         poster={preview.image}
                         alt={preview.alt}
                         className="absolute inset-0 flex items-center justify-center bg-[#10151d]"
-                      />}
+                      />
                     </div>
                   </div>
                 </figure>
