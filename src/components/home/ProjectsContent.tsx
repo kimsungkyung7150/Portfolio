@@ -53,14 +53,12 @@ export function ProjectsContent() {
               <article key={preview.slug} id="light-knights" className="flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-xl border border-border bg-surface">
                 <figure className="border-b border-border">
                   <LightKnightsPreviewLoop src={preview.video} poster={preview.image} alt={preview.alt} />
-                  <figcaption className="border-t border-border px-4 py-2 text-xs text-textMuted">
-                    {preview.caption}
-                  </figcaption>
                 </figure>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div className="flex flex-wrap gap-2"><Badge variant="warning">개발 중</Badge><Badge variant="default">{project.type}</Badge></div>
                   <h2 className="text-xl font-semibold">{project.title}</h2>
                   <p className="text-sm leading-6 text-textSecondary">{project.summary}</p>
+                  <p className="text-xs leading-5 text-textMuted">{preview.caption}</p>
                   <Link href="/projects/light-knights" className="mt-auto self-start rounded-sm pt-1 text-sm font-semibold text-primarySoft hover:underline focus-visible:outline-2 focus-visible:outline-primarySoft">상세 보기</Link>
                 </div>
               </article>
@@ -74,7 +72,7 @@ export function ProjectsContent() {
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface hover:border-primarySoft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft"
               >
                 <figure className="border-b border-border">
-                  <div className="flex aspect-[1440/1112] flex-col bg-backgroundSoft">
+                  <div className={`flex flex-col bg-backgroundSoft ${preview.slug === "haru" ? "aspect-[4/5] sm:aspect-[1440/1112]" : "aspect-[1440/1112]"}`}>
                     {preview.slug === "routoon" && (
                       <div className="relative flex h-8 shrink-0 items-center justify-center border-b border-white/10 bg-gradient-to-b from-[#303238] to-[#22242a] px-2" aria-hidden="true" data-mac-browser>
                         <span className="absolute left-3 flex items-center gap-[5px]">
@@ -92,6 +90,8 @@ export function ProjectsContent() {
                         src={preview.video}
                         poster={preview.image}
                         alt={preview.alt}
+                        mobileSrc={preview.slug === "haru" ? haruShowroomDemo.mobileSrc : undefined}
+                        mobilePoster={preview.slug === "haru" ? haruShowroomDemo.mobilePoster : undefined}
                         className="absolute inset-0 flex items-center justify-center bg-[#10151d]"
                       />
                     </div>

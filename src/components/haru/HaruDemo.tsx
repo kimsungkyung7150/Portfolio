@@ -15,7 +15,9 @@ export function HaruDemo() {
             src={haruShowroomDemo.src}
             poster={haruShowroomDemo.poster}
             alt={haruShowroomDemo.alt}
-            className="relative flex aspect-video items-center justify-center bg-[#f8f8f8]"
+            mobileSrc={haruShowroomDemo.mobileSrc}
+            mobilePoster={haruShowroomDemo.mobilePoster}
+            className="relative flex aspect-[4/5] sm:aspect-video items-center justify-center bg-[#f8f8f8]"
           />
           <figcaption className="border-t border-border px-4 py-3 text-xs leading-5 text-textMuted">실제 ChatGPT 화면에서 하루에 저장된 답변을 다시 조회한 장면입니다.</figcaption>
         </figure>
