@@ -247,7 +247,7 @@ export const projectDetails: ProjectDetail[] = [
         caption: "별도 불늑대 예시 · WPF Motion Lab 모션 프레임 검토",
       },
     ],
-    screenshotNote: "기사 발도술은 쇼룸에서 수정 전후를 비교한 사례입니다. 빛의 기사단의 전투 영상과는 다른 장면입니다.",
+    screenshotNote: "빛의 기사단에 적용한 기사 발도술을 쇼룸에서 어떻게 보정했는지 보여줍니다. 쇼룸 영상은 보정 과정, 빛의 기사단 영상은 실제 전투 장면입니다.",
   },
   {
     slug: "impactsuite",
