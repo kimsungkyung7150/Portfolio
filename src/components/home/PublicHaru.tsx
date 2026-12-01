@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { answerQuestion, answerTopic, publicTopics, questionLimit, type TopicId } from "@/lib/publicHaru"
+import { publicDetail } from "@/lib/publicHaruDetails"
 import { isRestricted, publicOnly, validFact } from "@/lib/publicHaruFacts"
 import styles from "./public-haru.module.css"
 
@@ -65,7 +66,11 @@ export function PublicHaru() {
       if (result.ids.length) context.current=result.ids
       add({question,answer:{text:result.text,links:result.links},mode:result.mode})
     } catch {
-      if (!controller.signal.aborted) add({question,answer:answerQuestion(question),mode:"fallback"})
+      if (!controller.signal.aborted) {
+        const detail = publicDetail(question, context.current)
+        if (detail) context.current = detail.ids
+        add({question,answer:detail ?? answerQuestion(question),mode:detail ? "guide" : "fallback"})
+      }
     } finally {
       if (active.current===controller) { active.current=null; setWaiting(false) }
     }

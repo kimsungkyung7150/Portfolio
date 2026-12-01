@@ -48,7 +48,7 @@ export function WorkProjectsContent({ embedded = false }: { embedded?: boolean }
 
           <div className="divide-y divide-border border-y border-border">
             {otherExperience.map((item) => (
-              <article key={item.title} className="grid gap-3 py-5 sm:grid-cols-[140px_1fr]">
+              <article key={item.title} id={item.domain === "도매·물류" ? "work-wms" : undefined} className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[140px_1fr]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-textMuted">{item.domain}</span>
                 <div>
                   <h3 className="font-semibold text-textPrimary">{item.title}</h3>

@@ -1,24 +1,25 @@
-import { ArrowUpRight, BookOpen } from "lucide-react"
-import { HaruWorkflowVideo } from "./HaruWorkflowVideo"
+import { ArrowUpRight, BookOpen, Check, ClipboardList } from "lucide-react"
 
 export function HaruDemo() {
   return (
     <section id="demo" className="scroll-mt-36 border-b border-border bg-backgroundSoft py-14 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
-        <div className="mb-8 grid gap-5 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="flex items-center gap-2 text-xs font-semibold text-primarySoft"><BookOpen className="size-4" aria-hidden="true" />하루의 업무 기록 조회 사례</p>
-            <h2 className="mt-3 text-[clamp(1.9rem,3.3vw,2.65rem)] font-semibold leading-tight tracking-tight">업무 기록을 찾고,<br />답변의 출처를 확인합니다.</h2>
-          </div>
-          <div>
-            <p className="max-w-[550px] text-sm leading-7 text-textSecondary">인수인계 문서에 무엇이 담겼는지 묻고, 답변이 가리킨 원문에서 개편 이유를 확인한 뒤, 실제 인수인계 결과물을 보여줍니다.</p>
-            {/* Standalone public HTML uses a document navigation. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/projects/haru/report/portfolio-handoff.html" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primarySoft underline decoration-primarySoft/30 underline-offset-4 hover:text-textPrimary">인수인계 보고서 읽기<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-          </div>
+        <p className="flex items-center gap-2 text-xs font-semibold text-primarySoft"><BookOpen className="size-4" aria-hidden="true" />하루 활용 사례 · 쇼룸</p>
+        <h2 className="mt-3 text-[clamp(1.9rem,3.3vw,2.65rem)] font-semibold leading-tight tracking-tight">쇼룸에서 궁수 걷기, 어디까지 했지?</h2>
+        <p className="mt-4 max-w-[640px] text-sm leading-7 text-textSecondary">이전 작업을 이어갈 때, 재생까지 확인한 것과 아직 유니티에서 확인할 일을 나눠 볼 수 있습니다.</p>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          <article className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <h3 className="flex items-center gap-2 font-semibold"><Check className="size-4 text-success" aria-hidden="true" />확인한 것</h3>
+            <p className="mt-3 text-sm leading-7 text-textSecondary">궁수 걷기 후보 36컷에서 12컷을 골라 쇼룸에서 정상 속도와 절반 속도로 재생했습니다.</p>
+          </article>
+          <article className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <h3 className="flex items-center gap-2 font-semibold"><ClipboardList className="size-4 text-primarySoft" aria-hidden="true" />다음 할 일</h3>
+            <p className="mt-3 text-sm leading-7 text-textSecondary">발이 바닥에서 미끄러지지 않는지 확인한 뒤, 선별본을 유니티 테스트 프로젝트에서 재생해 비교합니다.</p>
+          </article>
         </div>
-        <HaruWorkflowVideo />
-        <p className="mx-auto max-w-[960px] text-xs leading-6 text-textMuted">실제 하루의 응답과 인용한 원문을 사용해 질문부터 결과물 확인까지의 흐름을 공개용으로 재구성했습니다.</p>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/projects/haru/report/portfolio-handoff.html" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primarySoft underline decoration-primarySoft/30 underline-offset-4 hover:text-textPrimary">쇼룸 인수인계 사례 읽기<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+        <p className="text-xs leading-6 text-textMuted">2026년 11월 26일 작업 기록을 바탕으로 만든 공개용 요약입니다.</p>
       </div>
     </section>
   )

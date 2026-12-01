@@ -1,4 +1,4 @@
-import { isRestricted, validFact } from "./publicHaruFacts"
+import { isRestricted, renderSelection, validFact } from "./publicHaruFacts"
 
 const dossiers = {
   showroom: {
@@ -49,6 +49,24 @@ const outcome = /영상|시연|데모|화면에서|demo/i
 const combined = /비교|차이|연결|관계|같이|함께|둘\s*다/i
 const all = /네\s*가지|4\s*개|각각|전체|모든\s*프로젝트|프로젝트별/i
 const unsupported = /(?:오픈소스|라이선스|공급자|제공사|모델\s*명|모델\s*버전|버전\s*번호|벤치마크|정확도|성능\s*수치|처리량|지연\s*시간|월간\s*사용자|매출|트래픽|팀\s*규모|팀원\s*수|채용\s*공고)/i
+const workCases = [
+  { match: /재고|조회\s*성능|병목|속도|느렸|느린|쿼리|프로시저\s*튜닝/i, id: "work-inventory", anchor: "work-inventory", title: "재고 조회 성능 개선" },
+  { match: /물류|창고|wms|주문\s*(?:처리|연동)/i, id: "work-wms", anchor: "work-wms", title: "쇼핑몰 주문과 물류 연동" },
+  { match: /채용|오퍼\s*레터|합격자|품의|발령/i, id: "work-hiring", anchor: "work-hiring", title: "채용 관리 시스템" },
+] as const
+const workScope = /업무|쇼핑몰|도매|재고|스타일\s*코리안|style\s*korean|b2b|wms|물류|주문|채용|오퍼|합격자|품의|발령/i
+
+function workDetail(q: string, context: readonly string[]) {
+  if (!workScope.test(q) && !context.some(id => id.startsWith("work-"))) return null
+  const cases = workCases.filter(item => item.match.test(q))
+  if (!cases.length) return null
+  if (unsupported.test(q) || /몇\s*(?:초|밀리초|퍼센트|%|배|프로)|얼마나\s*(?:빨라|줄|향상|개선)/.test(q)) {
+    return { text: "측정 수치는 공개 자료에 없어요. 공개된 개선 내용은 아래 사례에서 확인할 수 있어요.", ids: ["work-role"], links: [{name:"업무 프로젝트 보기",href:"/work-projects"}] }
+  }
+  const answer = renderSelection({lead:"direct",ids:cases.map(item=>item.id)})
+  return answer && { ...answer, links: cases.map(item=>({name:item.title+" 보기",href:"/work-projects#"+item.anchor})) }
+}
+
 const relational = "쇼룸은 기사 동작의 수정 전후를 검수하는 도구이고, 빛의 기사단은 그 동작을 적용한 실제 Unity 전투예요. 포트폴리오에서 제작 과정과 게임 적용 결과를 각각 볼 수 있어요."
 
 /** Uses only reviewed public paragraphs; question text never becomes answer text or a URL. */
@@ -58,9 +76,13 @@ export function publicDetail(question: string, context: readonly string[], model
   const wantsTech=tech.test(q), wantsDesign=design.test(q), wantsRole=role.test(q), wantsStatus=status.test(q), wantsDemo=outcome.test(q)
   const wantsDetail=wantsTech||wantsDesign||wantsRole||wantsStatus
   const explicit = projects.filter(p=>p.aliases.test(q))
+  if (!explicit.length) {
+    const work = workDetail(q, context)
+    if (work) return work
+  }
   const prior = (ids: readonly string[])=>projects.filter(p=>ids.some(id=>validFact(id)&&id.split("-")[0]===p.context.split("-")[0]))
   const match = explicit.length ? explicit : (all.test(q) && wantsDetail) ? projects : prior(modelIds).length ? prior(modelIds) : prior(context)
-  if (!match.length || (!wantsDetail && !(combined.test(q) && explicit.length>1))) return null
+  if (!match.length || (!wantsDetail && !wantsDemo && !(combined.test(q) && explicit.length>1))) return null
   const pair = match.length===2 && match.includes(dossiers.showroom) && match.includes(dossiers.knights)
   const lines = unsupported.test(q)
     ? ["그 세부 내용은 공개 자료에서 확인할 수 없어요. 확인 가능한 범위는 프로젝트 상세 페이지에서 볼 수 있어요."]

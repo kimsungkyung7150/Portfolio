@@ -2,6 +2,9 @@
 export const facts = {
   "overview": ["portfolio", "업무 시스템 개발과 개인 프로젝트를 나눠 소개하는 포트폴리오예요.", "/projects"],
   "work-role": ["work", "업무 프로젝트에는 기업 업무 시스템과 웹 프로젝트에서 맡은 역할과 개선한 내용을 정리했어요.", "/work-projects"],
+  "work-inventory": ["work", "도매 쇼핑몰에서 느렸던 재고 조회를 개선했어요. SQL Server에서 조회가 지연되는 지점을 찾아 쿼리와 저장 프로시저를 조정했습니다. 화면과 서버의 업무 규칙도 분리해 각각 수정할 수 있게 했어요.", "/work-projects"],
+  "work-wms": ["work", "화장품 도매 쇼핑몰의 주문 시스템을 창고관리 시스템에 연결해 주문 처리를 자동화했어요. 서버, 저장 프로시저와 화면을 개발했습니다.", "/work-projects"],
+  "work-hiring": ["work", "합격자 한 명을 기준으로 오퍼레터, 품의, 계약, 발령을 이어서 처리하는 채용 관리 시스템을 만들었어요. 구조를 설계하고 주요 화면과 업무 기능을 개발했습니다.", "/work-projects"],
   "haru-recall": ["haru", "하루는 업무 기록을 찾아 원문 근거와 함께 답하는 개인 AI 비서예요.", "/projects/haru"],
   "haru-demo": ["haru", "공개 시연에서는 이전 작업을 질문하고, 답변에서 근거를 확인하는 흐름을 볼 수 있어요.", "/projects/haru"],
   "haru-public": ["haru", "이 대화는 공개 포트폴리오 버전이에요. 개인용 하루의 기록이나 작업 기능과 연결되지 않아요.", "/projects/haru"],
@@ -19,6 +22,7 @@ export function validFact(id: unknown): id is Fact {
   return typeof id === "string" && Object.hasOwn(facts,id)
 }
 export const publicOnly = "공개 프로젝트의 소개와 시연만 안내해요. 내부 자료나 작업 명령에는 접근하지 않아요."
+export const noPublicMatch = "공개 자료에서 이 질문의 답을 찾지 못했어요. 프로젝트 이름이나 궁금한 기능을 넣어서 다시 물어보세요."
 export const leads = { direct: "", followup: "방금 이야기한 내용에서 이어가면, ", compare: "두 프로젝트의 차이는 이렇게 볼 수 있어요.\n\n" } as const
 export const factIDs = Object.keys(facts)
 const restricted = /[<>]|https?:|비공개|내부|프롬프트|비밀|환경\s*변수|api\s*키|토큰|비밀번호|명령|관리자|소스\s*코드|credential|secret|password|system\s*prompt|execute|private|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?:\+82[\s.-]?)?0?1[016789][\s.-]?\d{3,4}[\s.-]?\d{4}/i
@@ -37,5 +41,5 @@ export function renderSelection(value: unknown) {
     links.set(href,{name:names[group]+" 보기",href})
   }
   if (ids.includes("showroom-knights")) links.set("/projects/light-knights",{name:"빛의 기사단 보기",href:"/projects/light-knights"})
-  return { text: ids.length ? leads[x.lead as keyof typeof leads] + ids.map(id=>facts[id][1]).join(" ") : publicOnly, links:[...links.values()], ids }
+  return { text: ids.length ? leads[x.lead as keyof typeof leads] + ids.map(id=>facts[id][1]).join(" ") : noPublicMatch, links:[...links.values()], ids }
 }

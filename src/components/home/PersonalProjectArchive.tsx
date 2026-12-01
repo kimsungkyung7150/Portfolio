@@ -13,7 +13,7 @@ const records = [
     id: "smart-farm", title: "스마트팜 데이터 파이프라인", category: "종료 · 개인 설계·개발 기록", period: "2025", role: "개인 프로젝트",
     summary: "센서 수집부터 시계열 저장, 예측, 관리자 화면에 표시까지 이어지는 데이터 처리 구조와 장애 대응 경로를 정리했습니다.",
     flow: ["Sensor → MQTT → Kafka", "ASP.NET Core → Bounded Channel", "InfluxDB / MSSQL / Redis", "ML.NET / SignalR → 관리자"],
-    points: ["조회 실패를 대비한 3단계 대체 경로와 실패한 요청을 다시 처리하는 방식를 설계했습니다.", "예측 모델을 사용할 수 없는 경우 규칙 기반 대체 경로를 두었습니다.", "JWT·Refresh token rotation과 센서 API key를 분리하는 인증 구조를 설명했습니다."],
+    points: ["조회 실패를 대비한 3단계 대체 경로와 실패한 요청을 다시 처리하는 방식을 설계했습니다.", "예측 모델을 사용할 수 없는 경우 규칙 기반 대체 경로를 두었습니다.", "JWT·Refresh token rotation과 센서 API key를 분리하는 인증 구조를 설명했습니다."],
     scope: "데이터 처리 구조와 장애 대응을 설계한 뒤 종료한 프로젝트입니다. 실농장 운영과 예측 성능 평가는 진행하지 않았습니다.",
     source: "스마트팜 프로젝트.pptx · 설계 발표자료", stack: "ASP.NET Core · MQTT · Kafka · InfluxDB · MSSQL · Redis · ML.NET · SignalR",
   },

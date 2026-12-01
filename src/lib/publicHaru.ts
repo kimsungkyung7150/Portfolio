@@ -1,4 +1,6 @@
 /** This entire module is public. Never import internal Haru content, clients, or configuration here. */
+import { noPublicMatch } from "./publicHaruFacts"
+
 const topics = [
   { id: "work", name: "업무 프로젝트", href: "/work-projects",
     terms: ["업무", "경력", "work", "회사", "실무"],
@@ -47,11 +49,11 @@ export function answerQuestion(input: string): Answer {
   if (!/소개|설명|알려|뭐|어떤|볼|보여|영상|시연|프로젝트|포트폴리오|차이|비교|overview|describe|what|about|show|demo|portfolio/i.test(text)) {
     const nameOnly = text.replace(/[\s?!.,…]+/g, "")
     const direct = topics.find(topic => topic.terms.some(term => term === nameOnly))
-    return direct ? describe(direct) : unavailable
+    return direct ? describe(direct) : {text:noPublicMatch,links:[]}
   }
   const compact = text.replace(/[\s._-]+/g, "")
   const matches = topics.filter(topic => topic.terms.some(term => compact.includes(term)))
   if (matches.length === 1) return describe(matches[0])
   if (matches.length > 1) return { text: matches.map(topic => topic.text).join("\n\n"), links: matches.flatMap(topic => describe(topic).links) }
-  return /프로젝트|포트폴리오|전체|overview|portfolio/.test(text) ? overview : unavailable
+  return /프로젝트|포트폴리오|전체|overview|portfolio/.test(text) ? overview : {text:noPublicMatch,links:[]}
 }

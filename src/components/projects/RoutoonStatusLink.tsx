@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Play } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { routoonReaderUrl } from "@/lib/routoon"
@@ -44,6 +44,18 @@ export function RoutoonStatusLink() {
       window.clearTimeout(refreshTimer)
     }
   }, [])
+
+  if (status !== "online") {
+    const message = status === "offline" ? "독자 사이트에 지금 접속할 수 없어요." : status === "unknown" ? "독자 사이트의 접속 상태를 확인하지 못했어요." : "독자 사이트 접속 상태를 확인하고 있어요."
+    return (
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#routoon-demo" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-borderStrong bg-surface px-4 text-sm font-semibold text-textPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primarySoft">
+          <Play aria-hidden="true" className="size-4" /> 독자 화면 시연 보기
+        </a>
+        <span role="status" className="text-sm text-textSecondary">{message}</span>
+      </div>
+    )
+  }
 
   const display = statusDisplay[status]
   return (

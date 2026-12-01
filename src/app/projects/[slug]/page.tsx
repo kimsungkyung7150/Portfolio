@@ -133,7 +133,7 @@ function ProjectHeroVisual({ project }: { project: ProjectDetail }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-borderStrong bg-surface shadow-card">
+    <div id="routoon-demo" className="scroll-mt-28 overflow-hidden rounded-[14px] border border-borderStrong bg-surface shadow-card">
       <div className="relative flex h-8 items-center justify-center border-b border-border bg-surfaceElevated px-3" aria-hidden="true">
         <div className="absolute left-3 flex gap-1.5">
           <span className="size-2 rounded-full bg-[#ff6b6b]/80" />
