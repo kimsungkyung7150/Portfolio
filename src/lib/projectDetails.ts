@@ -165,7 +165,7 @@ export const projectDetails: ProjectDetail[] = [
     statusVariant: "warning",
     subtitle: "게임 캐릭터 그림과 동작을 만들고 검수하는 도구",
     summary:
-      "움직일 때 캐릭터의 얼굴이나 장비가 달라지는 문제를 찾아 수정 전후를 비교하는 Windows 도구입니다. 기사 발도술 32프레임을 검수한 실제 사례를 담았습니다.",
+      "빛의 기사단에 쓸 2D 캐릭터 이미지와 효과를 만들고 검수하는 데 활용한 Windows 도구입니다. 이 페이지에서는 기사 발도술 32프레임의 보정 전후를 보여줍니다.",
     description:
       "WPF 화면에서 원화와 후보 프레임을 골라 재생하고 보정 전후를 비교합니다. 작업 상태와 후보 버전은 실행 서비스에 기록하고, 검수한 결과를 Unity에 전달할 수 있게 구성했습니다.",
     role: "Windows 앱 구조 설계 · WPF 화면 개발 · 제작과 검수 도구 구현",
@@ -222,6 +222,7 @@ export const projectDetails: ProjectDetail[] = [
       "2D 캐릭터 이미지와 동작 장면 제작·검수",
       "캐릭터 방향별 결과와 모션 프레임 검수",
       "남자 기사 발도술 32프레임의 보정 전후 비교 시연",
+      "작업 결과와 다음 검수 항목은 하루에 기록해 이어서 확인",
     ],
     highlights: [
       "WPF 데스크톱 제작·검수 UI와 Host 실행 계층 분리",
@@ -246,7 +247,7 @@ export const projectDetails: ProjectDetail[] = [
         caption: "별도 불늑대 예시 · WPF Motion Lab 모션 프레임 검토",
       },
     ],
-    screenshotNote: "남자 기사 발도술 보정 영상, 별도의 8방향 캐릭터 예시, 불늑대 모션 검토 화면입니다.",
+    screenshotNote: "기사 발도술은 쇼룸에서 수정 전후를 비교한 사례입니다. 빛의 기사단의 전투 영상과는 다른 장면입니다.",
   },
   {
     slug: "impactsuite",
