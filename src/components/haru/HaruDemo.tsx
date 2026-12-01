@@ -33,7 +33,6 @@ export function HaruDemo() {
         </div>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/projects/haru/report/portfolio-handoff.html" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primarySoft underline decoration-primarySoft/30 underline-offset-4 hover:text-textPrimary">쇼룸 인수인계 사례 읽기<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-        <p className="text-xs leading-6 text-textMuted">2026년 11월 26일 작업 기록을 바탕으로 만든 공개용 요약입니다.</p>
       </div>
     </section>
   )
