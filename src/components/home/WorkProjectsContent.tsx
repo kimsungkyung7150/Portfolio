@@ -3,7 +3,7 @@ import { ExperienceSummary } from "@/components/home/ExperienceSummary"
 const otherExperience = [
   { domain: "인사", title: "인사 시스템 운영·고도화", description: "운영 중인 인사 시스템의 기능을 개선하고, Slack과 Google Calendar 연동을 개발했습니다. 운영 장애 대응도 맡았습니다.", stack: "ASP.NET · MS SQL Server · REST API" },
   { domain: "회계", title: "회계 프로그램", description: "백엔드·프로시저·화면 개발을 맡아 매출 시점 관리와 환율 계산 등 회계 업무 자동화를 구현했습니다.", stack: "ASP.NET MVC · JavaScript · jQuery · MS SQL Server" },
-  { domain: "도매·물류", title: "화장품 도매몰 주문·물류 연동", description: "쇼핑몰에 주문이 들어오면 창고관리 시스템(WMS)에서 자동으로 처리하도록 연동했습니다. 화면, 서버 로직, 저장 프로시저를 개발했습니다.", stack: "ASP.NET MVC · JavaScript · jQuery" },
+  { domain: "도매·물류", title: "화장품 도매몰 주문·물류 연동", description: "화장품 도매몰에 접수된 주문이 기존 창고관리 시스템(WMS)에 등록되도록 연동했습니다. 쇼핑몰 화면과 서버 로직, 저장 프로시저를 개발했습니다.", stack: "ASP.NET MVC · JavaScript · jQuery" },
   { domain: "결재", title: "전자결재 · 연차 관리", description: "화면과 기능 개발을 맡아 자동 결재선·대체 결재·전자서명 기능을 구현했습니다.", stack: "ASP.NET MVC · MS SQL Server · JavaScript · jQuery" },
   { domain: "웹 제작", title: "홈페이지 제작 · 제작 엔진", description: "홈페이지를 개발하고 운영 중인 사이트의 기능을 개선했습니다. 여러 사이트에 쓰이는 홈페이지 제작 엔진의 기능 추가와 안정화에도 참여했습니다.", stack: "ASP.NET MVC · PHP · Classic ASP · MySQL · JavaScript · jQuery" },
   { domain: "교회 행정", title: "웹 교적 · 재정 관리", description: "유지보수와 테스트를 맡아 기능 개선과 장애 대응을 수행했습니다.", stack: "ASP.NET Web Forms · MS SQL Server" },
