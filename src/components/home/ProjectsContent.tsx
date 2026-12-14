@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLoop"
 import { PersonalProjectArchive } from "@/components/home/PersonalProjectArchive"
+import { AttiPreview } from "@/components/projects/AttiTrailer"
 import { Badge } from "@/components/ui/Badge"
 import { getProjectDetail } from "@/lib/projectDetails"
 import { haruShowroomDemo } from "@/lib/haruShowroomDemo"
@@ -41,9 +42,10 @@ export function ProjectsContent() {
     <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8">
       <header className="mb-7 max-w-2xl">
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
-        <p className="mt-3 text-sm leading-7 text-textSecondary">네 프로젝트의 시연과 실제 작업 사례를 소개합니다.</p>
+        <p className="mt-3 text-sm leading-7 text-textSecondary">다섯 프로젝트의 시연과 실제 작업 사례를 소개합니다.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-2">
+        <AttiPreview />
         {previews.map((preview) => {
           const project = getProjectDetail(preview.slug)
           if (!project) return null
