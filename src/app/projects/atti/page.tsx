@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
-import { AttiMapCredit, AttiTrailer } from "@/components/projects/AttiTrailer"
+import { AttiTrailer } from "@/components/projects/AttiTrailer"
 import { Badge } from "@/components/ui/Badge"
 
 export const metadata: Metadata = {
@@ -27,9 +27,10 @@ export default function AttiPage() {
       </header>
       <figure>
         <div className="overflow-hidden rounded-xl border border-borderStrong shadow-card"><AttiTrailer /></div>
-        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-xs leading-5 text-textSecondary">
-          <span>〈물결을 따라〉 33초 · 무음. 생활 장면은 Unity에서, 전투 연출은 별도 테스트 환경인 ShowRoom에서 촬영했습니다.</span>
-          <AttiMapCredit />
+        <figcaption className="mt-1 text-right">
+          <a href="https://www.openstreetmap.org/copyright" className="inline-block py-1 text-xs text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">
+            © OpenStreetMap contributors
+          </a>
         </figcaption>
       </figure>
       <section className="mt-10 grid gap-5 border-t border-border pt-8 md:grid-cols-2" aria-label="개발 과정">
@@ -44,7 +45,7 @@ export default function AttiPage() {
           <p className="text-xs font-medium text-primarySoft">극광충과 단홍령의 배틀</p>
           <h2 className="mt-2 text-xl font-semibold">빛이 모여 상대에게 닿기까지</h2>
           <p className="mt-3 text-sm leading-7 text-textSecondary">
-            두 아띠가 너무 가까우면 기술이 발사되자마자 상대에게 닿아 버립니다. 극광충의 뿔 사이에 빛이 모이는 순간부터 광선이 전장을 가로지르는 모습까지 보이도록, 두 아띠의 간격과 카메라 구도를 조정하고 있습니다.
+            두 아띠가 가까우면 광선이 눈 깜짝할 새에 상대에게 닿습니다. 극광충의 뿔 사이에 빛이 모이고 광선이 전장을 가로지르는 모습이 잘 보이도록 거리와 구도를 조정하고 있습니다. 전투 장면은 ShowRoom에서 별도로 촬영했습니다.
           </p>
         </div>
       </section>
