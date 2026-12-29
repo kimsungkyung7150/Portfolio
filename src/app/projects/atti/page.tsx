@@ -30,7 +30,7 @@ export default function AttiPage() {
           <AttiTrailer full />
         </div>
         <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-textSecondary">
-          <span>2026.12.29 · 1분 4초 · Unity Windows 빌드 실제 플레이 · 1080p · 30fps · 1배속</span>
+          <span>2026.12.30 · 1분 12초 · Unity Windows 빌드 실제 플레이 · 1080p · 60fps · 1배속</span>
           <a href="https://www.openstreetmap.org/copyright" className="inline-block py-1 text-xs text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">
             © OpenStreetMap contributors
           </a>
@@ -38,9 +38,9 @@ export default function AttiPage() {
       </figure>
       <section aria-label="영상 구성" className="mt-5 grid gap-3 sm:grid-cols-3">
         {[
-          { time: "00:00", title: "두 개의 메달", text: "금빛과 은빛 메달이 차례로 마법진을 펼치고, 드라코르와 극광충이 대련장에 내려섭니다." },
-          { time: "00:11", title: "극광 레이저와 해룡승천", text: "극광충이 빛을 모아 레이저를 쏩니다. 00:26, 체력이 3 남은 드라코르가 해룡승천으로 맞섭니다." },
-          { time: "00:35", title: "삼동 강가에서", text: "붉은 다리를 건너 낚시터로 향합니다. 00:48, 찌를 던지고 물고기의 움직임에 맞춰 줄을 감습니다." },
+          { time: "00:00", title: "두 개의 메달", text: "금빛과 은빛 메달에서 마법진이 펼쳐지고, 드라코르와 극광충이 서로 마주 보며 내려섭니다." },
+          { time: "00:18", title: "극광 레이저와 해룡승천", text: "극광충이 뿔에 빛을 모아 레이저를 쏩니다. 00:33에 드라코르가 해룡승천으로 반격합니다." },
+          { time: "00:44", title: "삼동 강가에서", text: "붉은 다리를 건너 낚시터로 갑니다. 00:56에 찌를 던지고, 물고기와 힘겨루기 끝에 낚싯대를 힘껏 당깁니다." },
         ].map(chapter => <div key={chapter.time} className="rounded-lg border border-border bg-surface p-4"><span className="font-mono text-xs text-primarySoft">{chapter.time}</span><h2 className="mt-2 text-base font-semibold">{chapter.title}</h2><p className="mt-2 text-xs leading-6 text-textSecondary">{chapter.text}</p></div>)}
       </section>
       <section className="mt-10 grid gap-5 border-t border-border pt-8 md:grid-cols-2" aria-label="개발 과정">
@@ -48,14 +48,14 @@ export default function AttiPage() {
           <p className="text-xs font-medium text-primarySoft">낚시</p>
           <h2 className="mt-2 text-xl font-semibold">찌를 보고, 당길 때를 고르기</h2>
           <p className="mt-3 text-sm leading-7 text-textSecondary">
-            처음에는 타이밍을 한 번만 맞춰도 물고기가 잡혀서 손맛이 부족했습니다. 이제는 찌가 움직인 뒤 원형 게이지에서 여러 번 타이밍을 맞춰야 합니다. 물고기가 버틸 때는 낚싯대가 휘고 수면에 파문이 번집니다.
+            물고기가 버티면 낚싯대가 휘고 줄이 팽팽해집니다. 가까이 끌어온 뒤 초록 구간에 맞춰 한 번 더 당기면 낚싯대가 튕겨 오르며 물고기가 수면을 박차고 나옵니다. 타이밍을 놓치면 다시 줄을 감아야 합니다.
           </p>
         </div>
         <div>
           <p className="text-xs font-medium text-primarySoft">아띠 배틀 시연</p>
-          <h2 className="mt-2 text-xl font-semibold">빛이 모여 상대에게 닿기까지</h2>
+          <h2 className="mt-2 text-xl font-semibold">레이저에 밀려난 드라코르가 다시 서기까지</h2>
           <p className="mt-3 text-sm leading-7 text-textSecondary">
-            레이저가 드라코르에게 닿는 순간에 피격 동작과 체력 변화를 맞췄습니다. 해룡승천에서는 카메라가 물기둥에 떠오른 극광충을 따라가다가 착지할 때 두 아띠를 다시 한 화면에 담습니다. Unity 빌드에서 실제 대련 입력을 재현해 첫 소환부터 승리까지 한 번에 녹화했습니다.
+            레이저가 가슴에 닿는 순간에 맞춰 체력을 줄이고, 몸통과 날개가 뒤로 젖혀지도록 했습니다. 패배할 때는 마지막 자세의 3D 모델 표면에서 빛 조각이 흩어집니다. 두 아띠의 소환부터 승리까지 한 경기를 1배속으로 담았습니다.
           </p>
         </div>
       </section>

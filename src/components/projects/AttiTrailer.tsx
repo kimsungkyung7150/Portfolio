@@ -5,8 +5,8 @@ import { LightKnightsPreviewLoop } from "@/components/home/LightKnightsPreviewLo
 import { Badge } from "@/components/ui/Badge"
 
 const description = "아띠프렌즈 2026년 12월 29일 Unity 실제 플레이: 용암추와 월광비 소환·대련, 지하철 탑승"
-const video = "/projects/atti/atti-dracor-aurora-20261229.mp4"
-const filmPoster = "/projects/atti/atti-dracor-aurora-20261229.webp"
+const video = "/projects/atti/atti-river-duel-20261230.mp4"
+const filmPoster = "/projects/atti/atti-river-duel-20261230.webp"
 const poster = "/projects/atti/atti-battle-20261229.webp"
 
 export function AttiTrailer({ full = false }: { full?: boolean }) {
