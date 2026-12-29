@@ -181,7 +181,7 @@ export function Workroom() {
         </picture>
         <WindowRain paused={sunny} />
         <div className={styles.title}>
-          <p className={styles.stack}>C# / ASP.NET / SQL Server</p>
+          <p className={styles.stack}>Software Developer / AI Automation</p>
           <h1 id="desk-title">개발자의<br/> 작업실</h1>
           <p className={`${styles.career} ${styles.workTeaser}`}>채용관리 시스템을 만들고, 도매몰 재고 조회 속도를 개선했습니다.</p>
         </div>

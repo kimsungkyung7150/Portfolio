@@ -15,19 +15,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const description = "C#·ASP.NET·MS SQL Server 기반 업무 시스템 구축·개선 사례와 개인 프로젝트를 소개합니다."
+const description = "업무 시스템 개발 경력과 AI 코딩·MCP 기반 자동화, 실제 실행 검증을 활용한 개인 프로젝트 포트폴리오입니다."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-seven-pied-70.vercel.app"),
   title: {
-    default: ".NET Developer | Portfolio",
+    default: "Software Developer · AI Automation | Portfolio",
     template: "%s | Portfolio",
   },
   description,
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    title: ".NET Developer | Portfolio",
+    title: "Software Developer · AI Automation | Portfolio",
     description,
     siteName: "Portfolio",
   },

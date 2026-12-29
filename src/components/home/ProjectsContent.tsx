@@ -42,8 +42,20 @@ export function ProjectsContent() {
     <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8">
       <header className="mb-7 max-w-2xl">
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">개인 프로젝트 미리보기</h1>
-        <p className="mt-3 text-sm leading-7 text-textSecondary">다섯 프로젝트의 시연과 실제 작업 사례를 소개합니다.</p>
+        <p className="mt-3 text-sm leading-7 text-textSecondary">응용·웹 개발 경력을 바탕으로 AI 코딩 에이전트와 함께 소프트웨어를 설계하고, 실제 실행 결과를 검증하며 개선한 개인 프로젝트입니다.</p>
       </header>
+      <section aria-labelledby="ai-workflow-title" className="mb-8 rounded-xl border border-border bg-surface p-5 sm:p-7">
+        <p className="font-mono text-xs font-semibold tracking-widest text-primarySoft">AI-ASSISTED ENGINEERING</p>
+        <h2 id="ai-workflow-title" className="mt-2 text-xl font-semibold">AI를 활용한 설계·개발·검증</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-textSecondary">AI가 생성한 코드를 그대로 반영하는 대신, 문제를 나누고 구현 범위를 정한 뒤 실행 결과와 오류를 확인합니다. 작업 기록과 검증 근거를 다음 개발에 연결하는 방식입니다.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            { href: "/projects/haru", title: "하루 · Memory OS", detail: "MCP 보고서 제출, 데이터 저장, 근거 검색·인수인계" },
+            { href: "/projects/showroom", title: "ShowRoom", detail: "AI 콘텐츠 제작, 3D·애니메이션 및 시각 검수" },
+            { href: "/projects/atti", title: "아띠프렌즈", detail: "Unity 제작, 플레이 검증, 기능 반복 개선" },
+          ].map(item => <Link key={item.href} href={item.href} className="rounded-lg border border-border bg-backgroundSoft p-4 hover:border-primarySoft/60 focus-visible:outline-2 focus-visible:outline-primarySoft"><h3 className="font-semibold text-textPrimary">{item.title}</h3><p className="mt-2 text-xs leading-6 text-textSecondary">{item.detail}</p><span className="mt-2 block text-xs font-semibold text-primarySoft">사례 보기 →</span></Link>)}
+        </div>
+      </section>
       <div className="grid gap-5 md:grid-cols-2">
         <AttiPreview />
         {previews.map((preview) => {
