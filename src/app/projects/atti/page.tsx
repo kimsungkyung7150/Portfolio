@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/Badge"
 
 export const metadata: Metadata = {
   title: "아띠 ATTI",
-  description: "아띠와 동네를 탐험하는 교육용 Unity 3D 어드벤처입니다. 생활·교통·낚시·축구 및 별도 배틀 시연을 소개합니다.",
+  description: "아띠와 동네를 탐험하는 교육용 Unity 3D 어드벤처입니다. 최신 실제 플레이에서 메달 소환, 용암추·월광비 대련, 지하철 탑승을 소개합니다.",
 }
 
 export default function AttiPage() {
@@ -28,12 +28,19 @@ export default function AttiPage() {
       <figure>
         <div className="overflow-hidden rounded-xl border border-borderStrong shadow-card"><AttiTrailer full /></div>
         <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-textSecondary">
-          <span>2026.12.28 · 40초 · Unity 실제 플레이와 별도 배틀 시연 (무음)</span>
+          <span>2026.12.29 · 약 65초 · Windows Unity 검수 빌드 실제 플레이 · 정상 속도(1배속)</span>
           <a href="https://www.openstreetmap.org/copyright" className="inline-block py-1 text-xs text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">
             © OpenStreetMap contributors
           </a>
         </figcaption>
       </figure>
+      <section aria-label="영상 구성" className="mt-5 grid gap-3 sm:grid-cols-3">
+        {[
+          { time: "00:00", title: "용암추 소환과 5턴 대련", text: "메달과 마법진, 캐릭터 등장부터 실제 스킬 선택·공방·승리까지." },
+          { time: "00:25", title: "초월역에서 삼동 방향으로", text: "지하철 도착과 스크린도어, 탑승 및 차창 풍경." },
+          { time: "00:43", title: "월광비 소환과 4턴 대련", text: "별도의 소환 효과와 실제 기술 연출, 전투 결과." },
+        ].map(chapter => <div key={chapter.time} className="rounded-lg border border-border bg-surface p-4"><span className="font-mono text-xs text-primarySoft">{chapter.time}</span><h2 className="mt-2 text-base font-semibold">{chapter.title}</h2><p className="mt-2 text-xs leading-6 text-textSecondary">{chapter.text}</p></div>)}
+      </section>
       <section className="mt-10 grid gap-5 border-t border-border pt-8 md:grid-cols-2" aria-label="개발 과정">
         <div>
           <p className="text-xs font-medium text-primarySoft">낚시</p>
@@ -46,7 +53,7 @@ export default function AttiPage() {
           <p className="text-xs font-medium text-primarySoft">아띠 배틀 시연</p>
           <h2 className="mt-2 text-xl font-semibold">빛이 모여 상대에게 닿기까지</h2>
           <p className="mt-3 text-sm leading-7 text-textSecondary">
-            극광충의 광선 기술과 드라코르의 해룡승천 등 캐릭터별 스킬 연출을 연구하고 있습니다. 영상 속 배틀은 별도 시연 장면이며, 생활·교통·낚시와 축구 장면은 Unity 플레이를 기반으로 편집했습니다.
+            메달 소환에서 캐릭터별 마법진과 재질, 스킬, 카메라 움직임을 연결합니다. 위 영상은 쇼룸에서 별도로 만든 예시 영상이 아니라 아띠프렌즈 검수 빌드에서 일반 소환·전투 입력을 재현해 직접 녹화한 화면입니다. 두 배틀은 소환부터 종료까지 편집하지 않았고 이동 영상도 배속을 적용하지 않았습니다.
           </p>
         </div>
       </section>
