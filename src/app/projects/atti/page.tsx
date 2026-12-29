@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/Badge"
 
 export const metadata: Metadata = {
   title: "아띠 ATTI",
-  description: "아띠와 동네를 탐험하는 교육용 Unity 3D 어드벤처입니다. 최신 실제 플레이에서 메달 소환, 용암추·월광비 대련, 지하철 탑승을 소개합니다.",
+  description: "아띠와 동네를 탐험하는 교육용 Unity 3D 어드벤처입니다. 드라코르와 극광충의 메달 소환부터 4턴 대련, 삼동 강가에서 즐기는 낚시까지 실제 플레이로 담았습니다.",
 }
 
 export default function AttiPage() {
@@ -26,9 +26,11 @@ export default function AttiPage() {
         </p>
       </header>
       <figure>
-        <div className="overflow-hidden rounded-xl border border-borderStrong shadow-card"><AttiTrailer full /></div>
+        <div className="mx-auto overflow-hidden rounded-xl border border-borderStrong shadow-card landscape:max-w-[calc((100svh_-_6rem)*16/9)]">
+          <AttiTrailer full />
+        </div>
         <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-textSecondary">
-          <span>2026.12.29 · 약 65초 · Windows Unity 검수 빌드 실제 플레이 · 정상 속도(1배속)</span>
+          <span>2026.12.29 · 1분 4초 · Unity Windows 빌드 실제 플레이 · 1080p · 30fps · 1배속</span>
           <a href="https://www.openstreetmap.org/copyright" className="inline-block py-1 text-xs text-textSecondary underline decoration-borderStrong underline-offset-4 hover:text-primarySoft">
             © OpenStreetMap contributors
           </a>
@@ -36,9 +38,9 @@ export default function AttiPage() {
       </figure>
       <section aria-label="영상 구성" className="mt-5 grid gap-3 sm:grid-cols-3">
         {[
-          { time: "00:00", title: "용암추 소환과 5턴 대련", text: "메달과 마법진, 캐릭터 등장부터 실제 스킬 선택·공방·승리까지." },
-          { time: "00:25", title: "초월역에서 삼동 방향으로", text: "지하철 도착과 스크린도어, 탑승 및 차창 풍경." },
-          { time: "00:43", title: "월광비 소환과 4턴 대련", text: "별도의 소환 효과와 실제 기술 연출, 전투 결과." },
+          { time: "00:00", title: "두 개의 메달", text: "금빛과 은빛 메달이 차례로 마법진을 펼치고, 드라코르와 극광충이 대련장에 내려섭니다." },
+          { time: "00:11", title: "극광 레이저와 해룡승천", text: "극광충이 빛을 모아 레이저를 쏩니다. 00:26, 체력이 3 남은 드라코르가 해룡승천으로 맞섭니다." },
+          { time: "00:35", title: "삼동 강가에서", text: "붉은 다리를 건너 낚시터로 향합니다. 00:48, 찌를 던지고 물고기의 움직임에 맞춰 줄을 감습니다." },
         ].map(chapter => <div key={chapter.time} className="rounded-lg border border-border bg-surface p-4"><span className="font-mono text-xs text-primarySoft">{chapter.time}</span><h2 className="mt-2 text-base font-semibold">{chapter.title}</h2><p className="mt-2 text-xs leading-6 text-textSecondary">{chapter.text}</p></div>)}
       </section>
       <section className="mt-10 grid gap-5 border-t border-border pt-8 md:grid-cols-2" aria-label="개발 과정">
@@ -53,7 +55,7 @@ export default function AttiPage() {
           <p className="text-xs font-medium text-primarySoft">아띠 배틀 시연</p>
           <h2 className="mt-2 text-xl font-semibold">빛이 모여 상대에게 닿기까지</h2>
           <p className="mt-3 text-sm leading-7 text-textSecondary">
-            메달 소환에서 캐릭터별 마법진과 재질, 스킬, 카메라 움직임을 연결합니다. 위 영상은 쇼룸에서 별도로 만든 예시 영상이 아니라 아띠프렌즈 검수 빌드에서 일반 소환·전투 입력을 재현해 직접 녹화한 화면입니다. 두 배틀은 소환부터 종료까지 편집하지 않았고 이동 영상도 배속을 적용하지 않았습니다.
+            레이저가 드라코르에게 닿는 순간에 피격 동작과 체력 변화를 맞췄습니다. 해룡승천에서는 카메라가 물기둥에 떠오른 극광충을 따라가다가 착지할 때 두 아띠를 다시 한 화면에 담습니다. Unity 빌드에서 실제 대련 입력을 재현해 첫 소환부터 승리까지 한 번에 녹화했습니다.
           </p>
         </div>
       </section>
